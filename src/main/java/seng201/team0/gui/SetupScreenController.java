@@ -12,7 +12,6 @@ import java.util.Objects;
 
 public class SetupScreenController extends ScreenController {
 
-    private State state;
     @FXML
     private Label numExpeditionText;
 
@@ -40,11 +39,7 @@ public class SetupScreenController extends ScreenController {
     public void onSetupConfirmed() {
         int numExpeditions = (int) expeditionNumSlider.getValue();
         String guildName = nameTextField.getText();
-        getState().onSetupComplete(nameTextField.getText(), (int) expeditionNumSlider.getValue());
-    }
-
-    public State getState() {
-        return state;
+        getState().onSetupComplete(guildName, numExpeditions);
     }
 
     @Override

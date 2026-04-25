@@ -24,5 +24,9 @@ public abstract class ScreenController {
      * @return The title to be displayed for this screen
      */
     protected abstract String getTitle();
+
+    protected State getState() {
+        return state;
+    }
 }
 
