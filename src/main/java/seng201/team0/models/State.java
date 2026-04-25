@@ -26,6 +26,14 @@ public class State {
 
     public State() {}
 
+    public void onSetupComplete(String name, int numExpeditions) {
+        setGuildName(name);
+        setMaxExpeditions(numExpeditions);
+        navigator.launchGuildScreen(this);
+        System.out.println(getGuildName());
+        System.out.println(getMaxExpeditions());
+    }
+
     public int getGold() {
         return gold;
     }
