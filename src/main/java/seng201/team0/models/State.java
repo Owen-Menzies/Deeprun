@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-import seng201.team0.services.ScreenNavigator;
+import seng201.team0.gui.ScreenNavigator;
 
 import javax.swing.text.html.parser.Entity;
 import java.util.List;
@@ -18,6 +18,13 @@ public class State {
     private List<Item> inventory;
 
     private final int MAX_PARTY_SIZE = 5;
+
+    public State(ScreenNavigator navigator) {
+        this.navigator = navigator;
+        navigator.launchSetupScreen(this);
+    }
+
+    public State() {}
 
     public int getGold() {
         return gold;
