@@ -1,0 +1,62 @@
+package seng201.team0.models;
+
+import java.util.List;
+
+public class Party {
+    private int size;
+    private List<Adventurer> party;
+
+    public Party() {
+        this.size = 0;
+    }
+
+    // check if index is within a range of start to end
+    private void withinRange(int index, int start, int end) throws IndexOutOfBoundsException{
+        // checks if the index is between the start and end values inclusive
+        if (index < start || index > end){
+            throw new IndexOutOfBoundsException();
+        }
+    }
+    // overload for more common 0 to end case
+    private void withinRange(int index) throws IndexOutOfBoundsException{
+//         checks if the index is between 0 and 4 inclusive
+        if (index < 0 || index >= 5){
+            throw new IndexOutOfBoundsException();
+        }
+    }
+
+
+    public void addAdventurerToParty(Adventurer adventurer, int index) {
+        withinRange(index);
+        party.set(index,adventurer);
+    }
+
+    //  Overloading
+    public void addAdventurerToParty(Adventurer adventurer) throws IndexOutOfBoundsException{
+
+        if (size >= 5) {
+            throw new IndexOutOfBoundsException("Party is Full");
+        }
+        size += 1;
+        party.add(adventurer);
+
+    }
+
+    public void removeAdventurer(int index) throws IndexOutOfBoundsException{
+        withinRange(index);
+        party.remove(index);
+    }
+
+
+    public List<Adventurer> getParty(){
+        return party;
+    }
+
+    // overloading
+    public Adventurer getParty(int index) throws IndexOutOfBoundsException{
+        withinRange(index);
+        return party.get(index);
+    }
+
+
+}
