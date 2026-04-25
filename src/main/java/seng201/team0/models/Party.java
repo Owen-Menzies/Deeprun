@@ -1,13 +1,16 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Party {
     private int size;
-    private List<Adventurer> party;
+    private final List<Adventurer> party = new ArrayList<>();
 
     public Party() {
         this.size = 0;
+
+
     }
 
     // check if index is within a range of start to end
@@ -20,14 +23,14 @@ public class Party {
     // overload for more common 0 to end case
     private void withinRange(int index) throws IndexOutOfBoundsException{
 //         checks if the index is between 0 and 4 inclusive
-        if (index < 0 || index >= 5){
+        if (index < 0 || index > 4){
             throw new IndexOutOfBoundsException();
         }
     }
 
 
     public void addAdventurerToParty(Adventurer adventurer, int index) {
-        withinRange(index);
+        withinRange(index,0,size-1);
         party.set(index,adventurer);
     }
 
@@ -43,7 +46,7 @@ public class Party {
     }
 
     public void removeAdventurer(int index) throws IndexOutOfBoundsException{
-        withinRange(index);
+        withinRange(index,0,size-1);
         party.remove(index);
     }
 
@@ -56,6 +59,13 @@ public class Party {
     public Adventurer getParty(int index) throws IndexOutOfBoundsException{
         withinRange(index);
         return party.get(index);
+    }
+
+    public Adventurer swapAdventurer(int index, Adventurer adventurer){
+        withinRange(index,0,size-1);
+        Adventurer currentAdventurer = getParty(index);
+        addAdventurerToParty(adventurer,index);
+        return currentAdventurer;
     }
 
 
