@@ -4,9 +4,9 @@ public record Item(int damage,
                    int health,
                    int perception,
                    int taunt,
+                   int cost,
                    ItemType type,
                    ItemRarity rarity,
                    String name,
-                   int cost,
                    String imagePath
 ) implements Object {}
