@@ -1,4 +1,12 @@
 package seng201.team0.models;
 
-public class Item implements Object {
-}
+public record Item(int damage,
+                   int health,
+                   int perception,
+                   int taunt,
+                   ItemType type,
+                   ItemRarity rarity,
+                   String name,
+                   int cost,
+                   String imagePath
+) implements Object {}
