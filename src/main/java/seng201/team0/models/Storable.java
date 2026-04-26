@@ -6,7 +6,8 @@ import java.util.List;
 public class Storable {
     private int size;
     private final List<Object> objects = new ArrayList<>();
-    private int maxSize;
+    private final int maxSize;
+
     public Storable(int maxSize) {
         this.size = 0;
         this.maxSize = maxSize-1;
@@ -29,13 +30,13 @@ public class Storable {
     }
 
 
-    public void addObjectToStorage(Object object, int index) {
+    public void addObject(Object object, int index) {
         withinRange(index,0,size-1);
         objects.set(index,object);
     }
 
     //  Overloading
-    public void addObjectToStorage(Object object) throws IndexOutOfBoundsException{
+    public void addObject(Object object) throws IndexOutOfBoundsException{
 
         if (size > maxSize) {
             throw new IndexOutOfBoundsException("Storable is Full");
@@ -65,7 +66,7 @@ public class Storable {
     public Object swapObject(int index, Object object){
         withinRange(index,0,size-1);
         Object currentObject = getObject(index);
-        addObjectToStorage(object,index);
+        addObject(object,index);
         return currentObject;
     }
 

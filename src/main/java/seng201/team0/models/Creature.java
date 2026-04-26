@@ -1,4 +1,136 @@
 package seng201.team0.models;
 
 public class Creature {
+    private int maxHealth;
+    private int currentHealth;
+    private int damage;
+    private int perception;
+    private int taunt;
+    private final String name;
+    private final String imagePath;
+    private DamageType damageType;
+
+
+
+    public Creature(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType) {
+        this.maxHealth = maxHealth;
+        this.currentHealth = maxHealth;
+        this.damage = damage;
+        this.perception = perception;
+        this.taunt = taunt;
+        this.name = name;
+        this.imagePath = imagePath;
+        this.damageType = damageType;
+    }
+
+
+
+    private void isValid(int initial,int delta) throws IllegalArgumentException {
+        // check if subtracting delta from initial would make initial negative
+        if(delta>initial){
+            throw new IllegalArgumentException("Value removed would make value negative");
+        }
+        // check if delta is negative
+        isValid(delta);
+
+
+    }
+    // Overloading
+    private void isValid(int delta) throws IllegalArgumentException {
+        // check if delta is negative
+        if(delta < 0){
+            throw new IllegalArgumentException("Value added/removed should not be negative");
+        }
+
+    }
+
+    public int getCurrentHealth() {
+        return currentHealth;
+    }
+
+    public int getMaxHealth() {
+        return maxHealth;
+    }
+
+    public int getDamage() {
+        return damage;
+    }
+
+    public int getPerception() {
+        return perception;
+    }
+
+    public int getTaunt() {
+        return taunt;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public DamageType getDamageType() {
+        return damageType;
+    }
+
+    public void setPerception(int perception) {
+        this.perception = perception;
+    }
+
+    public void addTaunt(int taunt) {
+        isValid(taunt);
+        this.taunt += taunt;
+    }
+
+    public void removeTaunt(int taunt){
+        isValid(this.taunt,taunt);
+        this.taunt -= taunt;
+    }
+
+    public void addPerception(int perception) {
+        isValid(perception);
+        this.perception += perception;
+    }
+
+    public void removePerception(int perception){
+        isValid(this.perception,perception);
+        this.perception -= perception;
+    }
+
+    public void addDamage(int damage) {
+        isValid(damage);
+        this.damage += damage;
+    }
+
+    public void removeDamage(int damage){
+        isValid(this.damage,damage);
+        this.damage -= damage;
+    }
+
+
+    public void addMaxHealth(int maxHealth) {
+        isValid(maxHealth);
+        this.maxHealth += maxHealth;
+    }
+
+    public void removeMaxHealth(int maxHealth){
+        isValid(this.maxHealth,maxHealth);
+        this.maxHealth -= maxHealth;
+    }
+
+    public void setDamageType(DamageType damageType) {
+        this.damageType = damageType;
+    }
+
+    public boolean takeDamage(int dealt){
+        if (currentHealth <= dealt){
+            currentHealth = 0;
+            return true;
+        }
+        currentHealth -= dealt;
+        return false;
+    }
 }
