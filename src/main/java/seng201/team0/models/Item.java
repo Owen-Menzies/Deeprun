@@ -1,4 +1,4 @@
 package seng201.team0.models;
 
-public class Item implements Purchasable {
+public class Item implements Object {
 }

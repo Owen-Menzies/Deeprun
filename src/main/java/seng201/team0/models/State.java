@@ -2,7 +2,6 @@ package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
 
-import javax.swing.text.html.parser.Entity;
 import java.util.List;
 
 public class State {
@@ -11,7 +10,7 @@ public class State {
     private int expeditionNumber;
     private int maxExpeditions;
     private int points;
-    private Party party;
+    private Storable party;
     private Guild guild;
     private Difficulty difficulty;
     private ScreenNavigator navigator;
@@ -22,6 +21,7 @@ public class State {
     public State(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
+        party = new Storable(MAX_PARTY_SIZE);
     }
 
     public State() {}
@@ -76,7 +76,7 @@ public class State {
         this.points += points;
     }
 
-    public Party getParty() {
+    public Storable getParty() {
         return party;
     }
 
