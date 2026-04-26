@@ -32,6 +32,11 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
+    public void launchSetupContinuedScreen(State state) {
+        ScreenController controller = new SetupContinuedScreenController(state);
+        launchScreen(controller);
+    }
+
     public void launchGuildScreen(State state) {
         ScreenController controller = new GuildScreenController(state);
         launchScreen(controller);
