@@ -116,9 +116,15 @@ public class Creature {
         this.maxHealth += maxHealth;
     }
 
-    public void subtractMaxHealth(int maxHealth){
+    public void subtractMaxHealth(int maxHealth) throws IllegalArgumentException{
         isValid(this.maxHealth,maxHealth);
+        if (this.maxHealth == maxHealth){
+            throw new IllegalArgumentException("This delta of maxHealth would make maxHealth = 0");
+        }
         this.maxHealth -= maxHealth;
+        if (this.maxHealth < currentHealth){
+            currentHealth = maxHealth;
+        }
     }
 
     public void setDamageType(DamageType damageType) {
@@ -132,5 +138,13 @@ public class Creature {
         }
         currentHealth -= dealt;
         return false;
+    }
+
+    public void healDamage(int heal){
+        currentHealth += heal;
+        if (currentHealth > maxHealth){
+            currentHealth = maxHealth;
+        }
+
     }
 }

@@ -74,6 +74,7 @@ public class Adventurer extends Creature implements Object {
         isNotNull(weapon);
         decreaseStats(weapon);
         weapon = null;
+        setDamageType(DamageType.SINGLE);
     }
 
     public void setEnchantment(Item enchantment) throws IllegalArgumentException{
@@ -103,6 +104,7 @@ public class Adventurer extends Creature implements Object {
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
         this.weapon = weapon;
+        setDamageType(weapon.damageType());
         increaseStats(weapon);
     }
 
@@ -127,8 +129,12 @@ public class Adventurer extends Creature implements Object {
         }
         decreaseStats(this.weapon);
         increaseStats(weapon);
+
         Item currentItem = this.weapon;
         this.weapon = weapon;
+
+        setDamageType(weapon.damageType());
+
         return currentItem;
     }
 
