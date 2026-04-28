@@ -10,21 +10,22 @@ public class Storable {
 
     public Storable(int maxSize) {
         this.size = 0;
-        this.maxSize = maxSize-1;
+        this.maxSize = maxSize;
 
     }
 
     // check if index is within a range of start to end
     private void withinRange(int index, int start, int end) throws IndexOutOfBoundsException{
         // checks if the index is between the start and end values inclusive
+        // also checks if end > -1 which is common if size - 1 is -1
         if (index < start || index > end){
             throw new IndexOutOfBoundsException();
         }
     }
     // overload for more common 0 to end case
     private void withinRange(int index) throws IndexOutOfBoundsException{
-//         checks if the index is between 0 and 4 inclusive
-        if (index < 0 || index > maxSize){
+//        checks if the index is between 0 and maxSize - 1 (4) inclusive
+        if (index < 0 || index >= maxSize){
             throw new IndexOutOfBoundsException();
         }
     }
@@ -38,7 +39,7 @@ public class Storable {
     //  Overloading
     public void addObject(Object object) throws IndexOutOfBoundsException{
 
-        if (size > maxSize) {
+        if (size == maxSize) {
             throw new IndexOutOfBoundsException("Storable is Full");
         }
         size += 1;

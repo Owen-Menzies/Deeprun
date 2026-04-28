@@ -6,6 +6,7 @@ import seng201.team0.models.Adventurer;
 import seng201.team0.models.DamageType;
 import seng201.team0.models.Storable;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,6 +91,24 @@ class StorableTest {
     void testSwapAdventurer(){
         assertEquals(a1,party.swapObject(0,a3));
         assertEquals(a3,party.getObject(0));
+    }
+    @Test
+    void testSize() throws Exception{
+        java.lang.reflect.Field field = Storable.class.getDeclaredField("size");
+        field.setAccessible(true);
+        int size = (int) field.get(party);
+
+        assertEquals(2,size);
+        party.addObject(a3);
+        int sizeAfter = (int) field.get(party);
+
+
+        assertEquals(3,sizeAfter);
+        party.removeObject(0);
+        int size2 = (int) field.get(party);
+        assertEquals(2,size2);
+
+
     }
 
 }
