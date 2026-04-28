@@ -85,7 +85,7 @@ public class Creature {
         this.taunt += taunt;
     }
 
-    public void removeTaunt(int taunt){
+    public void subtractTaunt(int taunt){
         isValid(this.taunt,taunt);
         this.taunt -= taunt;
     }
@@ -95,7 +95,7 @@ public class Creature {
         this.perception += perception;
     }
 
-    public void removePerception(int perception){
+    public void subtractPerception(int perception){
         isValid(this.perception,perception);
         this.perception -= perception;
     }
@@ -105,7 +105,7 @@ public class Creature {
         this.damage += damage;
     }
 
-    public void removeDamage(int damage){
+    public void subtractDamage(int damage){
         isValid(this.damage,damage);
         this.damage -= damage;
     }
@@ -116,7 +116,7 @@ public class Creature {
         this.maxHealth += maxHealth;
     }
 
-    public void removeMaxHealth(int maxHealth){
+    public void subtractMaxHealth(int maxHealth){
         isValid(this.maxHealth,maxHealth);
         this.maxHealth -= maxHealth;
     }

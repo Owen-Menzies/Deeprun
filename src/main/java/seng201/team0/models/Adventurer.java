@@ -6,20 +6,35 @@ public class Adventurer extends Creature implements Object {
     private Item armour;
     private Item weapon;
     private final int pay;
-//    Item nullItem = new Item(0,0,0,0,0,0,0,"Null","")
+
 
     public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay) {
         super(maxHealth, damage, perception, taunt, name, imagePath, damageType);
         this.pay = pay;
     }
 
-    private void isNotNull(Item item) throws NullPointerException{
+    public void decreaseStats(Item item){
+        subtractDamage(item.damage());
+        subtractMaxHealth(item.health());
+        subtractPerception(item.perception());
+        subtractTaunt(item.taunt());
+    }
+
+    public void increaseStats(Item item){
+        addDamage(item.damage());
+        addMaxHealth(item.health());
+        addPerception(item.perception());
+        addTaunt(item.taunt());
+    }
+
+
+    private void isNull(Item item) throws NullPointerException{
         // if item is not null, problem
         if (item != null) {
             throw new NullPointerException("Item is not null");
         }
     }
-    private void isNull(Item item) throws NullPointerException{
+    private void isNotNull(Item item) throws NullPointerException{
         // if item is null, problem
         if (item == null) {
             throw new NullPointerException("Item is null");
@@ -44,72 +59,87 @@ public class Adventurer extends Creature implements Object {
     }
 
     public void removeEnchantment(){
+        isNotNull(enchantment);
+        decreaseStats(enchantment);
         enchantment = null;
     }
     
     public void removeArmour(){
+        isNotNull(armour);
+        decreaseStats(armour);
         armour = null;
     }
     
     public void removeWeapon(){
+        isNotNull(weapon);
+        decreaseStats(weapon);
         weapon = null;
     }
 
     public void setEnchantment(Item enchantment) throws IllegalArgumentException{
-        isNull(enchantment);
-        isNotNull(this.enchantment);
+        isNotNull(enchantment);
+        isNull(this.enchantment);
         if (enchantment.type() != ItemType.ENCHANTMENT){
             throw new IllegalArgumentException("given Item is not an Enchantment");
         }
         this.enchantment = enchantment;
+        increaseStats(enchantment);
     }
 
     public void setArmour(Item armour){
-        isNull(armour);
-        isNotNull(this.armour);
+        isNotNull(armour);
+        isNull(this.armour);
         if (armour.type() != ItemType.ARMOUR){
             throw new IllegalArgumentException("given Item is not an Armour");
         }
         this.armour = armour;
+        increaseStats(armour);
     }
 
     public void setWeapon(Item weapon){
-        isNull(weapon);
-        isNotNull(this.weapon);
+        isNotNull(weapon);
+        isNull(this.weapon);
         if (weapon.type() != ItemType.MELEE && weapon.type() != ItemType.RANGED){
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
         this.weapon = weapon;
+        increaseStats(weapon);
     }
 
     public Item swapEnchantment(Item enchantment){
-        isNull(this.enchantment);
-        isNull(enchantment);
+        isNotNull(this.enchantment);
+        isNotNull(enchantment);
         if (enchantment.type() != ItemType.ENCHANTMENT){
             throw new IllegalArgumentException("given Item is not an Enchantment");
         }
+        decreaseStats(this.enchantment);
+        increaseStats(enchantment);
         Item currentItem = this.enchantment;
         this.enchantment = enchantment;
         return currentItem;
     }
 
     public Item swapWeapon(Item weapon){
-        isNull(this.weapon);
-        isNull(weapon);
+        isNotNull(this.weapon);
+        isNotNull(weapon);
         if (weapon.type() != ItemType.MELEE && weapon.type() != ItemType.RANGED){
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
+        decreaseStats(this.weapon);
+        increaseStats(weapon);
         Item currentItem = this.weapon;
         this.weapon = weapon;
         return currentItem;
     }
 
     public Item swapArmour(Item armour){
-        isNull(this.armour);
-        isNull(armour);
+        isNotNull(this.armour);
+        isNotNull(armour);
         if (armour.type() != ItemType.ARMOUR){
             throw new IllegalArgumentException("given Item is not an Armour");
         }
+        decreaseStats(this.weapon);
+        increaseStats(weapon);
         Item currentItem = this.armour;
         this.armour = armour;
         return currentItem;
