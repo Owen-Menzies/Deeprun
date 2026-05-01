@@ -15,9 +15,9 @@
       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
   </columnConstraints>
   <rowConstraints>
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="91.0" minHeight="10.0" prefHeight="85.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="262.0" minHeight="10.0" prefHeight="259.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="128.0" minHeight="4.0" prefHeight="4.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
       <GridPane GridPane.columnIndex="1">
@@ -56,8 +56,8 @@
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
         </columnConstraints>
         <rowConstraints>
-          <RowConstraints maxHeight="83.0" minHeight="10.0" prefHeight="83.0" vgrow="SOMETIMES" />
-          <RowConstraints maxHeight="61.0" minHeight="10.0" prefHeight="50.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="83.0" minHeight="0.0" prefHeight="2.0" vgrow="SOMETIMES" />
+          <RowConstraints maxHeight="61.0" minHeight="10.0" prefHeight="45.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
             <Button mnemonicParsing="false" onAction="#onSetupConfirmed" text="Confirm" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
@@ -72,5 +72,68 @@
             </Label>
          </children>
       </GridPane>
+      <Button fx:id="adventurerButton4" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover4" text="Button" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="30.0" left="30.0" />
+         </GridPane.margin>
+      </Button>
+      <Button fx:id="adventurerButton1" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover1" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="120.0" left="30.0" />
+         </GridPane.margin>
+      </Button>
+      <Button fx:id="adventurerButton5" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover5" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="30.0" left="151.0" />
+         </GridPane.margin>
+      </Button>
+      <Button fx:id="adventurerButton2" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover2" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="120.0" left="151.0" />
+         </GridPane.margin>
+      </Button>
+      <Button fx:id="adventurerButton6" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover6" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="30.0" />
+         </GridPane.margin>
+      </Button>
+      <Button fx:id="adventurerButton3" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover3" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+         <GridPane.margin>
+            <Insets bottom="120.0" />
+         </GridPane.margin>
+      </Button>
+      <Label text="Select three of the following adventurers" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets top="30.0" />
+         </GridPane.margin>
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="healthLabel" text="Max Health:" wrapText="true" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets left="5.0" top="75.0" />
+         </GridPane.margin>
+      </Label>
+      <Label fx:id="damageLabel" text="Damage:" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets left="5.0" top="100.0" />
+         </GridPane.margin>
+      </Label>
+      <Label fx:id="perceptionLabel" text="Perception:" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets left="5.0" top="125.0" />
+         </GridPane.margin>
+      </Label>
+      <Label fx:id="tauntLabel" text="Taunt: " GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets left="5.0" top="150.0" />
+         </GridPane.margin>
+      </Label>
+      <Label fx:id="payLabel" text="Pay:" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+         <GridPane.margin>
+            <Insets left="5.0" top="175.0" />
+         </GridPane.margin>
+      </Label>
    </children>
 </GridPane>
