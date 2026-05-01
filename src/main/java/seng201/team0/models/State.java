@@ -80,6 +80,36 @@ public class State {
         return party;
     }
 
+    //Returns true and adds adventurer to party if size of party is not at capacity, false otherwise.
+    public boolean addAdventurerToParty(Adventurer adventurer) {
+        try {
+            getParty().addObject(adventurer);
+            return true;
+        } catch (IndexOutOfBoundsException e) {
+            return false;
+        }
+    }
+
+    //Returns true and removes adventurer from party if there is one at the index, false otherwise
+    public boolean removeAdventurerFromParty(int index) {
+        try {
+            getParty().removeObject(index);
+            return true;
+        } catch (IndexOutOfBoundsException e) {
+            return false;
+        }
+    }
+
+    //Returns true and swaps adventurers if valid index, returns false otherwise
+    public boolean swapAdventurers(int index, Adventurer adventurer) {
+        try {
+            getParty().swapObject(index, adventurer);
+            return true;
+        } catch  (IndexOutOfBoundsException e) {
+            return false;
+        }
+    }
+
     public Guild getGuild() {
         return guild;
     }
