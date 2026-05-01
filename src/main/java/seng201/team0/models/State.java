@@ -110,6 +110,15 @@ public class State {
         }
     }
 
+    public boolean getAdventurer(int index) {
+        try {
+            getParty().getObject(index);
+            return true;
+        } catch (IndexOutOfBoundsException e) {
+            return false;
+        }
+    }
+
     public Guild getGuild() {
         return guild;
     }

@@ -2,14 +2,31 @@ package seng201.team0.models;
 
 public class Adventurer extends Creature implements Object {
 
+    private static final int MAXHEALTHRANGE = 10;
+    private static final int DAMAGERANGE = 10;
+    private static final int PERCEPTIONRANGE = 10;
+    private static final int TAUNTRANGE = 10;
+    private static final int PAYRANGE = 10;
     private Item enchantment;
     private Item armour;
     private Item weapon;
     private final int pay;
+    private String name;
 
 
     public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay) {
         super(maxHealth, damage, perception, taunt, name, imagePath, damageType);
+        this.pay = pay;
+    }
+
+    //randomizes adventurer stats between 1 and their respected ranges.
+    public Adventurer() {
+        int maxHealth = (int)(Math.random()* MAXHEALTHRANGE) + 1;
+        int damage = (int)(Math.random()* DAMAGERANGE) + 1;
+        int perception = (int)(Math.random()* PERCEPTIONRANGE) + 1;
+        int taunt = (int)(Math.random()*TAUNTRANGE) + 1;
+        int pay = (int)(Math.random()* PAYRANGE) + 1;
+        super(maxHealth, damage, perception, taunt, "temp", "temp", DamageType.SINGLE);
         this.pay = pay;
     }
 
@@ -150,7 +167,4 @@ public class Adventurer extends Creature implements Object {
         this.armour = armour;
         return currentItem;
     }
-
-
-
 }
