@@ -62,7 +62,11 @@ public class SetupContinuedScreenController extends ScreenController {
 
     @FXML
     public void onSetupConfirmed() {
-        if (difficultySelected()) {
+        System.out.println(selectedAdventurers);
+        if (difficultySelected() && threeSelected()) {
+            for (Adventurer adventurer : selectedAdventurers) {
+                getState().addAdventurerToParty(adventurer);
+            }
             getState().onSetupContinuedComplete();
         }
     }
@@ -122,12 +126,95 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     @FXML
+    public void selectAdventurer(int index) {
+        selectedAdventurers.add(adventurerOptions.get(index));
+    }
+
+    public void unselectAdventurer(int index) {
+        selectedAdventurers.remove(adventurerOptions.get(index));
+    }
+
+    @FXML
+    public void onAdventurerButton1Clicked() {
+        if (adventurerButton1.getOpacity() == 0.5) {
+            unselectAdventurer(0);
+            adventurerButton1.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(0);
+            adventurerButton1.setOpacity(0.5);
+        }
+    }
+
+    @FXML
+    public void onAdventurerButton2Clicked() {
+        if (adventurerButton2.getOpacity() == 0.5) {
+            unselectAdventurer(1);
+            adventurerButton2.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(1);
+            adventurerButton2.setOpacity(0.5);
+        }
+    }
+
+    @FXML
+    public void onAdventurerButton3Clicked() {
+        if (adventurerButton3.getOpacity() == 0.5) {
+            unselectAdventurer(2);
+            adventurerButton3.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(2);
+            adventurerButton3.setOpacity(0.5);
+        }
+    }
+
+    @FXML
+    public void onAdventurerButton4Clicked() {
+        if (adventurerButton4.getOpacity() == 0.5) {
+            unselectAdventurer(3);
+            adventurerButton4.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(3);
+            adventurerButton4.setOpacity(0.5);
+        }
+    }
+
+    @FXML
+    public void onAdventurerButton5Clicked() {
+        if (adventurerButton5.getOpacity() == 0.5) {
+            unselectAdventurer(4);
+            adventurerButton5.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(4);
+            adventurerButton5.setOpacity(0.5);
+        }
+    }
+
+    @FXML
+    public void onAdventurerButton6Clicked() {
+        if (adventurerButton6.getOpacity() == 0.5) {
+            unselectAdventurer(5);
+            adventurerButton6.setOpacity(1);
+        } else if (selectedAdventurers.size() != 3) {
+            selectAdventurer(5);
+            adventurerButton6.setOpacity(0.5);
+        }
+    }
+
+    @FXML
     public void changeStatsLabels(Adventurer adventurer) {
         healthLabel.setText("Max Health: " + adventurer.getMaxHealth());
         damageLabel.setText("Damage: " + adventurer.getDamage());
         perceptionLabel.setText("Perception: " + adventurer.getPerception());
         tauntLabel.setText("Taunt: " + adventurer.getTaunt());
         payLabel.setText("Pay: " + adventurer.getPay());
+    }
+
+    public boolean threeSelected() {
+        if (selectedAdventurers.size() != 3) {
+            errorMessageLabel.setText("Please select three adventurers");
+            return false;
+        }
+        return true;
     }
 
     public boolean difficultySelected() {

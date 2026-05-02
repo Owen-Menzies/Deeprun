@@ -72,32 +72,32 @@
             </Label>
          </children>
       </GridPane>
-      <Button fx:id="adventurerButton4" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover4" text="Button" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton4" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton4Clicked" onMouseEntered="#onHover4" text="Button" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="30.0" left="30.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="adventurerButton1" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover1" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton1" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton1Clicked" onMouseEntered="#onHover1" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="120.0" left="30.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="adventurerButton5" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover5" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton5" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton5Clicked" onMouseEntered="#onHover5" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="30.0" left="151.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="adventurerButton2" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover2" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton2" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton2Clicked" onMouseEntered="#onHover2" text="Button" GridPane.columnSpan="2" GridPane.halignment="LEFT" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="120.0" left="151.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="adventurerButton6" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover6" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton6" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton6Clicked" onMouseEntered="#onHover6" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="30.0" />
          </GridPane.margin>
       </Button>
-      <Button fx:id="adventurerButton3" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onMouseEntered="#onHover3" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
+      <Button fx:id="adventurerButton3" minHeight="50.0" minWidth="52.0" mnemonicParsing="false" onAction="#onAdventurerButton3Clicked" onMouseEntered="#onHover3" text="Button" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="BOTTOM">
          <GridPane.margin>
             <Insets bottom="120.0" />
          </GridPane.margin>
