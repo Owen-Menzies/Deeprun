@@ -30,6 +30,9 @@ public class Storable {
         }
     }
 
+    public int getSize() {
+        return size;
+    }
 
     public void addObject(Object object, int index) {
         withinRange(index,0,size-1);

@@ -1,4 +1,116 @@
 package seng201.team0.models;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+
+
 public class Guild {
+    static final int MAX_RESERVE_SIZE = 10;
+    static final int REFRESH_INCREASE = 10;
+    private State state;
+    private ArrayList<Item> shopItems;
+    private ArrayList<Item> storageItems =  new ArrayList<>();
+    private ArrayList<Adventurer> availableAdventurers;
+    private ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
+    private Map<ItemRarity, Double> rarityChances = new HashMap<>();
+    private int adventurerRefreshPrice = 0;
+    private int itemRefreshPrice = 0;
+
+    public Guild(State state) {
+        rarityChances.put(ItemRarity.COMMON, 0.5);
+        rarityChances.put(ItemRarity.UNCOMMON, 0.3);
+        rarityChances.put(ItemRarity.RARE, 0.15);
+        rarityChances.put(ItemRarity.LEGENDARY, 0.05);
+        refreshItems();
+        refreshAdventurers();
+    }
+
+    public ArrayList<Item> getShopItems() {
+        return shopItems;
+    }
+
+    public ArrayList<Item> getStorageItems() {
+        return storageItems;
+    }
+
+    public ArrayList<Adventurer> getAvailableAdventurers() {
+        return availableAdventurers;
+    }
+
+    public ArrayList<Adventurer> getReserveAdventurers() {
+        return reserveAdventurers;
+    }
+
+    public Map<ItemRarity, Double> getRarityChances() {
+        return rarityChances;
+    }
+
+    public int getAdventurerRefreshPrice() {
+        return adventurerRefreshPrice;
+    }
+
+    public int getItemRefreshPrice() {
+        return itemRefreshPrice;
+    }
+
+    public int getReserveSize() {
+        return reserveAdventurers.size();
+    }
+
+    public boolean refreshItems() {
+        if (state.spendGold(itemRefreshPrice)) {
+            shopItems = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                shopItems.add(state.generateItem());
+            }
+            itemRefreshPrice += REFRESH_INCREASE;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean refreshAdventurers() {
+        if (state.spendGold(adventurerRefreshPrice)) {
+            availableAdventurers = new ArrayList<>();
+            for (int i = 0; i < 3; i++) {
+                availableAdventurers.add(new Adventurer());
+            }
+            adventurerRefreshPrice += REFRESH_INCREASE;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean purchaseAdventurer(Adventurer adventurer) {
+        int price = adventurer.getHiringCost();
+        if (state.getGold() < price) {
+            return false;
+        }
+        if (!state.addAdventurerToParty(adventurer)) {
+            if (!addToReserves(adventurer)) {
+                return false;
+            }
+        }
+        state.spendGold(price);
+        return true;
+    }
+
+    public boolean addToReserves(Adventurer adventurer) {
+        if (getReserveSize() < MAX_RESERVE_SIZE) {
+            reserveAdventurers.add(adventurer);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public boolean fireAdventurer(int index) {
+        if (getReserveSize() == 0) {
+            return false;
+        } else {
+            reserveAdventurers.remove(index);
+            return true;
+        }
+    }
 }

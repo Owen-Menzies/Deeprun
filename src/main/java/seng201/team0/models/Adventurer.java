@@ -7,10 +7,12 @@ public class Adventurer extends Creature implements Object {
     private static final int PERCEPTIONRANGE = 10;
     private static final int TAUNTRANGE = 10;
     private static final int PAYRANGE = 10;
+    private static final int HIRINGCOSTRANGE = 100;
     private Item enchantment;
     private Item armour;
     private Item weapon;
     private final int pay;
+    private int hiringCost;
     private String name;
 
 
@@ -26,7 +28,9 @@ public class Adventurer extends Creature implements Object {
         int perception = (int)(Math.random()* PERCEPTIONRANGE) + 1;
         int taunt = (int)(Math.random()*TAUNTRANGE) + 1;
         int pay = (int)(Math.random()* PAYRANGE) + 1;
+        int hiringCost = (int)(Math.random()* HIRINGCOSTRANGE) + 1;
         super(maxHealth, damage, perception, taunt, "temp", "temp", DamageType.SINGLE);
+        this.hiringCost = hiringCost;
         this.pay = pay;
     }
 
@@ -74,6 +78,8 @@ public class Adventurer extends Creature implements Object {
     public int getPay() {
         return pay;
     }
+
+    public int getHiringCost() { return hiringCost; }
 
     public void removeEnchantment(){
         isNotNull(enchantment);

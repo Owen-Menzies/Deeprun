@@ -80,6 +80,7 @@ public class State {
         return party;
     }
 
+
     //Returns true and adds adventurer to party if size of party is not at capacity, false otherwise.
     public boolean addAdventurerToParty(Adventurer adventurer) {
         try {
@@ -117,6 +118,26 @@ public class State {
         } catch (IndexOutOfBoundsException e) {
             return false;
         }
+    }
+
+    public boolean spendGold(int price) {
+        if (gold >= price) {
+            gold -= price;
+            return true;
+        }
+        return false;
+    }
+
+    public void gainGold(int gold) {
+        this.gold += gold;
+    }
+
+    public Item generateItem() {
+        return new Item(0, 0, 0, 0, 0, ItemType.MELEE, ItemRarity.COMMON, DamageType.SINGLE, "", "");
+    }
+
+    public int getPartySize() {
+        return party.getSize();
     }
 
     public Guild getGuild() {
