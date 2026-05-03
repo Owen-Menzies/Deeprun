@@ -94,19 +94,11 @@ class StorableTest {
     }
     @Test
     void testSize() throws Exception{
-        java.lang.reflect.Field field = Storable.class.getDeclaredField("size");
-        field.setAccessible(true);
-        int size = (int) field.get(party);
-
-        assertEquals(2,size);
+        assertEquals(2,party.getSize());
         party.addObject(a3);
-        int sizeAfter = (int) field.get(party);
-
-
-        assertEquals(3,sizeAfter);
+        assertEquals(3,party.getSize());
         party.removeObject(0);
-        int size2 = (int) field.get(party);
-        assertEquals(2,size2);
+        assertEquals(2,party.getSize());
 
 
     }

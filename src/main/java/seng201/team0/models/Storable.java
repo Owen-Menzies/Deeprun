@@ -4,12 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Storable {
-    private int size;
     private final List<Object> objects = new ArrayList<>();
     private final int maxSize;
 
     public Storable(int maxSize) {
-        this.size = 0;
         this.maxSize = maxSize;
 
     }
@@ -31,29 +29,28 @@ public class Storable {
     }
 
     public int getSize() {
-        return size;
+        return objects.size();
     }
 
     public void addObject(Object object, int index) {
-        withinRange(index,0,size-1);
+        withinRange(index,0,objects.size()-1);
         objects.set(index,object);
     }
 
     //  Overloading
     public void addObject(Object object) throws IndexOutOfBoundsException{
 
-        if (size == maxSize) {
+        if (objects.size() == maxSize) {
             throw new IndexOutOfBoundsException("Storable is Full");
         }
-        size += 1;
         objects.add(object);
 
     }
 
-    public void removeObject(int index) throws IndexOutOfBoundsException{
-        withinRange(index,0,size-1);
-        objects.remove(index);
-        size -= 1;
+    public Object removeObject(int index) throws IndexOutOfBoundsException{
+        withinRange(index,0,objects.size()-1);
+        return objects.remove(index);
+
     }
 
 
@@ -68,11 +65,13 @@ public class Storable {
     }
 
     public Object swapObject(int index, Object object){
-        withinRange(index,0,size-1);
+        withinRange(index,0,objects.size()-1);
         Object currentObject = getObject(index);
         addObject(object,index);
         return currentObject;
     }
 
-
+    public int getMaxSize() {
+        return maxSize;
+    }
 }

@@ -14,7 +14,7 @@ public class State {
     private Guild guild;
     private Difficulty difficulty;
     private ScreenNavigator navigator;
-    private List<Item> inventory;
+    private Storable inventory;
 
     private final int MAX_PARTY_SIZE = 5;
 
@@ -133,7 +133,7 @@ public class State {
     }
 
     public Item generateItem() {
-        return new Item(0, 0, 0, 0, 0, ItemType.MELEE, ItemRarity.COMMON, DamageType.SINGLE, "", "");
+        return new Item(0, 0, 0, 0, 0, 0, ItemType.MELEE, ItemRarity.COMMON, DamageType.SINGLE, "", "");
     }
 
     public int getPartySize() {
@@ -164,11 +164,11 @@ public class State {
         this.navigator = navigator;
     }
 
-    public List<Item> getInventory() {
+    public Storable getInventory() {
         return inventory;
     }
 
-    public void setInventory(List<Item> inventory) {
+    public void setInventory(Storable inventory) {
         this.inventory = inventory;
     }
 }

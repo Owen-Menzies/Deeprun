@@ -1,7 +1,8 @@
 package seng201.team0.models;
 
 public record Item(int damage,
-                   int health,
+                   int maxHealth,
+                   int currentHealth,
                    int perception,
                    int taunt,
                    int cost,

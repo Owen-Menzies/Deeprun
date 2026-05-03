@@ -36,16 +36,17 @@ public class Adventurer extends Creature implements Object {
 
     public void decreaseStats(Item item){
         subtractDamage(item.damage());
-        subtractMaxHealth(item.health());
+        subtractMaxHealth(item.maxHealth());
         subtractPerception(item.perception());
         subtractTaunt(item.taunt());
     }
 
     public void increaseStats(Item item){
         addDamage(item.damage());
-        addMaxHealth(item.health());
+        addMaxHealth(item.maxHealth());
         addPerception(item.perception());
         addTaunt(item.taunt());
+        healDamage(item.currentHealth());
     }
 
 
@@ -172,5 +173,13 @@ public class Adventurer extends Creature implements Object {
         Item currentItem = this.armour;
         this.armour = armour;
         return currentItem;
+    }
+
+    public void usePotion(Item potion){
+        isNotNull(potion);
+        if (potion.type() != ItemType.POTION){
+            throw new IllegalArgumentException("given Item is not a potion");
+        }
+        increaseStats(potion);
     }
 }
