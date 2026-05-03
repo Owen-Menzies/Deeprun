@@ -23,13 +23,15 @@ public class Adventurer extends Creature implements Object {
 
     //randomizes adventurer stats between 1 and their respected ranges.
     public Adventurer() {
+        seng201.team0.models.nameGenerator generator = new nameGenerator();
         int maxHealth = (int)(Math.random()* MAXHEALTHRANGE) + 1;
         int damage = (int)(Math.random()* DAMAGERANGE) + 1;
         int perception = (int)(Math.random()* PERCEPTIONRANGE) + 1;
         int taunt = (int)(Math.random()*TAUNTRANGE) + 1;
         int pay = (int)(Math.random()* PAYRANGE) + 1;
         int hiringCost = (int)(Math.random()* HIRINGCOSTRANGE) + 1;
-        super(maxHealth, damage, perception, taunt, "temp", "temp", DamageType.SINGLE);
+        String name = generator.generateAdventurerName();
+        super(maxHealth, damage, perception, taunt, name, "temp", DamageType.SINGLE);
         this.hiringCost = hiringCost;
         this.pay = pay;
     }
