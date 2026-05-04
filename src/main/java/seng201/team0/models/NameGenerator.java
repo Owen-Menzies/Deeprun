@@ -1,8 +1,6 @@
 package seng201.team0.models;
 
-import java.util.ArrayList;
-
-public class nameGenerator {
+public class NameGenerator {
     static final String[] ADVENTURERNAMES = {
             "Aelar", "Tharion", "Lyraen", "Kaelith", "Draeven",
             "Sylvara", "Morgran", "Elyndor", "Vaelis", "Zorath",
@@ -27,7 +25,7 @@ public class nameGenerator {
     };
     private int adventurerNameSize;
 
-    public nameGenerator() {
+    public NameGenerator() {
         adventurerNameSize = ADVENTURERNAMES.length;
     }
 

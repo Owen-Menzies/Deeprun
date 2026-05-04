@@ -39,7 +39,8 @@ public class Adventurer extends Creature implements Object {
         int hiringCost = rand.nextInt(1,HIRINGCOSTRANGE);
         this.hiringCost = hiringCost;
         this.pay = pay;
-        super(maxHealth, damage, perception,  taunt, "","", DamageType.SINGLE);
+        NameGenerator nameGenerator = new NameGenerator();
+        super(maxHealth, damage, perception,  taunt, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
     }
 
     public void decreaseStats(Item item){
