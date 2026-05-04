@@ -74,4 +74,7 @@ public class Storable {
     public int getMaxSize() {
         return maxSize;
     }
+    public List<Object> getAllObjects(){
+        return objects;
+    }
 }

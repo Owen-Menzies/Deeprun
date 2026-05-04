@@ -1,5 +1,8 @@
 package seng201.team0.models;
 
+import java.util.Optional;
+import java.util.Random;
+
 public class Creature {
     private int maxHealth;
     private int currentHealth;
@@ -11,6 +14,23 @@ public class Creature {
     private DamageType damageType;
 
 
+    private static final int MAXHEALTHRANGE = 11;
+    private static final int DAMAGERANGE = 11;
+    private static final int PERCEPTIONRANGE = 11;
+    private static final int TAUNTRANGE = 11;
+
+
+    public Creature(int seed) {
+        Random rand = new Random(seed);
+
+        this.maxHealth = rand.nextInt(1,MAXHEALTHRANGE) ;
+        this.damage = rand.nextInt(1,DAMAGERANGE);
+        this.perception = rand.nextInt(1,PERCEPTIONRANGE);
+        this.taunt = rand.nextInt(1,TAUNTRANGE);
+        name = "Random Monster";
+        imagePath = "";
+        damageType = DamageType.SINGLE;
+    }
 
     public Creature(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType) {
         this.maxHealth = maxHealth;
@@ -146,5 +166,10 @@ public class Creature {
             currentHealth = maxHealth;
         }
 
+    }
+
+    @Override
+    public String toString() {
+        return "Creature(MaxHealth:"+ maxHealth + " Damage:"+damage+" Perception:"+perception+" Taunt:"+taunt;
     }
 }

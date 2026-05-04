@@ -1,6 +1,10 @@
 package seng201.team0.models;
 
+import java.util.Random;
+
 public class Adventurer extends Creature implements Object {
+
+
 
     private static final int MAXHEALTHRANGE = 10;
     private static final int DAMAGERANGE = 10;
@@ -8,6 +12,7 @@ public class Adventurer extends Creature implements Object {
     private static final int TAUNTRANGE = 10;
     private static final int PAYRANGE = 10;
     private static final int HIRINGCOSTRANGE = 100;
+
     private Item enchantment;
     private Item armour;
     private Item weapon;
@@ -23,15 +28,18 @@ public class Adventurer extends Creature implements Object {
 
     //randomizes adventurer stats between 1 and their respected ranges.
     public Adventurer() {
-        int maxHealth = (int)(Math.random()* MAXHEALTHRANGE) + 1;
-        int damage = (int)(Math.random()* DAMAGERANGE) + 1;
-        int perception = (int)(Math.random()* PERCEPTIONRANGE) + 1;
-        int taunt = (int)(Math.random()*TAUNTRANGE) + 1;
-        int pay = (int)(Math.random()* PAYRANGE) + 1;
-        int hiringCost = (int)(Math.random()* HIRINGCOSTRANGE) + 1;
-        super(maxHealth, damage, perception, taunt, "temp", "temp", DamageType.SINGLE);
+        Random rand = new Random(1);
+
+        int maxHealth = rand.nextInt(1,MAXHEALTHRANGE) ;
+        int damage = rand.nextInt(1,DAMAGERANGE);
+        int perception = rand.nextInt(1,PERCEPTIONRANGE);
+        int taunt = rand.nextInt(1,TAUNTRANGE);
+
+        int pay = rand.nextInt(1,PAYRANGE) ;
+        int hiringCost = rand.nextInt(1,HIRINGCOSTRANGE);
         this.hiringCost = hiringCost;
         this.pay = pay;
+        super(maxHealth, damage, perception,  taunt, "","", DamageType.SINGLE);
     }
 
     public void decreaseStats(Item item){

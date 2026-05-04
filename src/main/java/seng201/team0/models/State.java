@@ -24,6 +24,11 @@ public class State {
         party = new Storable(MAX_PARTY_SIZE);
     }
 
+    // for testing so that you can create a State and thus a party without launching the screen
+    public State(Storable party){
+        this.party = party;
+    }
+
     public State() {}
 
     public void onSetupComplete(String name, int numExpeditions) {
