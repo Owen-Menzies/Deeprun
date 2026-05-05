@@ -50,7 +50,7 @@ public class SetupContinuedScreenController extends ScreenController {
     @FXML
     public void initialize() {
         for (int i = 0; i < 7; i ++) {
-            adventurerOptions.add(new Adventurer());
+            adventurerOptions.add(new Adventurer(getState().getRand()));
         }
         adventurerButton1.setText(adventurerOptions.get(0).getName());
         adventurerButton2.setText(adventurerOptions.get(1).getName());

@@ -22,6 +22,7 @@ public class Guild {
         rarityChances.put(ItemRarity.UNCOMMON, 0.3);
         rarityChances.put(ItemRarity.RARE, 0.15);
         rarityChances.put(ItemRarity.LEGENDARY, 0.05);
+        this.state = state;
         refreshItems();
         refreshAdventurers();
     }
@@ -74,7 +75,7 @@ public class Guild {
         if (state.spendGold(adventurerRefreshPrice)) {
             availableAdventurers = new ArrayList<>();
             for (int i = 0; i < 3; i++) {
-                availableAdventurers.add(new Adventurer());
+                availableAdventurers.add(new Adventurer(state.getRand()));
             }
             adventurerRefreshPrice += REFRESH_INCREASE;
             return true;

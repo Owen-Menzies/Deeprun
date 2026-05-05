@@ -1,5 +1,7 @@
 package seng201.team0.models;
 
+import java.util.Random;
+
 public class NameGenerator {
     static final String[] ADVENTURERNAMES = {
             "Aelar", "Tharion", "Lyraen", "Kaelith", "Draeven",
@@ -23,14 +25,16 @@ public class NameGenerator {
             "Luthien", "Varik", "Nyelle", "Damaris", "Toriel",
             "Zevara", "Calen", "Isryn", "Valkor", "Elric"
     };
+    private Random rand;
     private int adventurerNameSize;
 
-    public NameGenerator() {
+    public NameGenerator(Random rand) {
+        this.rand = rand;
         adventurerNameSize = ADVENTURERNAMES.length;
     }
 
     public String generateAdventurerName(){
-        int index = (int)(Math.random() * adventurerNameSize);
+        int index = rand.nextInt(adventurerNameSize);
         return ADVENTURERNAMES[index];
     }
 }

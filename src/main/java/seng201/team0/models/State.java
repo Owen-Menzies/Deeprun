@@ -3,6 +3,7 @@ package seng201.team0.models;
 import seng201.team0.gui.ScreenNavigator;
 
 import java.util.List;
+import java.util.Random;
 
 public class State {
     private int gold;
@@ -10,6 +11,7 @@ public class State {
     private int expeditionNumber;
     private int maxExpeditions;
     private int points;
+    private Random rand = new Random(1);
     private Storable party;
     private Guild guild;
     private Difficulty difficulty;
@@ -40,6 +42,8 @@ public class State {
     public void onSetupContinuedComplete() {
         navigator.launchGuildScreen(this);
     }
+
+    public Random getRand() { return rand; }
 
     public int getGold() {
         return gold;

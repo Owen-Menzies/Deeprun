@@ -27,9 +27,7 @@ public class Adventurer extends Creature implements Object {
     }
 
     //randomizes adventurer stats between 1 and their respected ranges.
-    public Adventurer() {
-        Random rand = new Random(1);
-
+    public Adventurer(Random rand) {
         int maxHealth = rand.nextInt(1,MAXHEALTHRANGE) ;
         int damage = rand.nextInt(1,DAMAGERANGE);
         int perception = rand.nextInt(1,PERCEPTIONRANGE);
@@ -39,7 +37,7 @@ public class Adventurer extends Creature implements Object {
         int hiringCost = rand.nextInt(1,HIRINGCOSTRANGE);
         this.hiringCost = hiringCost;
         this.pay = pay;
-        NameGenerator nameGenerator = new NameGenerator();
+        NameGenerator nameGenerator = new NameGenerator(rand);
         super(maxHealth, damage, perception,  taunt, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
     }
 
