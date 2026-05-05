@@ -120,13 +120,8 @@ public class State {
         }
     }
 
-    public boolean getAdventurer(int index) {
-        try {
-            getParty().getObject(index);
-            return true;
-        } catch (IndexOutOfBoundsException e) {
-            return false;
-        }
+    public Adventurer getAdventurer(int index) {
+        return (Adventurer) party.getObject(index);
     }
 
     public boolean spendGold(int price) {

@@ -62,7 +62,6 @@ public class SetupContinuedScreenController extends ScreenController {
 
     @FXML
     public void onSetupConfirmed() {
-        System.out.println(selectedAdventurers);
         if (difficultySelected() && threeSelected()) {
             for (Adventurer adventurer : selectedAdventurers) {
                 getState().addAdventurerToParty(adventurer);
