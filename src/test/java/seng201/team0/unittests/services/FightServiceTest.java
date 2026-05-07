@@ -22,6 +22,7 @@ class FightServiceTest {
     private FightService fightService;
     private State state;
     private List<Creature> monsters = new ArrayList<>();
+
     /**
      * Setup before each test, we create two objects, one an actual
      * instance of our CounterService class, and another a mocked version
@@ -29,12 +30,13 @@ class FightServiceTest {
      */
     @BeforeEach
     public void setupTest() {
+        Random rand = new Random(1);
         // Use CounterService directly
 
         
         state = new State(new Storable(5));
         for (int i = 0; i < 5; i++) {
-            state.addAdventurerToParty(new Adventurer());
+            state.addAdventurerToParty(new Adventurer(rand));
 //            System.out.println("state.getParty().getAllObjects().getLast() = " + state.getParty().getAllObjects().getLast());
         }
 

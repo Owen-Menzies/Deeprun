@@ -12,12 +12,16 @@ import java.util.Random;
 
 public class FightService {
     private List<Creature> turnOrder = new ArrayList<>();
-    private State state;
+    private final State state;
     private List<Creature> positionsOfMonsters;
     private List<Adventurer> positionsOfAdventurers = new ArrayList<>();
+    private int numMonsters;
+    private int numAdventurers;
 
     public FightService(State state, List<Creature> monsters) {
         this.state = state;
+        this.numMonsters = monsters.size();
+
         // shuffle the order of monsters for more unique fights
         Collections.shuffle(monsters);
         this.positionsOfMonsters = monsters;
@@ -27,7 +31,7 @@ public class FightService {
             positionsOfAdventurers.add((Adventurer) object);
             tempTurnOrder.add((Creature) positionsOfAdventurers.getLast());
         }
-
+        this.numAdventurers = state.getPartySize();
         int totalPerception = 0;
         for(Creature creature : tempTurnOrder){
             totalPerception += creature.getPerception();
@@ -61,5 +65,7 @@ public class FightService {
     public List<Creature> getPositionsOfMonsters() {
         return positionsOfMonsters;
     }
+
+
 }
 

@@ -11,7 +11,7 @@ import java.util.Set;
 
 public class EncounterService {
     private List<Encounter> encounters;
-    private Set<Encounter> previousEncounters = new HashSet<Encounter>();
+    private final Set<Encounter> previousEncounters = new HashSet<Encounter>();
     private Encounter currentEncounter;
 
     public void generateNextEncounter() {
