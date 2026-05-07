@@ -24,6 +24,7 @@ public class State {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
         party = new Storable(MAX_PARTY_SIZE);
+        guild = new Guild(this);
     }
 
     // for testing so that you can create a State and thus a party without launching the screen

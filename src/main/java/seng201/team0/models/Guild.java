@@ -83,6 +83,14 @@ public class Guild {
         return false;
     }
 
+    public Adventurer getReserveAdventurer(int i) throws IndexOutOfBoundsException {
+        try {
+            return reserveAdventurers.get(i);
+        }  catch (IndexOutOfBoundsException e) {
+            throw new IndexOutOfBoundsException();
+        }
+    }
+
     public boolean purchaseAdventurer(Adventurer adventurer) {
         int price = adventurer.getHiringCost();
         if (state.getGold() < price) {
