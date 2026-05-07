@@ -23,8 +23,6 @@ public class Guild {
         rarityChances.put(ItemRarity.RARE, 0.15);
         rarityChances.put(ItemRarity.LEGENDARY, 0.05);
         this.state = state;
-        refreshItems();
-        refreshAdventurers();
     }
 
     public ArrayList<Item> getShopItems() {
@@ -38,6 +36,8 @@ public class Guild {
     public ArrayList<Adventurer> getAvailableAdventurers() {
         return availableAdventurers;
     }
+
+    public Adventurer getAvailableAdventurer(int i) { return availableAdventurers.get(i); }
 
     public ArrayList<Adventurer> getReserveAdventurers() {
         return reserveAdventurers;
@@ -74,13 +74,18 @@ public class Guild {
     public boolean refreshAdventurers() {
         if (state.spendGold(adventurerRefreshPrice)) {
             availableAdventurers = new ArrayList<>();
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 5; i++) {
                 availableAdventurers.add(new Adventurer(state.getRand()));
             }
             adventurerRefreshPrice += REFRESH_INCREASE;
             return true;
         }
         return false;
+    }
+
+    public void initializeMarket() {
+        refreshItems();
+        refreshAdventurers();
     }
 
     public Adventurer getReserveAdventurer(int i) throws IndexOutOfBoundsException {

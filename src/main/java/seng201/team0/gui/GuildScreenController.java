@@ -27,6 +27,15 @@ public class GuildScreenController extends ScreenController {
     @FXML private Button bottomButton5;
     @FXML private Button actionButton1;
     @FXML private Button actionButton2;
+    @FXML private Label errorLabel;
+    @FXML private Label infoLabel1;
+    @FXML private Label infoLabel2;
+    @FXML private Label infoLabel3;
+    @FXML private Label infoLabel4;
+    @FXML private Label infoLabel5;
+    @FXML private Label infoLabel6;
+    @FXML private Label infoLabel7;
+    @FXML private Label infoLabel8;
     private ArrayList<Button> topButtons = new ArrayList<>();
     private ArrayList<Button> bottomButtons = new ArrayList<>();
 
@@ -37,6 +46,7 @@ public class GuildScreenController extends ScreenController {
     protected GuildScreenController(State state) {
         super(state);
         this.guild = state.getGuild();
+        guild.initializeMarket();
     }
 
     @FXML
@@ -58,14 +68,32 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void swapToMarket() {
-
+        if (allowedToChange()) {
+            guildPage = "Market";
+            topButtonsLabel.setText("Adventurers for hire:");
+            bottomButtonsLabel.setText("Items for sale:");
+            actionButton1.setText("Purchase");
+            actionButton2.setText("");
+            actionButton2.setDisable(true);
+            actionButton2.setOpacity(0.5);
+            for (int i=0; i < 5; i++) {
+                topButtons.get(i).setDisable(false);
+                topButtons.get(i).setOpacity(1);
+                topButtons.get(i).setText(guild.getAvailableAdventurer(i).getName());
+                // Need to implement bottom buttons for available items
+            }
+        }
     }
 
     @FXML void swapToAdventurers() {
-        if (!guildPage.equals("Adventurers") && allowedToChange()) {
+        if (allowedToChange()) {
             guildPage = "Adventurers";
             topButtonsLabel.setText("Party:");
             bottomButtonsLabel.setText("Reserve Adventurers:");
+            actionButton1.setText("Swap");
+            actionButton2.setText("Retire");
+            actionButton2.setDisable(false);
+            actionButton2.setOpacity(1);
             for (int i=0; i < 5; i++) {
                 if (i < getState().getPartySize()) {
                     topButtons.get(i).setDisable(false);
@@ -99,6 +127,62 @@ public class GuildScreenController extends ScreenController {
 
     @FXML void onAction2() {
 
+    }
+
+    @FXML void onTopButton1() {
+        if (guildPage.equals("Adventurers")) {
+
+        }
+    }
+
+    @FXML void onTopHover1() { onHover(true, 0); }
+    @FXML void onTopHover2() { onHover(true, 1); }
+    @FXML void onTopHover3() { onHover(true, 2); }
+    @FXML void onTopHover4() { onHover(true, 3); }
+    @FXML void onTopHover5() { onHover(true, 4); }
+    @FXML void onBottomHover1() { onHover(false, 0); }
+    @FXML void onBottomHover2() { onHover(false, 1); }
+    @FXML void onBottomHover3() { onHover(false, 2); }
+    @FXML void onBottomHover4() { onHover(false, 3); }
+    @FXML void onBottomHover5() { onHover(false, 4); }
+
+
+    public void onHover(boolean top, int i) {
+        if (guildPage.equals("Adventurers")) {
+            if (top) {
+                onHoverAdventurers(getState().getAdventurer(i));
+            } else {
+                onHoverAdventurers(guild.getReserveAdventurer(i));
+            }
+        } if (guildPage.equals("Market")) {
+            if (top) {
+                onHoverMarketAdventurers(guild.getAvailableAdventurer(i));
+            } else {
+                //implement onHoverMarketItems when items are implemented in guild
+            }
+        }
+    }
+
+    @FXML void onHoverAdventurers(Adventurer adventurer) {
+        infoLabel1.setText("Max Health: " + adventurer.getMaxHealth());
+        infoLabel2.setText("Damage: " + adventurer.getDamage());
+        infoLabel3.setText("Perception: " + adventurer.getPerception());
+        infoLabel4.setText("Taunt: " + adventurer.getTaunt());
+        infoLabel5.setText("Pay: " + adventurer.getPay());
+        infoLabel6.setText("Enchantment: " + adventurer.getEnchantment());
+        infoLabel7.setText("Armour: " + adventurer.getArmour());
+        infoLabel8.setText("Weapon: " + adventurer.getWeapon());
+    }
+
+    @FXML void onHoverMarketAdventurers(Adventurer adventurer) {
+        infoLabel1.setText("");
+        infoLabel2.setText("Max Health: " + adventurer.getMaxHealth());
+        infoLabel3.setText("Damage: " + adventurer.getDamage());
+        infoLabel4.setText("Perception: " + adventurer.getPerception());
+        infoLabel5.setText("Taunt: " + adventurer.getTaunt());
+        infoLabel6.setText("Pay: " + adventurer.getPay());
+        infoLabel7.setText("Hiring cost: " + adventurer.getHiringCost());
+        infoLabel8.setText("");
     }
 
     //To be implemented
