@@ -10,14 +10,22 @@ public class GuildScreenController extends ScreenController {
     @FXML private Label guildNameLabel;
     @FXML private Label goldLabel;
     @FXML private Label expeditionLabel;
-    @FXML private MenuButton inventoryMenu;
-    @FXML private MenuButton reservesMenu;
-    @FXML private MenuButton partyMenu;
-    @FXML private MenuItem partyMenuButton1;
-    @FXML private MenuItem partyMenuButton2;
-    @FXML private MenuItem partyMenuButton3;
-    @FXML private MenuItem partyMenuButton4;
-    @FXML private MenuItem partyMenuButton5;
+    @FXML private Label topButtonsLabel;
+    @FXML private Button topButton1;
+    @FXML private Button topButton2;
+    @FXML private Button topButton3;
+    @FXML private Button topButton4;
+    @FXML private Button topButton5;
+    @FXML private Label bottomButtonsLabel;
+    @FXML private Button bottomButton1;
+    @FXML private Button bottomButton2;
+    @FXML private Button bottomButton3;
+    @FXML private Button bottomButton4;
+    @FXML private Button bottomButton5;
+    @FXML private Button actionButton1;
+    @FXML private Button actionButton2;
+
+    private String guildPage = "Adventurers";
 
 
     protected GuildScreenController(State state) {
@@ -26,22 +34,29 @@ public class GuildScreenController extends ScreenController {
 
     @FXML
     public void initialize() {
-        updatePartyMenu();
+        guildNameLabel.setText(getState().getGuildName());
+        goldLabel.setText("Gold: " + getState().getGold());
+        expeditionLabel.setText(getState().getExpeditionNumber()+"/"+getState().getMaxExpeditions());
     }
 
-    @FXML
-    public void updatePartyMenu() {
-        int partySize = getState().getPartySize();
-        for (int i=0 ; i < 5 ; i ++) {
-            if (i < partySize) {
-                partyMenu.getItems().get(i).setText(getState().getAdventurer(i).getName());
-                partyMenu.getItems().get(i).setDisable(false);
-                partyMenu.getItems().get(i).setVisible(true);
-            } else {
-                partyMenu.getItems().get(i).setDisable(true);
-                partyMenu.getItems().get(i).setVisible(false);
-            }
-        }
+    @FXML void swapToMarket() {
+
+    }
+
+    @FXML void swapToAdventurers() {
+
+    }
+
+    @FXML void swapToItems() {
+
+    }
+
+    @FXML void onAction1() {
+
+    }
+
+    @FXML void onAction2() {
+
     }
 
     @Override
