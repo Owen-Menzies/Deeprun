@@ -3,10 +3,10 @@ package seng201.team0.models;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Choice {
+public class Choice implements RunnableEvent {
     private String description;
     private String title;
-    // rewards
+
 
 
     private int depthIncrement;
@@ -33,5 +33,10 @@ public class Choice {
 
     public List<Choice> getSubchoices() {
         return subchoices;
+    }
+
+    @Override
+    public void runEvent() {
+
     }
 }

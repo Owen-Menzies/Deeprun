@@ -1,33 +1,27 @@
 package seng201.team0.models;
 
+import seng201.team0.services.EncounterService;
+import seng201.team0.services.FightService;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-public class ChoiceFight extends Choice{
+public class ChoiceFight extends Choice implements RunnableEvent{
 
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;
+    private final EncounterService encounterService;
 
-    private final int rewardGold;
-    private final int rewardGoldRandom;
-    private final List<Item> rewardItems;
-    private final Map<Item, Integer> rewardRandomItems;
-    private Random rand;
 
     public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
-                       int perceptionMonsterBonus, List<Creature> monsters,
-                       int rewardGold, int rewardGoldRandom,
-                       List<Item> rewardItems, Map<Item, Integer> rewardRandomItems, Random rand) {
+                       int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService) {
 
         super(title, depthIncrement, subchoices, description);
         this.perceptionMonsterBonus = perceptionMonsterBonus;
         this.monsters = monsters;
-        this.rewardGold = rewardGold;
-        this.rewardGoldRandom = rewardGoldRandom;
-        this.rewardItems = rewardItems;
-        this.rewardRandomItems = rewardRandomItems;
+        this.encounterService = encounterService;
     }
 
     public int getPerceptionMonsterBonus() {
@@ -38,35 +32,11 @@ public class ChoiceFight extends Choice{
         return monsters;
     }
 
-    public int getRewardGold() {
 
-        return (int) Math.abs(rand.nextGaussian()*rewardGoldRandom) + rewardGold;
+    @Override
+    public void runEvent() {
+        encounterService.startFight(monsters);
+        // run the reward for the fight
+        super.getSubchoices().getFirst().runEvent();
     }
-
-
-
-    public List<Item> getRewardItems() {
-
-        if (rewardRandomItems.isEmpty()){
-            return rewardItems;
-        }
-        int totalWeight = 0;
-        for(Integer i:rewardRandomItems.values()){
-            totalWeight += i;
-        }
-
-        int itemIndex = rand.nextInt(totalWeight+1);
-        for(Item item : rewardRandomItems.keySet()){
-            itemIndex -= rewardRandomItems.get(item);
-            if (itemIndex <= 0){
-                List<Item> tempList = new ArrayList<>(rewardItems);
-                tempList.add(item);
-                return tempList;
-            }
-        }
-        throw new RuntimeException("Could not generate rewardRandomItems");
-//        return rewardItems;
-    }
-
-
 }

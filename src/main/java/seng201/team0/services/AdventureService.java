@@ -14,7 +14,7 @@ public class AdventureService {
         this.state = state;
         this.inventory = state.getInventory();
         this.biome = biome;
-        this.encounterService = new EncounterService();
+        this.encounterService = new EncounterService(state);
     }
 
     public Biome getBiome() {
