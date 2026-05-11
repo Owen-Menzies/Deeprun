@@ -9,9 +9,15 @@ public class Encounter {
     private Biome biome;
     private int encounterDepth;
     private String description;
-    private final List<Choice> choices = new ArrayList<Choice>();
+    private final List<Choice> choices;
     private String imagePath;
 
+    public Encounter(Biome biome, int encounterDepth, String description, String imagePath,List<Choice> choices) {
+        this.biome = biome;
+        this.encounterDepth = encounterDepth;
+        this.description = description;
+        this.choices = choices;
+        this.imagePath = imagePath;
 
-
+    }
 }

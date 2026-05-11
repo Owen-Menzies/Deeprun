@@ -13,15 +13,16 @@ public class ChoiceFight extends Choice implements RunnableEvent{
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;
     private final EncounterService encounterService;
-
+    private final ChoiceReward reward;
 
     public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
-                       int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService) {
+                       int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService, ChoiceReward reward) {
 
         super(title, depthIncrement, subchoices, description);
         this.perceptionMonsterBonus = perceptionMonsterBonus;
         this.monsters = monsters;
         this.encounterService = encounterService;
+        this.reward = reward;
     }
 
     public int getPerceptionMonsterBonus() {
@@ -37,6 +38,6 @@ public class ChoiceFight extends Choice implements RunnableEvent{
     public void runEvent() {
         encounterService.startFight(monsters);
         // run the reward for the fight
-        super.getSubchoices().getFirst().runEvent();
+        reward.runEvent();
     }
 }
