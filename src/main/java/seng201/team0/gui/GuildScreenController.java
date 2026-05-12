@@ -2,10 +2,8 @@ package seng201.team0.gui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import seng201.team0.models.Adventurer;
-import seng201.team0.models.Guild;
-import seng201.team0.models.State;
-import seng201.team0.models.Storable;
+import javafx.scene.text.Font;
+import seng201.team0.models.*;
 
 import java.util.ArrayList;
 
@@ -77,10 +75,17 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setDisable(true);
             actionButton2.setOpacity(0.5);
             for (int i=0; i < 5; i++) {
+                topButtons.get(i).setFont(new Font(12));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
                 topButtons.get(i).setText(guild.getAvailableAdventurer(i).getName());
                 // Need to implement bottom buttons for available items
+            }
+            for (int i=0; i < 5; i++) {
+                bottomButtons.get(i).setFont(new Font(10));
+                bottomButtons.get(i).setDisable(false);
+                bottomButtons.get(i).setOpacity(1);
+                bottomButtons.get(i).setText(guild.getShopItem(i).name());
             }
         }
     }
@@ -96,6 +101,7 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setOpacity(1);
             for (int i=0; i < 5; i++) {
                 if (i < getState().getPartySize()) {
+                    topButtons.get(i).setFont(new Font(12));
                     topButtons.get(i).setDisable(false);
                     topButtons.get(i).setOpacity(1);
                     topButtons.get(i).setText(getState().getAdventurer(i).getName());
@@ -105,6 +111,7 @@ public class GuildScreenController extends ScreenController {
                     topButtons.get(i).setText("");
                 }
                 if (i < guild.getReserveSize()) {
+                    bottomButtons.get(i).setFont(new Font(12));
                     bottomButtons.get(i).setDisable(false);
                     bottomButtons.get(i).setOpacity(1);
                     bottomButtons.get(i).setText(guild.getReserveAdventurer(i).getName());
@@ -158,7 +165,7 @@ public class GuildScreenController extends ScreenController {
             if (top) {
                 onHoverMarketAdventurers(guild.getAvailableAdventurer(i));
             } else {
-                //implement onHoverMarketItems when items are implemented in guild
+                onHoverMarketItems(guild.getShopItem(i));
             }
         }
     }
@@ -185,6 +192,38 @@ public class GuildScreenController extends ScreenController {
         infoLabel8.setText("");
     }
 
+    @FXML void onHoverMarketItems(Item item) {
+        infoLabel1.setText("");
+        infoLabel2.setText("Max Health: " + item.maxHealth());
+        infoLabel3.setText("Damage: " + item.damage());
+        infoLabel4.setText("Perception: " + item.perception());
+        infoLabel5.setText("Taunt: " + item.taunt());
+        infoLabel6.setText("Type: " + item.type());
+        infoLabel7.setText("Price: " + item.cost());
+        infoLabel8.setText("");
+        switch (item.type()) {
+            case WEAPON:
+                infoLabel6.setText("Type: Weapon");
+                break;
+            case ARMOUR:
+                infoLabel6.setText("Type: Armor");
+                break;
+            case ENCHANTMENT:
+                infoLabel6.setText("Type: Enchantment");
+                break;
+            case POTION:
+                infoLabel1.setText("");
+                infoLabel2.setText("");
+                infoLabel3.setText("Damage Increase: " + item.damage());
+                infoLabel4.setText("Max Health Increase: " + item.maxHealth());
+                infoLabel5.setText("Healing: " + item.currentHealth());
+                infoLabel6.setText("Price: " + item.cost());
+                infoLabel7.setText("");
+                infoLabel8.setText("");
+                break;
+        }
+
+    }
     //To be implemented
     public boolean allowedToChange() {return true;}
 

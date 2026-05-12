@@ -39,6 +39,8 @@ public class Guild {
 
     public Adventurer getAvailableAdventurer(int i) { return availableAdventurers.get(i); }
 
+    public Item getShopItem(int i) { return shopItems.get(i); }
+
     public ArrayList<Adventurer> getReserveAdventurers() {
         return reserveAdventurers;
     }
@@ -62,7 +64,7 @@ public class Guild {
     public boolean refreshItems() {
         if (state.spendGold(itemRefreshPrice)) {
             shopItems = new ArrayList<>();
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 5; i++) {
                 shopItems.add(state.generateItem());
             }
             itemRefreshPrice += REFRESH_INCREASE;

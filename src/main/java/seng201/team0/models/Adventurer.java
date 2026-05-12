@@ -131,7 +131,7 @@ public class Adventurer extends Creature implements Object {
     public void setWeapon(Item weapon){
         isNotNull(weapon);
         isNull(this.weapon);
-        if (weapon.type() != ItemType.MELEE && weapon.type() != ItemType.RANGED){
+        if (weapon.type() != ItemType.WEAPON){
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
         this.weapon = weapon;
@@ -154,7 +154,7 @@ public class Adventurer extends Creature implements Object {
     public Item swapWeapon(Item weapon){
         isNotNull(this.weapon);
         isNotNull(weapon);
-        if (weapon.type() != ItemType.MELEE && weapon.type() != ItemType.RANGED){
+        if (weapon.type() != ItemType.WEAPON){
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
         decreaseStats(this.weapon);

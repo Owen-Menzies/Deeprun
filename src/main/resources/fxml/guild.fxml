@@ -60,23 +60,23 @@
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin></Label>
-            <Button fx:id="topButton1" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton1" onMouseEntered="#onTopHover1" text="Button" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="topButton1" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton1" onMouseEntered="#onTopHover1" text="Button" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton2" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover2" text="Button" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Button fx:id="topButton3" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover3" text="Button" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="topButton2" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover2" text="Button" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Button fx:id="topButton3" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover3" text="Button" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton4" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover4" text="Button" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="topButton4" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover4" text="Button" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton5" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover5" text="Button" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="topButton5" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onTopHover5" text="Button" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
@@ -101,23 +101,23 @@
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin></Label>
-            <Button fx:id="bottomButton1" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover1" text="Button" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="bottomButton1" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover1" text="Button" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton2" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover2" text="Button" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Button fx:id="bottomButton3" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover3" text="Button" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="bottomButton2" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover2" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Button fx:id="bottomButton3" maxWidth="70.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover3" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton4" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover4" text="Button" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="bottomButton4" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover4" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton5" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover5" text="Button" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="bottomButton5" maxWidth="65.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onMouseEntered="#onBottomHover5" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>

@@ -138,7 +138,8 @@ public class State {
     }
 
     public Item generateItem() {
-        return new Item(0, 0, 0, 0, 0, 0, ItemType.MELEE, ItemRarity.COMMON, DamageType.SINGLE, "", "");
+        ItemGenerator generator = new ItemGenerator(rand);
+        return generator.generateItem();
     }
 
     public int getPartySize() {

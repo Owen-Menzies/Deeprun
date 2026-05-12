@@ -127,7 +127,7 @@ public class ItemGenerator {
             case WEAPON: sb.append(weapons.get(rand.nextInt(weapons.size()))); break;
             case ENCHANTMENT: sb.append("Enchantment"); break;
         }
-        sb.append(" ");
+        sb.append(" of ");
         String suffix = itemSuffixes.get(rand.nextInt(itemSuffixes.size()));
         return sb.append(suffix).toString();
     }
