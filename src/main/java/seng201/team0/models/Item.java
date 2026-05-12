@@ -8,8 +8,6 @@ public record Item(int damage,
                    int cost,
                    ItemType type,
                    ItemRarity rarity,
-                   DamageType damageType,
-                   String name,
-                   String imagePath
+                   String name
 
 ) implements Object {}

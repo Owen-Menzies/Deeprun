@@ -1,0 +1,186 @@
+package seng201.team0.models;
+
+import java.util.List;
+import java.util.Random;
+
+public class ItemGenerator {
+    private static final int MAXHEALTHRANGE = 10;
+    private static final int DAMAGERANGE = 10;
+    private static final int PERCEPTIONRANGE = 10;
+    private static final int TAUNTRANGE = 10;
+    private static final int COSTRANGE = 100;
+    private static final int COMMONCHANCE = 50;
+    private static final int UNCOMMONCHANCE = 70;
+    private static final int RARECHANCE = 95;
+    private static final int LEGENDARYCHANCE = 100;
+    private static final int HEALINGPOTION = 3;
+    private static final int MAXHEALTHPOTION = 1;
+    private static final int DAMAGEPOTION = 1;
+    private Random rand;
+    private List<String> itemSuffixes = List.of(
+            "Accuracy","Ash","Balance","Blades","Blood","Bones","Cinders","Clarity","Dawn","Decay",
+            "Destiny","Dreams","Dusk","Echoes","Embers","Faith","Fangs","Fire","Flames","Focus",
+            "Fortitude","Fortune","Frost","Fury","Giants","Glory","Gold","Grace","Harmony","Honor",
+            "Hope","Ice","Justice","Kings","Knowledge","Light","Luck","Might","Mist","Moons",
+            "Night","Oaths","Power","Queens","Rain","Resolve","Roots","Secrets","Shadows","Silence",
+            "Silver","Souls","Speed","Spirits","Stars","Steel","Stone","Storms","Strength","Thunder",
+            "Thorns","Truth","Valor","Venom","Victory","Visions","Warding","Wind","Wisdom","Wolves",
+            "Wrath","Ambition","Angels","Beasts","Binding","Briars","Chaos","Courage","Crystal","Darkness",
+            "Death","Defiance","Despair","Discipline","Dragons","Dread","Dust","Emptiness","Envy","Fate",
+            "Fear","Fields","Force","Ghosts","Glass","Gloom","Guardians","Haste","Hatred","Heavens",
+            "Heroes","Hollows","Hunters","Illusions","Iron","Ivory","Judgment","Leaves","Legends","Life",
+            "Lightning","Loss","Loyalty","Marble","Memory","Mercy","Mirrors","Mourning","Nature","Obsidian",
+            "Pain","Patience","Pearls","Phantoms","Pride","Rage","Ravens","Remnants","Sapphire","Scars",
+            "Serpents","Sorrow","Sparks","Tempests","Tides","Torment","Vengeance","Vines","Void","War",
+            "Watchers","Whispers","Wilds","Winter","the Ancients","the Bear","the Deep","the Eagle",
+            "the Fallen","the Fox","the Guardian","the Hunt","the Keeper","the Lake","the Lion",
+            "the Mountain","the North","the River","the Serpent","the Stag","the Vale","the Wanderer",
+            "the Wolf","the Phoenix","the Storm","the Moon","the Sun","the East","the West",
+            "the South","the Forgotten","the Damned","the Blind","the Wise","the First","the Last"
+    );
+    List<String> weapons = List.of(
+            "Sword", "Axe", "Dagger", "Spear", "Mace",
+            "Bow", "Crossbow", "Halberd", "Warhammer", "Flail"
+    );
+    List<String> armour = List.of(
+            "Helmet", "Shield", "Chestplate", "Gauntlets", "Greaves",
+            "Boots", "Cloak", "Mail", "Plate", "Bracers"
+    );
+
+    public ItemGenerator(Random rand) {
+        this.rand = rand;
+    }
+
+    // Randomizes item type then returns an item of that type
+    public Item generateItem() {
+        int num = rand.nextInt(4);
+        switch (num) {
+            case 0: return generateArmourItem();
+            case 1: return generatePotionItem();
+            case 2: return generateWeaponItem();
+            case 3: return generateEnchantmentItem();
+        }
+        return generatePotionItem();
+    }
+
+    // Returns a random item rarity
+    public ItemRarity getRarity() {
+        int num =  rand.nextInt(1, 100);
+        if (num < COMMONCHANCE) {
+            return ItemRarity.COMMON;
+        } else if (num < UNCOMMONCHANCE) {
+            return ItemRarity.UNCOMMON;
+        } else if (num < RARECHANCE) {
+            return ItemRarity.RARE;
+        } else {
+            return ItemRarity.LEGENDARY;
+        }
+    }
+
+    // Returns a cost based on rarity, higher rarity = higher cost
+    public int generateCost(ItemRarity rarity) {
+        int cost = rand.nextInt(1,COSTRANGE);
+        switch (rarity) {
+            case COMMON: break;
+            case UNCOMMON: cost = rand.nextInt(COSTRANGE/4, COSTRANGE); break;
+            case RARE: cost = rand.nextInt(COSTRANGE/3,COSTRANGE); break;
+            case LEGENDARY: cost = rand.nextInt(COSTRANGE/2, COSTRANGE); break;
+        }
+        return cost;
+    }
+
+    // Returns maxHealth getting better with rarity
+    public int generateMaxHealth(ItemRarity rarity) {
+        int maxHealth = rand.nextInt(MAXHEALTHRANGE);
+        switch (rarity) {
+            case COMMON: break;
+            case UNCOMMON: maxHealth = rand.nextInt(MAXHEALTHRANGE/4, (int) (MAXHEALTHRANGE*1.25)); break;
+            case RARE: maxHealth = rand.nextInt(MAXHEALTHRANGE/3, (int) (MAXHEALTHRANGE*1.40)); break;
+            case LEGENDARY: maxHealth = rand.nextInt(MAXHEALTHRANGE/2, (int) (MAXHEALTHRANGE*1.55)); break;
+        }
+        return maxHealth;
+    }
+
+    // Returns damage getting better with rarity
+    public int generateDamage(ItemRarity rarity) {
+        int damage = rand.nextInt(DAMAGERANGE);
+        switch (rarity) {
+            case COMMON: break;
+            case UNCOMMON: damage = rand.nextInt(DAMAGERANGE/4, (int) (DAMAGERANGE*1.25)); break;
+            case RARE: damage = rand.nextInt(DAMAGERANGE/3, (int) (DAMAGERANGE*1.40)); break;
+            case LEGENDARY: damage = rand.nextInt(DAMAGERANGE/2, (int) (DAMAGERANGE*1.55)); break;
+        }
+        return damage;
+    }
+
+    // Generates a random name based on rarity and item type
+    public String generateName(ItemRarity rarity, ItemType type) {
+        StringBuilder sb = new StringBuilder();
+        switch (rarity) {
+            case COMMON: sb.append("Common "); break;
+            case UNCOMMON: sb.append("Uncommon "); break;
+            case RARE: sb.append("Rare "); break;
+            case LEGENDARY: sb.append("Legendary "); break;
+        }
+        switch (type) {
+            case ARMOUR: sb.append(armour.get(rand.nextInt(armour.size()))); break;
+            case WEAPON: sb.append(weapons.get(rand.nextInt(weapons.size()))); break;
+            case ENCHANTMENT: sb.append("Enchantment"); break;
+        }
+        sb.append(" ");
+        String suffix = itemSuffixes.get(rand.nextInt(itemSuffixes.size()));
+        return sb.append(suffix).toString();
+    }
+
+    // Generates a random item of armour type
+    public Item generateArmourItem() {
+        ItemRarity rarity = getRarity();
+        int maxHealth = generateMaxHealth(rarity);
+        int damage = rand.nextInt(1,DAMAGERANGE/2);
+        int perception = rand.nextInt(1,PERCEPTIONRANGE);
+        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int cost =  generateCost(rarity);
+        String name = generateName(rarity, ItemType.ARMOUR);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ARMOUR, rarity, name);
+    }
+
+    // Generates a random item of enchantment type
+    public Item generateEnchantmentItem() {
+        ItemRarity rarity = getRarity();
+        int maxHealth = generateMaxHealth(rarity);
+        int damage = generateDamage(rarity);
+        int perception = rand.nextInt(1,PERCEPTIONRANGE);
+        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int cost =  (int) (generateCost(rarity) * 1.5);
+        String name = generateName(rarity, ItemType.ENCHANTMENT);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ENCHANTMENT, rarity, name);
+    }
+
+    // Generates a random item of weapon type
+    public Item generateWeaponItem() {
+        ItemRarity rarity = getRarity();
+        int maxHealth = 0;
+        int damage = generateDamage(rarity);
+        int perception = rand.nextInt(1,PERCEPTIONRANGE);
+        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int cost =  generateCost(rarity);
+        String name = generateName(rarity, ItemType.WEAPON);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.WEAPON, rarity, name);
+    }
+
+    // generates a random potion item
+    public Item generatePotionItem() {
+        int potionType = rand.nextInt(3);
+        int maxHealth = 0;
+        int damage = 0;
+        int currentHealth = 0;
+        int cost = generateCost(ItemRarity.LEGENDARY)/2;
+        String name = "";
+        switch (potionType) {
+            case 0: currentHealth = HEALINGPOTION;name="Potion of Healing";break;
+            case 1: maxHealth = MAXHEALTHPOTION;name="Potion of Max Health";break;
+            case 2: damage = DAMAGEPOTION;name="Potion of Damage";break;
+        }
+        return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,ItemRarity.COMMON,name);
+    }
+}

@@ -135,7 +135,6 @@ public class Adventurer extends Creature implements Object {
             throw new IllegalArgumentException("given Item is not a Weapon");
         }
         this.weapon = weapon;
-        setDamageType(weapon.damageType());
         increaseStats(weapon);
     }
 
@@ -164,7 +163,6 @@ public class Adventurer extends Creature implements Object {
         Item currentItem = this.weapon;
         this.weapon = weapon;
 
-        setDamageType(weapon.damageType());
 
         return currentItem;
     }
