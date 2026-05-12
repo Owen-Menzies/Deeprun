@@ -48,6 +48,11 @@ public class State {
         setGold(difficulty.startingGold);
         navigator.launchGuildScreen(this);
     }
+
+    public void onAdventureBegin() {
+        navigator.launchStartAdventure(this);
+    }
+
     public void onStartAdventureCompete(Biome biome) {
         AdventureService adventureService = new AdventureService(this,inventory,biome);
     }
@@ -78,6 +83,8 @@ public class State {
     public void setExpeditionNumber(int expeditionNumber) {
         this.expeditionNumber = expeditionNumber;
     }
+
+    public void incrementExpeditionNumber() {setExpeditionNumber(getExpeditionNumber()+1);}
 
     public int getMaxExpeditions() {
         return maxExpeditions;

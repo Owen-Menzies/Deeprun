@@ -227,6 +227,13 @@ public class GuildScreenController extends ScreenController {
     //To be implemented
     public boolean allowedToChange() {return true;}
 
+    @FXML void onBeginExpedition() {
+        if (allowedToChange()) {
+            getState().incrementExpeditionNumber();
+            getState().onAdventureBegin();
+        }
+    }
+
     @Override
     protected String getFxmlFile() {
         return "/fxml/guild.fxml";
