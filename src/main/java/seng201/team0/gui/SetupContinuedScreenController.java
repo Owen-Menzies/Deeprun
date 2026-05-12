@@ -68,6 +68,7 @@ public class SetupContinuedScreenController extends ScreenController {
             }
             getState().onSetupContinuedComplete();
         }
+
     }
 
     @FXML
