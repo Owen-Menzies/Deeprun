@@ -18,6 +18,7 @@ public class EncounterService {
 
     public EncounterService(State state) {
         this.state = state;
+        generateNextEncounter();
     }
 
     public void generateNextEncounter() {

@@ -22,7 +22,7 @@ public class EncounterGenerator {
     private Encounter GoblinBridge(){
         // Goblin Toll bridge
         String goblinBridge = "A rickety wooden bridge spans a muddy river gorge. " +
-                "Seated across it are five goblins, feet dangling, eating something unidentifiable." +
+                "Seated across it are five goblins, feet dangling, eating something rottern." +
                 " A hand-painted sign reads: TOLl — 5 GOLD. One goblin waves cheerfully.";
         ChoiceReward rewardFightGoblins = new ChoiceReward(null,0,null,null
                 ,10,5,null,null,rand,state);

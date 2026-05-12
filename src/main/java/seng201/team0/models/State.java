@@ -1,6 +1,8 @@
 package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
+import seng201.team0.services.AdventureService;
+import seng201.team0.services.EncounterService;
 
 import java.util.List;
 import java.util.Random;
@@ -19,12 +21,14 @@ public class State {
     private Storable inventory;
 
     private final int MAX_PARTY_SIZE = 5;
+    private final int MAX_INVENTORY_SIZE = 100;
 
     public State(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
         party = new Storable(MAX_PARTY_SIZE);
         guild = new Guild(this);
+        inventory = new Storable(MAX_INVENTORY_SIZE);
     }
 
     // for testing so that you can create a State and thus a party without launching the screen
@@ -41,8 +45,13 @@ public class State {
     }
 
     public void onSetupContinuedComplete() {
+        setGold(difficulty.startingGold);
         navigator.launchGuildScreen(this);
     }
+    public void onStartAdventureCompete(Biome biome) {
+        AdventureService adventureService = new AdventureService(this,inventory,biome);
+    }
+
 
     public Random getRand() { return rand; }
 
@@ -174,7 +183,4 @@ public class State {
         return inventory;
     }
 
-    public void setInventory(Storable inventory) {
-        this.inventory = inventory;
-    }
 }
