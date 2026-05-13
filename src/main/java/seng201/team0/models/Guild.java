@@ -110,6 +110,12 @@ public class Guild {
         }
     }
 
+    public Adventurer swapAdventurer(int i, Adventurer adventurer) {
+        Adventurer temp = getReserveAdventurer(i);
+        reserveAdventurers.set(i, adventurer);
+        return temp;
+    }
+
     public boolean purchaseAdventurer(Adventurer adventurer) {
         int price = adventurer.getHiringCost();
         if (state.getGold() < price) {

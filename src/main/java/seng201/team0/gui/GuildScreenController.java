@@ -222,6 +222,8 @@ public class GuildScreenController extends ScreenController {
     @FXML void onAction1() {
         if (guildPage == "Market") {
             purchaseInMarket();
+        } else if (guildPage == "Adventurers") {
+            swapAdventurers();
         }
     }
 
@@ -253,6 +255,18 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    @FXML void swapAdventurers() {
+        if (selectedTopIndex == 6 || selectedBottomIndex == 6) {
+            errorLabel.setText("Select two adventurers to swap");
+        } else {
+            Adventurer temp = guild.swapAdventurer(selectedBottomIndex, getState().getAdventurer(selectedTopIndex));
+            getState().getParty().addObject(temp, selectedTopIndex);
+            deselectAll();
+            setButtonsAdventurers();
+            errorLabel.setText("");
+        }
+    }
+
     @FXML void onAction2() {
         if (guildPage == "Adventurers") {
             retireAdventurer();
@@ -269,7 +283,7 @@ public class GuildScreenController extends ScreenController {
             deselectAll();
             setButtonsAdventurers();
             errorLabel.setText("");
-        } else if (selectedBottomIndex == 6) {
+        } else {
             if (getState().removeAdventurerFromParty(selectedTopIndex)) {
                 deselectAll();
                 if (guild.getReserveSize() != 0) {
