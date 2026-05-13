@@ -73,6 +73,7 @@ public class GuildScreenController extends ScreenController {
     @FXML void swapToMarket() {
         if (allowedToChange()) {
             deselectAll();
+            errorLabel.setText("");
             guildPage = "Market";
             topButtonsLabel.setText("Adventurers for hire:");
             bottomButtonsLabel.setText("Items for sale:");
@@ -89,6 +90,7 @@ public class GuildScreenController extends ScreenController {
     @FXML void swapToAdventurers() {
         if (allowedToChange()) {
             deselectAll();
+            errorLabel.setText("");
             guildPage = "Adventurers";
             topButtonsLabel.setText("Party:");
             bottomButtonsLabel.setText("Reserve Adventurers:");
@@ -98,34 +100,14 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setOpacity(1);
             inventoryScrollLeft.setVisible(false);
             inventoryScrollRight.setVisible(false);
-            for (int i=0; i < 5; i++) {
-                if (i < getState().getPartySize()) {
-                    topButtons.get(i).setFont(new Font(12));
-                    topButtons.get(i).setDisable(false);
-                    topButtons.get(i).setOpacity(1);
-                    topButtons.get(i).setText(getState().getAdventurer(i).getName());
-                } else {
-                    topButtons.get(i).setDisable(true);
-                    topButtons.get(i).setOpacity(0.5);
-                    topButtons.get(i).setText("");
-                }
-                if (i < guild.getReserveSize()) {
-                    bottomButtons.get(i).setFont(new Font(12));
-                    bottomButtons.get(i).setDisable(false);
-                    bottomButtons.get(i).setOpacity(1);
-                    bottomButtons.get(i).setText(guild.getReserveAdventurer(i).getName());
-                } else {
-                    bottomButtons.get(i).setDisable(true);
-                    bottomButtons.get(i).setOpacity(0.5);
-                    bottomButtons.get(i).setText("");
-                }
-            }
+            setButtonsAdventurers();
         }
     }
 
     @FXML void swapToItems() {
         if (allowedToChange()) {
             deselectAll();
+            errorLabel.setText("");
             guildPage = "Items";
             topButtonsLabel.setText("Storage:");
             bottomButtonsLabel.setText("Inventory:");
@@ -212,38 +194,94 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    @FXML void setButtonsAdventurers() {
+        for (int i=0; i < 5; i++) {
+            if (i < getState().getPartySize()) {
+                topButtons.get(i).setFont(new Font(12));
+                topButtons.get(i).setDisable(false);
+                topButtons.get(i).setOpacity(1);
+                topButtons.get(i).setText(getState().getAdventurer(i).getName());
+            } else {
+                topButtons.get(i).setDisable(true);
+                topButtons.get(i).setOpacity(0.5);
+                topButtons.get(i).setText("");
+            }
+            if (i < guild.getReserveSize()) {
+                bottomButtons.get(i).setFont(new Font(12));
+                bottomButtons.get(i).setDisable(false);
+                bottomButtons.get(i).setOpacity(1);
+                bottomButtons.get(i).setText(guild.getReserveAdventurer(i).getName());
+            } else {
+                bottomButtons.get(i).setDisable(true);
+                bottomButtons.get(i).setOpacity(0.5);
+                bottomButtons.get(i).setText("");
+            }
+        }
+    }
+
     @FXML void onAction1() {
         if (guildPage == "Market") {
-            if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-                errorLabel.setText("Select either an item or an adventurer to purchase");
-            } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-                errorLabel.setText("Select only one adventurer or item to purchase");
-            } else if (selectedTopIndex == 6) {
-                if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
-                    deselectAll();
-                    setButtonsMarket();
-                    goldLabel.setText("" + getState().getGold());
-                    errorLabel.setText("");
-                } else {
-                    errorLabel.setText("Not enough gold to purchase");
-                }
+            purchaseInMarket();
+        }
+    }
+
+    @FXML void purchaseInMarket() {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            errorLabel.setText("Select either an item or an adventurer to purchase");
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            errorLabel.setText("Select only one adventurer or item to purchase");
+        } else if (selectedTopIndex == 6) {
+            if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
+                deselectAll();
+                setButtonsMarket();
+                goldLabel.setText("" + getState().getGold());
+                errorLabel.setText("");
             } else {
-                if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
-                    deselectAll();
-                    setButtonsMarket();
-                    goldLabel.setText("" + getState().getGold());
-                    errorLabel.setText("");
-                } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getHiringCost()) {
-                    errorLabel.setText("Not enough gold to hire adventurer");
-                } else {
-                    errorLabel.setText("No space for adventurer in party or reserves");
-                }
+                errorLabel.setText("Not enough gold to purchase");
+            }
+        } else {
+            if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
+                deselectAll();
+                setButtonsMarket();
+                goldLabel.setText("" + getState().getGold());
+                errorLabel.setText("");
+            } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getHiringCost()) {
+                errorLabel.setText("Not enough gold to hire adventurer");
+            } else {
+                errorLabel.setText("No space for adventurer in party or reserves");
             }
         }
     }
 
     @FXML void onAction2() {
+        if (guildPage == "Adventurers") {
+            retireAdventurer();
+        }
+    }
 
+    @FXML void retireAdventurer() {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            errorLabel.setText("Select an adventurer to retire");
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            errorLabel.setText("Select only one adventurer to retire");
+        } else if (selectedTopIndex == 6) {
+            guild.fireReserveAdventurer(selectedBottomIndex);
+            deselectAll();
+            setButtonsAdventurers();
+            errorLabel.setText("");
+        } else if (selectedBottomIndex == 6) {
+            if (getState().removeAdventurerFromParty(selectedTopIndex)) {
+                deselectAll();
+                if (guild.getReserveSize() != 0) {
+                    getState().addAdventurerToParty(guild.getReserveAdventurer(0));
+                    guild.fireReserveAdventurer(0);
+                }
+                setButtonsAdventurers();
+                errorLabel.setText("");
+            } else {
+                errorLabel.setText("You cannot retire your last adventurer");
+            }
+        }
     }
 
     @FXML void onTopButton1() {
@@ -364,9 +402,6 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    @FXML void purchaseAdventurer(int index) {
-
-    }
     @FXML void onInventoryLeft() {
         inventoryPage -= 1;
         setInventoryScroll();
@@ -398,13 +433,32 @@ public class GuildScreenController extends ScreenController {
             } else {
                 onHoverAdventurers(guild.getReserveAdventurer(i));
             }
-        } if (guildPage.equals("Market")) {
+        } else if (guildPage.equals("Market")) {
             if (top) {
                 onHoverMarketAdventurers(guild.getAvailableAdventurer(i));
             } else {
                 onHoverMarketItems(guild.getShopItem(i));
             }
+        } else if (guildPage.equals("Items")) {
+            if (top) {
+                onHoverItems(guild.getStorageItem(((1-inventoryPage)*5)+i));
+            } else {
+                onHoverItems(getState().getInventoryItem(i));
+            }
         }
+    }
+
+    @FXML void onHoverItems(Item item) {
+        onHoverMarketItems(item);
+        switch (item.type()) {
+            case WEAPON, ARMOUR, ENCHANTMENT:
+                infoLabel7.setText("");
+                break;
+            case POTION:
+                infoLabel6.setText("");
+                break;
+        }
+
     }
 
     @FXML void onHoverAdventurers(Adventurer adventurer) {

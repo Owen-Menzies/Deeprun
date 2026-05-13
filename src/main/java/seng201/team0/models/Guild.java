@@ -96,6 +96,8 @@ public class Guild {
     }
 
     public void initializeMarket() {
+        adventurerRefreshPrice = 0;
+        itemRefreshPrice = 0;
         refreshItems();
         refreshAdventurers();
     }
@@ -143,12 +145,7 @@ public class Guild {
         }
     }
 
-    public boolean fireAdventurer(int index) {
-        if (getReserveSize() == 0) {
-            return false;
-        } else {
-            reserveAdventurers.remove(index);
-            return true;
-        }
+    public void fireReserveAdventurer(int index) {
+        reserveAdventurers.remove(index);
     }
 }

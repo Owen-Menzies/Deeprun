@@ -119,10 +119,10 @@ public class State {
 
     //Returns true and removes adventurer from party if there is one at the index, false otherwise
     public boolean removeAdventurerFromParty(int index) {
-        try {
+        if (getPartySize() != 1) {
             getParty().removeObject(index);
             return true;
-        } catch (IndexOutOfBoundsException e) {
+        } else {
             return false;
         }
     }
