@@ -6,6 +6,7 @@ import javafx.scene.text.Font;
 import seng201.team0.models.*;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class GuildScreenController extends ScreenController {
     @FXML private Label guildNameLabel;
@@ -74,6 +75,7 @@ public class GuildScreenController extends ScreenController {
         if (allowedToChange()) {
             deselectAll();
             errorLabel.setText("");
+            resetText();
             guildPage = "Market";
             topButtonsLabel.setText("Adventurers for hire:");
             bottomButtonsLabel.setText("Items for sale:");
@@ -91,6 +93,7 @@ public class GuildScreenController extends ScreenController {
         if (allowedToChange()) {
             deselectAll();
             errorLabel.setText("");
+            resetText();
             guildPage = "Adventurers";
             topButtonsLabel.setText("Party:");
             bottomButtonsLabel.setText("Reserve Adventurers:");
@@ -108,6 +111,7 @@ public class GuildScreenController extends ScreenController {
         if (allowedToChange()) {
             deselectAll();
             errorLabel.setText("");
+            resetText();
             guildPage = "Items";
             topButtonsLabel.setText("Storage:");
             bottomButtonsLabel.setText("Inventory:");
@@ -119,19 +123,7 @@ public class GuildScreenController extends ScreenController {
             inventoryScrollLeft.setVisible(true);
             inventoryScrollRight.setVisible(true);
             setInventoryScroll();
-            setTopButtonInventory();
-            for (int i=0; i < 5; i++) {
-                if (i < getState().getInventorySize()) {
-                    bottomButtons.get(i).setFont(new Font(10));
-                    bottomButtons.get(i).setDisable(false);
-                    bottomButtons.get(i).setOpacity(1);
-                    bottomButtons.get(i).setText(getState().getInventoryItem(i).name());
-                } else {
-                    bottomButtons.get(i).setDisable(true);
-                    bottomButtons.get(i).setOpacity(0.5);
-                    bottomButtons.get(i).setText("");
-                }
-            }
+            setButtonsItems();
         }
     }
 
@@ -152,17 +144,29 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    @FXML void setTopButtonInventory() {
+    @FXML void setButtonsItems() {
         for (int i = 0; i < 5; i++) {
-            if (i < (guild.getStorageSize()-((1-inventoryPage)*5))) {
+            if (i < (guild.getStorageSize()-((inventoryPage-1)*5))) {
                 topButtons.get(i).setFont(new Font(10));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
-                topButtons.get(i).setText(guild.getStorageItem(i+(1-inventoryPage)*5).name());
+                topButtons.get(i).setText(guild.getStorageItem(i+(inventoryPage-1)*5).name());
             } else {
                 topButtons.get(i).setDisable(true);
                 topButtons.get(i).setOpacity(0.5);
                 topButtons.get(i).setText("");
+            }
+        }
+        for (int i=0; i < 5; i++) {
+            if (i < getState().getInventorySize()) {
+                bottomButtons.get(i).setFont(new Font(10));
+                bottomButtons.get(i).setDisable(false);
+                bottomButtons.get(i).setOpacity(1);
+                bottomButtons.get(i).setText(getState().getInventoryItem(i).name());
+            } else {
+                bottomButtons.get(i).setDisable(true);
+                bottomButtons.get(i).setOpacity(0.5);
+                bottomButtons.get(i).setText("");
             }
         }
     }
@@ -219,11 +223,24 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    @FXML void resetText() {
+        infoLabel1.setText("");
+        infoLabel2.setText("");
+        infoLabel3.setText("");
+        infoLabel4.setText("");
+        infoLabel5.setText("");
+        infoLabel6.setText("");
+        infoLabel7.setText("");
+        infoLabel8.setText("");
+    }
+
     @FXML void onAction1() {
         if (guildPage == "Market") {
             purchaseInMarket();
         } else if (guildPage == "Adventurers") {
             swapAdventurers();
+        } else if (guildPage == "Items") {
+            swapItems();
         }
     }
 
@@ -263,6 +280,18 @@ public class GuildScreenController extends ScreenController {
             getState().getParty().addObject(temp, selectedTopIndex);
             deselectAll();
             setButtonsAdventurers();
+            errorLabel.setText("");
+        }
+    }
+
+    @FXML void swapItems() {
+        if (selectedTopIndex == 6 || selectedBottomIndex == 6) {
+            errorLabel.setText("Select two items to swap");
+        } else {
+            Item temp = guild.swapItem(selectedTopIndex+((inventoryPage-1)*5), getState().getInventoryItem(selectedBottomIndex));
+            getState().getInventory().addObject(temp, selectedBottomIndex);
+            deselectAll();
+            setButtonsItems();
             errorLabel.setText("");
         }
     }
@@ -417,15 +446,15 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void onInventoryLeft() {
-        inventoryPage -= 1;
+        inventoryPage = inventoryPage - 1;
         setInventoryScroll();
-        setTopButtonInventory();
+        setButtonsItems();
     }
 
     @FXML void onInventoryRight() {
-        inventoryPage += 1;
+        inventoryPage = inventoryPage + 1;
         setInventoryScroll();
-        setTopButtonInventory();
+        setButtonsItems();
     }
 
     @FXML void onTopHover1() { onHover(true, 0); }
@@ -469,7 +498,7 @@ public class GuildScreenController extends ScreenController {
                 infoLabel7.setText("");
                 break;
             case POTION:
-                infoLabel6.setText("");
+                infoLabel6.setText("Type: Potion");
                 break;
         }
 

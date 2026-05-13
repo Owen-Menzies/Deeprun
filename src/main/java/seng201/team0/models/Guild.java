@@ -116,6 +116,12 @@ public class Guild {
         return temp;
     }
 
+    public Item swapItem(int i, Item item) {
+        Item temp = getStorageItem(i);
+        storageItems.set(i, item);
+        return temp;
+    }
+
     public boolean purchaseAdventurer(Adventurer adventurer) {
         int price = adventurer.getHiringCost();
         if (state.getGold() < price) {
@@ -149,6 +155,10 @@ public class Guild {
         } else {
             return false;
         }
+    }
+
+    public void addItemToStorage(Item item) {
+        storageItems.add(item);
     }
 
     public void fireReserveAdventurer(int index) {
