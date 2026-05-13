@@ -25,6 +25,8 @@ public class GuildScreenController extends ScreenController {
     @FXML private Button bottomButton5;
     @FXML private Button actionButton1;
     @FXML private Button actionButton2;
+    @FXML private Button inventoryScrollLeft;
+    @FXML private Button inventoryScrollRight;
     @FXML private Label errorLabel;
     @FXML private Label infoLabel1;
     @FXML private Label infoLabel2;
@@ -39,6 +41,9 @@ public class GuildScreenController extends ScreenController {
 
     private String guildPage = "";
     private Guild guild;
+    private int inventoryPage = 1;
+    private int selectedTopIndex=6;
+    private int selectedBottomIndex=6;
 
 
     protected GuildScreenController(State state) {
@@ -67,6 +72,7 @@ public class GuildScreenController extends ScreenController {
 
     @FXML void swapToMarket() {
         if (allowedToChange()) {
+            deselectAll();
             guildPage = "Market";
             topButtonsLabel.setText("Adventurers for hire:");
             bottomButtonsLabel.setText("Items for sale:");
@@ -74,24 +80,15 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setText("");
             actionButton2.setDisable(true);
             actionButton2.setOpacity(0.5);
-            for (int i=0; i < 5; i++) {
-                topButtons.get(i).setFont(new Font(12));
-                topButtons.get(i).setDisable(false);
-                topButtons.get(i).setOpacity(1);
-                topButtons.get(i).setText(guild.getAvailableAdventurer(i).getName());
-                // Need to implement bottom buttons for available items
-            }
-            for (int i=0; i < 5; i++) {
-                bottomButtons.get(i).setFont(new Font(10));
-                bottomButtons.get(i).setDisable(false);
-                bottomButtons.get(i).setOpacity(1);
-                bottomButtons.get(i).setText(guild.getShopItem(i).name());
-            }
+            inventoryScrollLeft.setVisible(false);
+            inventoryScrollRight.setVisible(false);
+            setButtonsMarket();
         }
     }
 
     @FXML void swapToAdventurers() {
         if (allowedToChange()) {
+            deselectAll();
             guildPage = "Adventurers";
             topButtonsLabel.setText("Party:");
             bottomButtonsLabel.setText("Reserve Adventurers:");
@@ -99,6 +96,8 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setText("Retire");
             actionButton2.setDisable(false);
             actionButton2.setOpacity(1);
+            inventoryScrollLeft.setVisible(false);
+            inventoryScrollRight.setVisible(false);
             for (int i=0; i < 5; i++) {
                 if (i < getState().getPartySize()) {
                     topButtons.get(i).setFont(new Font(12));
@@ -125,11 +124,122 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void swapToItems() {
+        if (allowedToChange()) {
+            deselectAll();
+            guildPage = "Items";
+            topButtonsLabel.setText("Storage:");
+            bottomButtonsLabel.setText("Inventory:");
+            actionButton1.setText("Swap");
+            actionButton2.setText("Use/Equip");
+            actionButton2.setDisable(false);
+            actionButton2.setOpacity(1);
+            inventoryPage = 1;
+            inventoryScrollLeft.setVisible(true);
+            inventoryScrollRight.setVisible(true);
+            setInventoryScroll();
+            setTopButtonInventory();
+            for (int i=0; i < 5; i++) {
+                if (i < getState().getInventorySize()) {
+                    bottomButtons.get(i).setFont(new Font(10));
+                    bottomButtons.get(i).setDisable(false);
+                    bottomButtons.get(i).setOpacity(1);
+                    bottomButtons.get(i).setText(getState().getInventoryItem(i).name());
+                } else {
+                    bottomButtons.get(i).setDisable(true);
+                    bottomButtons.get(i).setOpacity(0.5);
+                    bottomButtons.get(i).setText("");
+                }
+            }
+        }
+    }
 
+    @FXML void setInventoryScroll() {
+        if (inventoryPage == 1) {
+            inventoryScrollLeft.setDisable(true);
+            inventoryScrollLeft.setOpacity(0.5);
+        } else {
+            inventoryScrollLeft.setDisable(false);
+            inventoryScrollLeft.setOpacity(1);
+        }
+        if (guild.getStorageSize() - (5*inventoryPage) <= 0) {
+            inventoryScrollRight.setDisable(true);
+            inventoryScrollRight.setOpacity(0.5);
+        } else {
+            inventoryScrollRight.setDisable(false);
+            inventoryScrollRight.setOpacity(1);
+        }
+    }
+
+    @FXML void setTopButtonInventory() {
+        for (int i = 0; i < 5; i++) {
+            if (i < (guild.getStorageSize()-((1-inventoryPage)*5))) {
+                topButtons.get(i).setFont(new Font(10));
+                topButtons.get(i).setDisable(false);
+                topButtons.get(i).setOpacity(1);
+                topButtons.get(i).setText(guild.getStorageItem(i+(1-inventoryPage)*5).name());
+            } else {
+                topButtons.get(i).setDisable(true);
+                topButtons.get(i).setOpacity(0.5);
+                topButtons.get(i).setText("");
+            }
+        }
+    }
+
+    @FXML void setButtonsMarket() {
+        for (int i=0; i < 5; i++) {
+            if (guild.getAvailableAdventurersSize() > i) {
+                topButtons.get(i).setFont(new Font(12));
+                topButtons.get(i).setDisable(false);
+                topButtons.get(i).setOpacity(1);
+                topButtons.get(i).setText(guild.getAvailableAdventurer(i).getName());
+            } else {
+                topButtons.get(i).setDisable(true);
+                topButtons.get(i).setOpacity(0.5);
+                topButtons.get(i).setText("");
+            }
+        }
+        for (int i=0; i < 5; i++) {
+            if (guild.getShopItemsSize() > i) {
+                bottomButtons.get(i).setFont(new Font(10));
+                bottomButtons.get(i).setDisable(false);
+                bottomButtons.get(i).setOpacity(1);
+                bottomButtons.get(i).setText(guild.getShopItem(i).name());
+            } else {
+                bottomButtons.get(i).setDisable(true);
+                bottomButtons.get(i).setOpacity(0.5);
+                bottomButtons.get(i).setText("");
+            }
+        }
     }
 
     @FXML void onAction1() {
-
+        if (guildPage == "Market") {
+            if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+                errorLabel.setText("Select either an item or an adventurer to purchase");
+            } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+                errorLabel.setText("Select only one adventurer or item to purchase");
+            } else if (selectedTopIndex == 6) {
+                if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
+                    deselectAll();
+                    setButtonsMarket();
+                    goldLabel.setText("" + getState().getGold());
+                    errorLabel.setText("");
+                } else {
+                    errorLabel.setText("Not enough gold to purchase");
+                }
+            } else {
+                if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
+                    deselectAll();
+                    setButtonsMarket();
+                    goldLabel.setText("" + getState().getGold());
+                    errorLabel.setText("");
+                } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getHiringCost()) {
+                    errorLabel.setText("Not enough gold to hire adventurer");
+                } else {
+                    errorLabel.setText("No space for adventurer in party or reserves");
+                }
+            }
+        }
     }
 
     @FXML void onAction2() {
@@ -137,9 +247,136 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void onTopButton1() {
-        if (guildPage.equals("Adventurers")) {
-
+        if (selectedTopIndex != 0) {
+            updateSelected(true, 0);
+        } else {
+            deselectIndex(true, 0);
         }
+    }
+
+    @FXML void onTopButton2() {
+        if (selectedTopIndex != 1) {
+            updateSelected(true, 1);
+        } else {
+            deselectIndex(true, 1);
+        }
+    }
+
+    @FXML void onTopButton3() {
+        if (selectedTopIndex != 2) {
+            updateSelected(true, 2);
+        } else {
+            deselectIndex(true, 2);
+        }
+    }
+
+    @FXML void onTopButton4() {
+        if (selectedTopIndex != 3) {
+            updateSelected(true, 3);
+        } else {
+            deselectIndex(true, 3);
+        }
+    }
+
+    @FXML void onTopButton5() {
+        if (selectedTopIndex != 4) {
+            updateSelected(true, 4);
+        } else {
+            deselectIndex(true, 4);
+        }
+    }
+
+    @FXML void onBottomButton1() {
+        if (selectedBottomIndex != 0) {
+            updateSelected(false, 0);
+        } else {
+            deselectIndex(false, 0);
+        }
+    }
+
+    @FXML void onBottomButton2() {
+        if (selectedBottomIndex != 1) {
+            updateSelected(false, 1);
+        } else {
+            deselectIndex(false, 1);
+        }
+    }
+
+    @FXML void onBottomButton3() {
+        if (selectedBottomIndex != 2) {
+            updateSelected(false, 2);
+        } else {
+            deselectIndex(false, 2);
+        }
+    }
+
+    @FXML void onBottomButton4() {
+        if (selectedBottomIndex != 3) {
+            updateSelected(false, 3);
+        } else {
+            deselectIndex(false, 3);
+        }
+    }
+
+    @FXML void onBottomButton5() {
+        if (selectedBottomIndex != 4) {
+            updateSelected(false, 4);
+        } else {
+            deselectIndex(false, 4);
+        }
+    }
+
+    @FXML void updateSelected(boolean top, int index) {
+        for (int i = 0; i < 5; i++) {
+            if (top) {
+                selectedTopIndex = index;
+                if (index == i) {
+                    topButtons.get(i).setUnderline(true);
+                } else {
+                    topButtons.get(i).setUnderline(false);
+                }
+            }
+            if (!top) {
+                selectedBottomIndex = index;
+                if (index == i) {
+                    bottomButtons.get(i).setUnderline(true);
+                } else {
+                    bottomButtons.get(i).setUnderline(false);
+                }
+            }
+        }
+    }
+
+    @FXML void deselectIndex(boolean top, int index) {
+        if (top) {
+            selectedTopIndex = 6;
+            topButtons.get(index).setUnderline(false);
+        } else {
+            selectedBottomIndex = 6;
+            bottomButtons.get(index).setUnderline(false);
+        }
+    }
+
+    @FXML void deselectAll() {
+        for (int i = 0; i < 5; i++) {
+            deselectIndex(true, i);
+            deselectIndex(false, i);
+        }
+    }
+
+    @FXML void purchaseAdventurer(int index) {
+
+    }
+    @FXML void onInventoryLeft() {
+        inventoryPage -= 1;
+        setInventoryScroll();
+        setTopButtonInventory();
+    }
+
+    @FXML void onInventoryRight() {
+        inventoryPage += 1;
+        setInventoryScroll();
+        setTopButtonInventory();
     }
 
     @FXML void onTopHover1() { onHover(true, 0); }

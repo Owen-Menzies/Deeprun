@@ -190,4 +190,17 @@ public class State {
         return inventory;
     }
 
+    public Item getInventoryItem(int index) {return (Item) inventory.getObject(index);}
+
+    public int getInventorySize() {return inventory.getSize();}
+
+    public boolean addItemToInventory(Item item) {
+        try  {
+            getInventory().addObject(item);
+            return true;
+        } catch (IndexOutOfBoundsException e) {
+            return false;
+        }
+    }
+
 }

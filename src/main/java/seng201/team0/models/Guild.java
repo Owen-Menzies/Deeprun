@@ -33,6 +33,10 @@ public class Guild {
         return storageItems;
     }
 
+    public int getStorageSize() { return storageItems.size(); }
+
+    public Item getStorageItem(int index) { return storageItems.get(index); }
+
     public ArrayList<Adventurer> getAvailableAdventurers() {
         return availableAdventurers;
     }
@@ -60,6 +64,12 @@ public class Guild {
     public int getReserveSize() {
         return reserveAdventurers.size();
     }
+
+    public int getShopItemsSize() {
+        return shopItems.size();
+    }
+
+    public int getAvailableAdventurersSize() {return availableAdventurers.size();}
 
     public boolean refreshItems() {
         if (state.spendGold(itemRefreshPrice)) {
@@ -108,8 +118,20 @@ public class Guild {
                 return false;
             }
         }
+        availableAdventurers.remove(adventurer);
         state.spendGold(price);
         return true;
+    }
+
+    public boolean purchaseItem(Item item) {
+        int price = item.cost();
+        if (state.spendGold(price)) {
+            shopItems.remove(item);
+            if (!state.addItemToInventory(item)) {
+                storageItems.add(item);
+            }
+            return true;
+        } else { return false; }
     }
 
     public boolean addToReserves(Adventurer adventurer) {
