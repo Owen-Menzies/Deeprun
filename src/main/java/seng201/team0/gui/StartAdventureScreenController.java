@@ -62,9 +62,10 @@ public class StartAdventureScreenController extends ScreenController {
     protected String getTitle() {
         return "Start Adventure";
     }
+
     public boolean biomeSelected() {
-        if (getState().getDifficulty() == null) {
-            errorMessageLabel.setText("Please select a difficulty.");
+        if (selectedBiome == null) {
+            errorMessageLabel.setText("Please select a biome.");
             return false;
         }
         return true;

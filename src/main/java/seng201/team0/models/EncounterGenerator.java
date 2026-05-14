@@ -19,7 +19,7 @@ public class EncounterGenerator {
 
     }
 
-    private Encounter GoblinBridge(){
+    public Encounter GoblinBridge(){
         // Goblin Toll bridge
         String goblinBridge = "A rickety wooden bridge spans a muddy river gorge. " +
                 "Seated across it are five goblins, feet dangling, eating something rottern." +

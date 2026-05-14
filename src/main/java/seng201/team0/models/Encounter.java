@@ -20,4 +20,24 @@ public class Encounter {
         this.imagePath = imagePath;
 
     }
+
+    public Biome getBiome() {
+        return biome;
+    }
+
+    public int getEncounterDepth() {
+        return encounterDepth;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public List<Choice> getChoices() {
+        return choices;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
 }

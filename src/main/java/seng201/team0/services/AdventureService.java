@@ -2,6 +2,8 @@ package seng201.team0.services;
 
 import seng201.team0.models.*;
 
+import java.util.Random;
+
 public class AdventureService {
     private final Storable inventory;
     private int adventureDepth;
@@ -10,11 +12,12 @@ public class AdventureService {
     private final State state;
     private final Biome biome;
 
-    public AdventureService(State state, Storable inventory, Biome biome){
+    public AdventureService(State state, Storable inventory, Biome biome, Random rand){
         this.state = state;
         this.inventory = state.getInventory();
         this.biome = biome;
-        this.encounterService = new EncounterService(state);
+        this.encounterService = new EncounterService(state,rand);
+        nextEncounter();
     }
 
     public Biome getBiome() {

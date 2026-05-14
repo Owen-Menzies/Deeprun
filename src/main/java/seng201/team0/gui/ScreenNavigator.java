@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 import seng201.team0.models.State;
+import seng201.team0.services.FightService;
 
 import java.io.IOException;
 
@@ -44,6 +45,12 @@ public class ScreenNavigator {
 
     public void launchStartAdventure(State state) {
         ScreenController controller = new StartAdventureScreenController(state);
+        launchScreen(controller);
+    }
+    public void launchFightScreen(State state, FightService fightService){
+        FightScreenController fightScreenController = new FightScreenController(state,fightService);
+        fightService.setFightScreenController(fightScreenController);
+        ScreenController controller = fightScreenController;
         launchScreen(controller);
     }
 

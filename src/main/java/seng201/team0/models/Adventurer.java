@@ -36,8 +36,9 @@ public class Adventurer extends Creature implements Object {
 
         int pay = rand.nextInt(1,PAYRANGE) ;
         int hiringCost = rand.nextInt(1,HIRINGCOSTRANGE);
-        this.hiringCost = hiringCost;
+        this.taunt = taunt;
         this.pay = pay;
+        this.hiringCost = hiringCost;
         NameGenerator nameGenerator = new NameGenerator(rand);
         super(maxHealth, damage, perception, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
     }
@@ -195,5 +196,9 @@ public class Adventurer extends Creature implements Object {
             throw new IllegalArgumentException("given Item is not a potion");
         }
         increaseStats(potion);
+    }
+
+    public int getTaunt() {
+        return taunt;
     }
 }
