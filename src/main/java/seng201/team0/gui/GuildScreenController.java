@@ -26,6 +26,7 @@ public class GuildScreenController extends ScreenController {
     @FXML private Button bottomButton5;
     @FXML private Button actionButton1;
     @FXML private Button actionButton2;
+    @FXML private Button actionButton3;
     @FXML private Button inventoryScrollLeft;
     @FXML private Button inventoryScrollRight;
     @FXML private Label errorLabel;
@@ -83,8 +84,11 @@ public class GuildScreenController extends ScreenController {
             bottomButtonsLabel.setText("Items for sale:");
             actionButton1.setText("Purchase");
             actionButton2.setText("");
+            actionButton3.setText("");
             actionButton2.setDisable(true);
             actionButton2.setOpacity(0.5);
+            actionButton3.setDisable(true);
+            actionButton3.setOpacity(0.5);
             inventoryScrollLeft.setVisible(false);
             inventoryScrollRight.setVisible(false);
             setButtonsMarket();
@@ -101,8 +105,11 @@ public class GuildScreenController extends ScreenController {
             bottomButtonsLabel.setText("Reserve Adventurers:");
             actionButton1.setText("Swap");
             actionButton2.setText("Retire");
+            actionButton3.setText("Unequip");
             actionButton2.setDisable(false);
             actionButton2.setOpacity(1);
+            actionButton3.setDisable(false);
+            actionButton3.setOpacity(1);
             inventoryScrollLeft.setVisible(false);
             inventoryScrollRight.setVisible(false);
             setButtonsAdventurers();
@@ -119,8 +126,11 @@ public class GuildScreenController extends ScreenController {
             bottomButtonsLabel.setText("Inventory:");
             actionButton1.setText("Swap");
             actionButton2.setText("Use/Equip");
+            actionButton3.setText("");
             actionButton2.setDisable(false);
             actionButton2.setOpacity(1);
+            actionButton3.setDisable(true);
+            actionButton3.setOpacity(0.5);
             inventoryPage = 1;
             inventoryScrollLeft.setVisible(true);
             inventoryScrollRight.setVisible(true);
@@ -332,6 +342,7 @@ public class GuildScreenController extends ScreenController {
                 }
                 setButtonsAdventurers();
                 errorLabel.setText("");
+                resetText();
             } else {
                 errorLabel.setText("You cannot retire your last adventurer");
             }
@@ -383,6 +394,41 @@ public class GuildScreenController extends ScreenController {
     @FXML void equippingError() {
         errorLabel.setText("Select an adventurer to equip the item to");
     }
+
+    @FXML void onAction3() {
+        if (allowedToChange() && Objects.equals(guildPage, "Adventurers")) {
+            unequipAdventurer();
+        }
+    }
+
+    @FXML void unequipAdventurer() {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            errorLabel.setText("Select an adventurer to unequip items from");
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            errorLabel.setText("Select only one adventurer to unequip items from");
+        } else {
+            Adventurer adventurer;
+            if (selectedTopIndex == 6) {
+                adventurer = guild.getReserveAdventurer(selectedBottomIndex);
+            } else {
+                adventurer = getState().getAdventurer(selectedTopIndex);
+            }
+            retrieveItems(adventurer);
+            if (adventurer.getWeapon() != null) {
+                adventurer.removeWeapon();
+            }
+            if (adventurer.getArmour() != null) {
+                adventurer.removeArmour();
+            }
+            if (adventurer.getEnchantment() != null) {
+                adventurer.removeEnchantment();
+            }
+            errorLabel.setText("");
+            resetText();
+            deselectAll();
+        }
+    }
+
 
     @FXML void onTopButton1() {
         if (selectedTopIndex != 0) {
@@ -523,7 +569,7 @@ public class GuildScreenController extends ScreenController {
             case POTION:
                 adventurer.usePotion(equippingItem);
         }
-        swapToItems();
+        onHoverAdventurers(adventurer);
         deselectAll();
     }
 
