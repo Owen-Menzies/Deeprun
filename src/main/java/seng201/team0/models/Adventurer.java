@@ -19,11 +19,12 @@ public class Adventurer extends Creature implements Object {
     private final int pay;
     private int hiringCost;
     private String name;
-
+    private int taunt;
 
     public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay) {
-        super(maxHealth, damage, perception, taunt, name, imagePath, damageType);
+        super(maxHealth, damage, perception, name, imagePath, damageType);
         this.pay = pay;
+        this.taunt = taunt;
     }
 
     //randomizes adventurer stats between 1 and their respected ranges.
@@ -38,7 +39,7 @@ public class Adventurer extends Creature implements Object {
         this.hiringCost = hiringCost;
         this.pay = pay;
         NameGenerator nameGenerator = new NameGenerator(rand);
-        super(maxHealth, damage, perception,  taunt, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
+        super(maxHealth, damage, perception, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
     }
 
     public void decreaseStats(Item item){
@@ -55,7 +56,15 @@ public class Adventurer extends Creature implements Object {
         addTaunt(item.taunt());
         healDamage(item.currentHealth());
     }
+    public void addTaunt(int taunt) {
+        isValid(taunt);
+        this.taunt += taunt;
+    }
 
+    public void subtractTaunt(int taunt){
+        isValid(this.taunt,taunt);
+        this.taunt -= taunt;
+    }
 
     private void isNull(Item item) throws NullPointerException{
         // if item is not null, problem

@@ -12,7 +12,6 @@ public class CreatureTest {
     private int maxHealth = 10;
     private int damage = 5;
     private int perception = 2;
-    private int taunt = 2;
     private String name = "Test";
     private String imagePath = "Test";
     private DamageType damageType = DamageType.SINGLE;
@@ -20,7 +19,7 @@ public class CreatureTest {
 
     @BeforeEach
     public void setUpTest(){
-        creature = new Creature(maxHealth,damage,perception,taunt,name,imagePath,damageType);
+        creature = new Creature(maxHealth,damage,perception,name,imagePath,damageType);
 
     }
 

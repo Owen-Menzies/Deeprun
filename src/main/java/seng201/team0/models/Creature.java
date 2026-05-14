@@ -32,12 +32,12 @@ public class Creature {
         damageType = DamageType.SINGLE;
     }
 
-    public Creature(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType) {
+    public Creature(int maxHealth, int damage, int perception, String name, String imagePath, DamageType damageType) {
         this.maxHealth = maxHealth;
         this.currentHealth = maxHealth;
         this.damage = damage;
         this.perception = perception;
-        this.taunt = taunt;
+
         this.name = name;
         this.imagePath = imagePath;
         this.damageType = damageType;
@@ -45,7 +45,7 @@ public class Creature {
 
 
 
-    private void isValid(int initial,int delta) throws IllegalArgumentException {
+    void isValid(int initial, int delta) throws IllegalArgumentException {
         // check if subtracting delta from initial would make initial negative
         if(delta>initial){
             throw new IllegalArgumentException("Value removed would make value negative");
@@ -56,7 +56,7 @@ public class Creature {
 
     }
     // Overloading
-    private void isValid(int delta) throws IllegalArgumentException {
+    void isValid(int delta) throws IllegalArgumentException {
         // check if delta is negative
         if(delta < 0){
             throw new IllegalArgumentException("Value added/removed should not be negative");
@@ -80,9 +80,6 @@ public class Creature {
         return perception;
     }
 
-    public int getTaunt() {
-        return taunt;
-    }
 
     public String getName() {
         return name;
@@ -100,15 +97,7 @@ public class Creature {
         this.perception = perception;
     }
 
-    public void addTaunt(int taunt) {
-        isValid(taunt);
-        this.taunt += taunt;
-    }
 
-    public void subtractTaunt(int taunt){
-        isValid(this.taunt,taunt);
-        this.taunt -= taunt;
-    }
 
     public void addPerception(int perception) {
         isValid(perception);
