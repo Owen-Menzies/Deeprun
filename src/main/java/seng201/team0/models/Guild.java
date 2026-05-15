@@ -6,7 +6,7 @@ import java.util.Map;
 
 
 public class Guild {
-    static final int MAX_RESERVE_SIZE = 10;
+    static final int MAX_RESERVE_SIZE = 5;
     static final int REFRESH_INCREASE = 10;
     private State state;
     private ArrayList<Item> shopItems;

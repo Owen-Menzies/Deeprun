@@ -287,26 +287,61 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void swapAdventurers() {
-        if (selectedTopIndex == 6 || selectedBottomIndex == 6) {
-            errorLabel.setText("Select two adventurers to swap");
-        } else {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            errorLabel.setText("Select adventurers to swap");
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
             Adventurer temp = guild.swapAdventurer(selectedBottomIndex, getState().getAdventurer(selectedTopIndex));
             getState().getParty().addObject(temp, selectedTopIndex);
             deselectAll();
             setButtonsAdventurers();
             errorLabel.setText("");
+        } else if (selectedTopIndex == 6) {
+            if (!getState().addAdventurerToParty(guild.getReserveAdventurer(selectedBottomIndex))) {
+                errorLabel.setText("Party is full");
+            } else {
+                guild.fireReserveAdventurer(selectedBottomIndex);
+                deselectAll();
+                setButtonsAdventurers();
+                errorLabel.setText("");
+            }
+        } else {
+            if (getState().getPartySize() == 1) {
+                errorLabel.setText("Party must have at least one adventurer");
+            } else if (!guild.addToReserves(getState().getAdventurer(selectedTopIndex))) {
+                errorLabel.setText("Reserves is full");
+            } else {
+                getState().removeAdventurerFromParty(selectedTopIndex);
+                deselectAll();
+                setButtonsAdventurers();
+                errorLabel.setText("");
+            }
         }
     }
 
     @FXML void swapItems() {
-        if (selectedTopIndex == 6 || selectedBottomIndex == 6) {
-            errorLabel.setText("Select two items to swap");
-        } else {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            errorLabel.setText("Select items to swap");
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
             Item temp = guild.swapItem(selectedTopIndex+((inventoryPage-1)*5), getState().getInventoryItem(selectedBottomIndex));
             getState().getInventory().addObject(temp, selectedBottomIndex);
             deselectAll();
             setButtonsItems();
             errorLabel.setText("");
+        } else if (selectedTopIndex == 6) {
+            guild.addItemToStorage(getState().getInventoryItem(selectedBottomIndex));
+            getState().getInventory().removeObject(selectedBottomIndex);
+            deselectAll();
+            setButtonsItems();
+            errorLabel.setText("");
+        } else {
+            if (getState().addItemToInventory(guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5)))) {
+                guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
+                deselectAll();
+                setButtonsItems();
+                errorLabel.setText("");
+            } else {
+                errorLabel.setText("Inventory is full");
+            }
         }
     }
 
@@ -336,15 +371,11 @@ public class GuildScreenController extends ScreenController {
             if (getState().removeAdventurerFromParty(selectedTopIndex)) {
                 retrieveItems(removed);
                 deselectAll();
-                if (guild.getReserveSize() != 0) {
-                    getState().addAdventurerToParty(guild.getReserveAdventurer(0));
-                    guild.fireReserveAdventurer(0);
-                }
                 setButtonsAdventurers();
                 errorLabel.setText("");
                 resetText();
             } else {
-                errorLabel.setText("You cannot retire your last adventurer");
+                errorLabel.setText("Party must have at least one adventurer");
             }
         }
     }
@@ -594,12 +625,14 @@ public class GuildScreenController extends ScreenController {
         inventoryPage = inventoryPage - 1;
         setInventoryScroll();
         setButtonsItems();
+        deselectAll();
     }
 
     @FXML void onInventoryRight() {
         inventoryPage = inventoryPage + 1;
         setInventoryScroll();
         setButtonsItems();
+        deselectAll();
     }
 
     @FXML void onTopHover1() { onHover(true, 0); }
