@@ -19,6 +19,9 @@ public class ChoiceReward extends Choice implements RunnableEvent{
         super(title, depthIncrement, subchoices, description);
         this.rewardGold = rewardGold;
         this.rewardGoldRandom = rewardGoldRandom;
+        if (rewardItems == null){
+            rewardItems = new ArrayList<>();
+        }
         this.rewardItems = rewardItems;
         this.rewardRandomItems = rewardRandomItems;
         this.rand = rand;
@@ -34,7 +37,7 @@ public class ChoiceReward extends Choice implements RunnableEvent{
 
     public List<Item> getRewardItems() {
 
-        if (rewardRandomItems.isEmpty()){
+        if (rewardRandomItems == null || rewardRandomItems.isEmpty()){
             return rewardItems;
         }
         int totalWeight = 0;
