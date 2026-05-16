@@ -406,10 +406,14 @@ public class GuildScreenController extends ScreenController {
         } else {
             if (selectedTopIndex == 6) {
                 equippingItem = getState().getInventoryItem(selectedBottomIndex);
-                getState().getInventory().removeObject(selectedBottomIndex);
+                if (!equippingItem.name().equals("Potion of Healing")) {
+                    getState().getInventory().removeObject(selectedBottomIndex);
+                }
             } else {
                 equippingItem = guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5));
-                guild.getStorageItems().remove(equippingItem);
+                if (!equippingItem.name().equals("Potion of Healing")) {
+                    guild.getStorageItems().remove(equippingItem);
+                }
             }
             if (!equippingItem.name().equals("Potion of Healing")) {
                 swapToAdventurers();
@@ -457,6 +461,7 @@ public class GuildScreenController extends ScreenController {
             errorLabel.setText("");
             resetText();
             deselectAll();
+            setButtonsAdventurers();
         }
     }
 
