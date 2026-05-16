@@ -6,6 +6,7 @@ import javafx.scene.text.Font;
 import seng201.team0.models.*;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class GuildScreenController extends ScreenController {
@@ -808,6 +809,18 @@ public class GuildScreenController extends ScreenController {
             getState().incrementExpeditionNumber();
             getState().onAdventureBegin();
         }
+    }
+
+    // Button on guild for testing delete for final product
+    @FXML void onTestClicked() {
+        ItemGenerator generator = new ItemGenerator(getState().getRand());
+        for (int i=0; i < 5; i++) {
+            getState().addItemToInventory(generator.generatePotionItem());
+        }
+        ArrayList<Item> rewardItems = new ArrayList<>();
+        rewardItems.add(generator.generateItem());
+        rewardItems.add(generator.generateItem());
+        getState().startRewardScreen(100, rewardItems);
     }
 
     @Override

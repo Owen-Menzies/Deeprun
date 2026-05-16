@@ -1,0 +1,385 @@
+package seng201.team0.gui;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.text.Font;
+import seng201.team0.models.Adventurer;
+import seng201.team0.models.Item;
+import seng201.team0.models.ItemType;
+import seng201.team0.models.State;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class RewardScreenController extends ScreenController {
+    @FXML Label infoLabel1;
+    @FXML Label infoLabel2;
+    @FXML Label infoLabel3;
+    @FXML Label infoLabel4;
+    @FXML Label infoLabel5;
+    @FXML Label infoLabel6;
+    @FXML Label goldGainedLabel;
+    @FXML Label errorLabel;
+    @FXML Button itemReward1;
+    @FXML Button itemReward2;
+    @FXML Button inventory1;
+    @FXML Button inventory2;
+    @FXML Button inventory3;
+    @FXML Button inventory4;
+    @FXML Button inventory5;
+    private ArrayList<Button> inventoryButtons = new ArrayList<>();
+    private boolean inventoryShowingItems = true;
+    private int selectedInventoryItem = 6;
+    private int selectedRewardItem = 3;
+    private int rewardGold;
+    private Item itemToUse;
+    private List<Item> rewardItems;
+
+    protected RewardScreenController(State state, int rewardGold, List<Item> rewardItems) {
+        super(state);
+        this.rewardGold = rewardGold;
+        this.rewardItems = rewardItems;
+    }
+
+    public void initialize() {
+        inventoryButtons.add(inventory1);
+        inventoryButtons.add(inventory2);
+        inventoryButtons.add(inventory3);
+        inventoryButtons.add(inventory4);
+        inventoryButtons.add(inventory5);
+        goldGainedLabel.setText("Gold gained: " + rewardGold);
+        setBottomButtons();
+        setItemRewardButtons();
+        resetText();
+    }
+
+    // To be implemented
+    @FXML void onContinue() {}
+
+    @FXML void onUse() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem == 6) {
+                errorLabel.setText("Select an inventory item to use");
+            } else if (getState().getInventoryItem(selectedInventoryItem).type() != ItemType.POTION) {
+                errorLabel.setText("Only potion items can be used");
+            } else {
+                inventoryShowingItems = false;
+                itemToUse = getState().getInventoryItem(selectedInventoryItem);
+                getState().getInventory().removeObject(selectedInventoryItem);
+                deselectAll();
+                setBottomButtons();
+            }
+        } else {
+            errorLabel.setText("Select an adventurer");
+        }
+    }
+
+    @FXML void usePotion(int index) {
+        getState().getAdventurer(index).usePotion(itemToUse);
+        inventoryShowingItems = true;
+        setBottomButtons();
+        resetText();
+        deselectAll();
+        deselectReward();
+        errorLabel.setText("");
+    }
+
+    @FXML void onDiscard() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem == 6) {
+                errorLabel.setText("Select an item to discard");
+            } else {
+                getState().getInventory().removeObject(selectedInventoryItem);
+                setBottomButtons();
+                errorLabel.setText("");
+                deselectAll();
+            }
+        } else {
+            errorLabel.setText("Select an adventurer");
+        }
+    }
+
+    @FXML void onTake() {
+        if (inventoryShowingItems) {
+            if (selectedRewardItem == 3) {
+                errorLabel.setText("Select a reward to take");
+            } else if (getState().getInventorySize() == 5) {
+                errorLabel.setText("Inventory is full");
+            } else {
+                if (selectedRewardItem == 0) {
+                    getState().addItemToInventory(rewardItems.get(0));
+                    rewardItems.remove(0);
+                } else if (selectedRewardItem == 1) {
+                    getState().addItemToInventory(rewardItems.get(1));
+                    rewardItems.remove(1);
+                }
+                setBottomButtons();
+                setItemRewardButtons();
+                errorLabel.setText("");
+                deselectReward();
+            }
+        } else {
+            errorLabel.setText("Select an adventurer");
+        }
+    }
+
+    @FXML void setBottomButtons() {
+        if (inventoryShowingItems) {
+            for (int i=0; i < 5; i++) {
+                if (i < getState().getInventorySize()) {
+                    inventoryButtons.get(i).setFont(new Font(10));
+                    inventoryButtons.get(i).setDisable(false);
+                    inventoryButtons.get(i).setOpacity(1);
+                    inventoryButtons.get(i).setText(getState().getInventoryItem(i).name());
+                } else {
+                    inventoryButtons.get(i).setDisable(true);
+                    inventoryButtons.get(i).setOpacity(0.5);
+                    inventoryButtons.get(i).setText("");
+                }
+            }
+        } else {
+            for (int i=0; i < 5; i++) {
+                if (i < getState().getPartySize()) {
+                    inventoryButtons.get(i).setFont(new Font(12));
+                    inventoryButtons.get(i).setDisable(false);
+                    inventoryButtons.get(i).setOpacity(1);
+                    inventoryButtons.get(i).setText(getState().getAdventurer(i).getName());
+                } else {
+                    inventoryButtons.get(i).setDisable(true);
+                    inventoryButtons.get(i).setOpacity(0.5);
+                    inventoryButtons.get(i).setText("");
+                }
+            }
+        }
+    }
+
+    @FXML void setItemRewardButtons() {
+        if (rewardItems.size() == 2) {
+            itemReward2.setText(rewardItems.get(1).name());
+            itemReward2.setDisable(false);
+            itemReward2.setOpacity(1);
+        } else {
+            itemReward2.setText("");
+            itemReward2.setDisable(true);
+            itemReward2.setOpacity(0.5);
+        }
+        if (!rewardItems.isEmpty()) {
+            itemReward1.setText(rewardItems.get(0).name());
+            itemReward1.setDisable(false);
+            itemReward1.setOpacity(1);
+        } else {
+            itemReward1.setText("");
+            itemReward1.setDisable(true);
+            itemReward1.setOpacity(0.5);
+        }
+
+    }
+
+    @FXML void onItemReward1() {
+        if (inventoryShowingItems) {
+            if (selectedRewardItem != 0) {
+                updateRewardSelected(0);
+            } else {
+                deselectReward();
+            }
+        } else {
+            errorLabel.setText("Select an adventurer");
+        }
+    }
+
+    @FXML void onItemReward2() {
+        if (inventoryShowingItems) {
+            if (selectedRewardItem != 1) {
+                updateRewardSelected(1);
+            } else {
+                deselectReward();
+            }
+        } else {
+            errorLabel.setText("Select an adventurer");
+        }
+    }
+
+    @FXML void onInventory1() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem != 0) {
+                updateInventorySelected(0);
+            } else {
+                deselectInventoryIndex(0);
+            }
+        } else {
+            usePotion(0);
+        }
+    }
+    @FXML void onInventory2() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem != 1) {
+                updateInventorySelected(1);
+            } else {
+                deselectInventoryIndex(1);
+            }
+        } else {
+            usePotion(1);
+        }
+    }
+    @FXML void onInventory3() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem != 2) {
+                updateInventorySelected(2);
+            } else {
+                deselectInventoryIndex(2);
+            }
+        } else {
+            usePotion(2);
+        }
+    }
+    @FXML void onInventory4() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem != 3) {
+                updateInventorySelected(3);
+            } else {
+                deselectInventoryIndex(3);
+            }
+        } else {
+            usePotion(3);
+        }
+    }
+    @FXML void onInventory5() {
+        if (inventoryShowingItems) {
+            if (selectedInventoryItem != 4) {
+                updateInventorySelected(4);
+            } else {
+                deselectInventoryIndex(4);
+            }
+        } else {
+            usePotion(4);
+        }
+    }
+
+    @FXML void updateInventorySelected(int index) {
+        deselectReward();
+        for (int i = 0; i < 5; i++) {
+            selectedInventoryItem = index;
+            inventoryButtons.get(i).setUnderline(index == i);
+        }
+    }
+
+    @FXML void updateRewardSelected(int index) {
+        deselectAll();
+        selectedRewardItem = index;
+        itemReward1.setUnderline(index == 0);
+        itemReward2.setUnderline(index == 1);
+    }
+
+    @FXML void deselectInventoryIndex(int index) {
+        selectedInventoryItem = 6;
+        inventoryButtons.get(index).setUnderline(false);
+    }
+
+    @FXML void deselectReward() {
+        selectedRewardItem = 3;
+        itemReward1.setUnderline(false);
+        itemReward2.setUnderline(false);
+    }
+
+    @FXML void deselectAll() {
+        for (int i = 0; i < 5; i++) {
+            deselectInventoryIndex(i);
+        }
+    }
+
+    @FXML void resetText() {
+        infoLabel1.setText("");
+        infoLabel2.setText("");
+        infoLabel3.setText("");
+        infoLabel4.setText("");
+        infoLabel5.setText("");
+        infoLabel6.setText("");
+    }
+
+    @FXML void onInventoryHover1() {
+        if (inventoryShowingItems) {
+            onHover(getState().getInventoryItem(0));
+        } else {
+            onHoverAdventurer(getState().getAdventurer(0));
+        }
+    }
+
+    @FXML void onInventoryHover2() {
+        if (inventoryShowingItems) {
+            onHover(getState().getInventoryItem(1));
+        } else {
+            onHoverAdventurer(getState().getAdventurer(1));
+        }
+    }
+    @FXML void onInventoryHover3() {
+        if (inventoryShowingItems) {
+            onHover(getState().getInventoryItem(2));
+        } else {
+            onHoverAdventurer(getState().getAdventurer(2));
+        }
+    }
+    @FXML void onInventoryHover4() {
+        if (inventoryShowingItems) {
+            onHover(getState().getInventoryItem(3));
+        } else  {
+            onHoverAdventurer(getState().getAdventurer(3));
+        }
+    }
+    @FXML void onInventoryHover5() {
+        if (inventoryShowingItems) {
+            onHover(getState().getInventoryItem(4));
+        } else {
+            onHoverAdventurer(getState().getAdventurer(4));
+        }
+    }
+    @FXML void onRewardHover1() {onHover(rewardItems.get(0));}
+    @FXML void onRewardHover2() {onHover(rewardItems.get(1));}
+
+    @FXML void onHover(Item item) {
+        infoLabel1.setText("Max Health: " + item.maxHealth());
+        infoLabel2.setText("Damage: " + item.damage());
+        infoLabel3.setText("Perception: " + item.perception());
+        infoLabel4.setText("Taunt: " + item.taunt());
+        infoLabel5.setText("Type: " + item.type());
+        infoLabel6.setText("");
+        switch (item.type()) {
+            case POTION:
+                infoLabel1.setText("");
+                infoLabel2.setText("Damage Increase: " + item.damage());
+                infoLabel3.setText("Max Health Increase: " + item.maxHealth());
+                infoLabel4.setText("Healing: " + item.currentHealth());
+                infoLabel5.setText("");
+                infoLabel6.setText("");
+                break;
+            case ENCHANTMENT:
+                infoLabel5.setText("Type: Enchantment");
+                break;
+            case ARMOUR:
+                infoLabel5.setText("Type: Armour");
+                break;
+            case WEAPON:
+                infoLabel5.setText("Weapon");
+                infoLabel6.setText("Damage Type: " + item.damageType());
+        }
+    }
+
+    @FXML void onHoverAdventurer(Adventurer adventurer) {
+        infoLabel1.setText("");
+        infoLabel2.setText("");
+        infoLabel3.setText("Current Health: " + adventurer.getCurrentHealth());
+        infoLabel4.setText("Max Health: " + adventurer.getMaxHealth());
+        infoLabel5.setText("Damage:  " + adventurer.getDamage());
+        infoLabel6.setText("");
+    }
+
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/reward_screen.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Reward Screen";
+    }
+}

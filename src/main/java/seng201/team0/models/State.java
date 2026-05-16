@@ -4,6 +4,7 @@ import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.services.AdventureService;
 import seng201.team0.services.FightService;
 
+import java.util.List;
 import java.util.Random;
 
 public class State {
@@ -54,6 +55,7 @@ public class State {
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
     }
+    public void startRewardScreen(int rewardGold, List<Item> rewardItems) {navigator.launchRewardScreen(this, rewardGold, rewardItems);}
 
     public void onStartAdventureCompete(Biome biome) {
         adventureService = new AdventureService(this,inventory,biome,rand);

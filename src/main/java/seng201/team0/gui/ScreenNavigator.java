@@ -5,10 +5,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import seng201.team0.models.Item;
 import seng201.team0.models.State;
 import seng201.team0.services.FightService;
 
 import java.io.IOException;
+import java.util.List;
 
 public class ScreenNavigator {
 
@@ -51,6 +53,11 @@ public class ScreenNavigator {
         FightScreenController fightScreenController = new FightScreenController(state,fightService);
         fightService.setFightScreenController(fightScreenController);
         ScreenController controller = fightScreenController;
+        launchScreen(controller);
+    }
+
+    public void launchRewardScreen(State state, int rewardGold, List<Item> rewardItems) {
+        ScreenController controller = new RewardScreenController(state, rewardGold, rewardItems);
         launchScreen(controller);
     }
 

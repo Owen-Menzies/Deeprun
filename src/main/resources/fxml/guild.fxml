@@ -41,6 +41,7 @@
             <Button mnemonicParsing="false" onAction="#swapToMarket" text="Market" />
             <Button mnemonicParsing="false" onAction="#swapToAdventurers" text="Adventurers" />
             <Button mnemonicParsing="false" onAction="#swapToItems" text="Items" />
+            <Button mnemonicParsing="false" onAction="#onTestClicked" text="Test" />
          </items>
       </ToolBar>
       <GridPane GridPane.columnIndex="1" GridPane.rowIndex="1">
@@ -61,23 +62,23 @@
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin></Label>
-            <Button fx:id="topButton1" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton1" onMouseEntered="#onTopHover1" text="Button" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="topButton1" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton1" onMouseEntered="#onTopHover1" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton2" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton2" onMouseEntered="#onTopHover2" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Button fx:id="topButton3" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton3" onMouseEntered="#onTopHover3" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="topButton2" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton2" onMouseEntered="#onTopHover2" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Button fx:id="topButton3" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton3" onMouseEntered="#onTopHover3" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton4" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton4" onMouseEntered="#onTopHover4" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="topButton4" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton4" onMouseEntered="#onTopHover4" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="topButton5" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton5" onMouseEntered="#onTopHover5" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="topButton5" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onTopButton5" onMouseEntered="#onTopHover5" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
@@ -112,23 +113,23 @@
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin></Label>
-            <Button fx:id="bottomButton1" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton1" onMouseEntered="#onBottomHover1" text="Button" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="bottomButton1" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton1" onMouseEntered="#onBottomHover1" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton2" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton2" onMouseEntered="#onBottomHover2" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Button fx:id="bottomButton3" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton3" onMouseEntered="#onBottomHover3" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Button fx:id="bottomButton2" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton2" onMouseEntered="#onBottomHover2" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
+            <Button fx:id="bottomButton3" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton3" onMouseEntered="#onBottomHover3" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="4" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton4" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton4" onMouseEntered="#onBottomHover4" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="bottomButton4" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton4" onMouseEntered="#onBottomHover4" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="bottomButton5" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton5" onMouseEntered="#onBottomHover5" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Button fx:id="bottomButton5" maxWidth="75.0" minHeight="60.0" minWidth="65.0" mnemonicParsing="false" onAction="#onBottomButton5" onMouseEntered="#onBottomHover5" onMouseExited="#resetText" text="Button" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets />
                </GridPane.margin>
