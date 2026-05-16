@@ -406,10 +406,14 @@ public class GuildScreenController extends ScreenController {
         } else {
             if (selectedTopIndex == 6) {
                 equippingItem = getState().getInventoryItem(selectedBottomIndex);
-                getState().getInventory().removeObject(selectedBottomIndex);
+                if (!equippingItem.name().equals("Potion of Healing")) {
+                    getState().getInventory().removeObject(selectedBottomIndex);
+                }
             } else {
                 equippingItem = guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5));
-                guild.getStorageItems().remove(equippingItem);
+                if (!equippingItem.name().equals("Potion of Healing")) {
+                    guild.getStorageItems().remove(equippingItem);
+                }
             }
             if (!equippingItem.name().equals("Potion of Healing")) {
                 swapToAdventurers();
@@ -457,6 +461,8 @@ public class GuildScreenController extends ScreenController {
             errorLabel.setText("");
             resetText();
             deselectAll();
+            setButtonsAdventurers();
+
         }
     }
 
@@ -672,9 +678,18 @@ public class GuildScreenController extends ScreenController {
 
     @FXML void onHoverItems(Item item) {
         onHoverMarketItems(item);
+        infoLabel8.setText("");
         switch (item.type()) {
-            case WEAPON, ARMOUR, ENCHANTMENT:
+            case ARMOUR, ENCHANTMENT:
                 infoLabel7.setText("");
+                break;
+            case WEAPON:
+                switch (item.damageType()) {
+                    case SINGLE: infoLabel7.setText("Damage Type: Single"); break;
+                    case SPLASH_3: infoLabel7.setText("Damage Type: Minor Splash"); break;
+                    case SPLASH_5: infoLabel7.setText("Damage Type: Splash"); break;
+                    case SPLASH_ALL: infoLabel7.setText("Damage Type: Major Splash"); break;
+                }
                 break;
             case POTION:
                 infoLabel6.setText("Type: Potion");
@@ -717,7 +732,12 @@ public class GuildScreenController extends ScreenController {
         switch (item.type()) {
             case WEAPON:
                 infoLabel6.setText("Type: Weapon");
-                break;
+                switch (item.damageType()) {
+                    case SINGLE: infoLabel7.setText("Damage Type: Single"); infoLabel8.setText("Price: " + item.cost()); break;
+                    case SPLASH_3: infoLabel7.setText("Damage Type: Minor Splash"); infoLabel8.setText("Price: " + item.cost()); break;
+                    case SPLASH_5: infoLabel7.setText("Damage Type: Splash"); infoLabel8.setText("Price: " + item.cost()); break;
+                    case SPLASH_ALL: infoLabel7.setText("Damage Type: Major Splash"); infoLabel8.setText("Price: " + item.cost()); break;
+                }
             case ARMOUR:
                 infoLabel6.setText("Type: Armor");
                 break;
@@ -763,6 +783,14 @@ public class GuildScreenController extends ScreenController {
             if (item.taunt() > 0) {
                 sb.append("Taunt: +");
                 sb.append(item.taunt());
+            }
+            if (item.damageType() != null) {
+                switch (item.damageType()) {
+                    case SINGLE: sb.append("\nDamage Type: Single"); break;
+                    case SPLASH_3: sb.append("\nDamage Type: Minor Splash"); break;
+                    case SPLASH_5: sb.append("\nDamage Type: Splash"); break;
+                    case SPLASH_ALL: sb.append("\nDamage Type: Major Splash"); break;
+                }
             }
             return sb.toString();
         }

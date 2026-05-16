@@ -16,6 +16,9 @@ public class ItemGenerator {
     private static final int HEALINGPOTION = 3;
     private static final int MAXHEALTHPOTION = 1;
     private static final int DAMAGEPOTION = 1;
+    private static final int SPLASH3THRESHOLD = 75;
+    private static final int SPLASH5THRESHOLD = 85;
+    private static final int SPLASHALLTHRESHOLD = 95;
     private Random rand;
     private List<String> itemSuffixes = List.of(
             "Accuracy","Ash","Balance","Blades","Blood","Bones","Cinders","Clarity","Dawn","Decay",
@@ -113,6 +116,23 @@ public class ItemGenerator {
         return damage;
     }
 
+    // Generates a damage type for weapons. Common weapons can only be single target.
+    public DamageType generateDamageType(ItemRarity rarity) {
+        if (rarity == ItemRarity.COMMON) {
+            return DamageType.SINGLE;
+        }
+        int num = rand.nextInt(100);
+        if (num >= SPLASHALLTHRESHOLD) {
+            return DamageType.SPLASH_ALL;
+        } else if (num >= SPLASH5THRESHOLD) {
+            return DamageType.SPLASH_5;
+        } else if (num >= SPLASH3THRESHOLD) {
+            return DamageType.SPLASH_3;
+        } else {
+            return DamageType.SINGLE;
+        }
+    }
+
     // Generates a random name based on rarity and item type
     public String generateName(ItemRarity rarity, ItemType type) {
         StringBuilder sb = new StringBuilder();
@@ -141,7 +161,7 @@ public class ItemGenerator {
         int taunt = rand.nextInt(1,TAUNTRANGE);
         int cost =  generateCost(rarity);
         String name = generateName(rarity, ItemType.ARMOUR);
-        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ARMOUR, rarity, name);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ARMOUR, null, rarity, name);
     }
 
     // Generates a random item of enchantment type
@@ -153,7 +173,7 @@ public class ItemGenerator {
         int taunt = rand.nextInt(1,TAUNTRANGE);
         int cost =  (int) (generateCost(rarity) * 1.5);
         String name = generateName(rarity, ItemType.ENCHANTMENT);
-        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ENCHANTMENT, rarity, name);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ENCHANTMENT, null, rarity, name);
     }
 
     // Generates a random item of weapon type
@@ -164,8 +184,9 @@ public class ItemGenerator {
         int perception = rand.nextInt(1,PERCEPTIONRANGE);
         int taunt = rand.nextInt(1,TAUNTRANGE);
         int cost =  generateCost(rarity);
+        DamageType damageType = generateDamageType(rarity);
         String name = generateName(rarity, ItemType.WEAPON);
-        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.WEAPON, rarity, name);
+        return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.WEAPON, damageType, rarity, name);
     }
 
     // generates a random potion item
@@ -176,11 +197,12 @@ public class ItemGenerator {
         int currentHealth = 0;
         int cost = generateCost(ItemRarity.LEGENDARY)/2;
         String name = "";
+        DamageType damageType = null;
         switch (potionType) {
             case 0: currentHealth = HEALINGPOTION;name="Potion of Healing";break;
             case 1: maxHealth = MAXHEALTHPOTION;name="Potion of Max Health";break;
             case 2: damage = DAMAGEPOTION;name="Potion of Damage";break;
         }
-        return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,ItemRarity.COMMON,name);
+        return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,null, ItemRarity.COMMON,name);
     }
 }

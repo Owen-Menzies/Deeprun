@@ -20,7 +20,7 @@ public class State {
     private Storable inventory;
     private AdventureService adventureService;
     private final int MAX_PARTY_SIZE = 5;
-    private final int MAX_INVENTORY_SIZE = 100;
+    private final int MAX_INVENTORY_SIZE = 5;
 
     public State(ScreenNavigator navigator) {
         this.navigator = navigator;

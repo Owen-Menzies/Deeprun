@@ -9,14 +9,14 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 
-<GridPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GuildScreenController">
+<GridPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="seng201.team0.gui.GuildScreenController">
   <columnConstraints>
     <ColumnConstraints hgrow="ALWAYS" percentWidth="40.0" />
     <ColumnConstraints hgrow="ALWAYS" percentWidth="60.0" />
   </columnConstraints>
   <rowConstraints>
     <RowConstraints percentHeight="8.0" vgrow="ALWAYS" />
-    <RowConstraints percentHeight="40.0" vgrow="ALWAYS" />
+    <RowConstraints percentHeight="40.0" />
     <RowConstraints percentHeight="40.0" vgrow="ALWAYS" />
       <RowConstraints percentHeight="12.0" vgrow="ALWAYS" />
   </rowConstraints>
