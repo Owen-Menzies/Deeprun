@@ -7,6 +7,7 @@ public record Item(int damage,
                    int taunt,
                    int cost,
                    ItemType type,
+                   DamageType damageType,
                    ItemRarity rarity,
                    String name
 
