@@ -54,10 +54,6 @@ public class GuildScreenController extends ScreenController {
         super(state);
         this.guild = state.getGuild();
         guild.initializeMarket();
-        ItemGenerator generator = new ItemGenerator(getState().getRand());
-        for (int i=0; i < 27; i++) {
-            guild.addItemToStorage(generator.generateItem());
-        }
     }
 
     @FXML
