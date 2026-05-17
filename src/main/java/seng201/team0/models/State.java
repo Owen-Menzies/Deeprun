@@ -62,7 +62,11 @@ public class State {
     public void startRewardScreen(int rewardGold, List<Item> rewardItems) {navigator.launchRewardScreen(this, rewardGold, rewardItems);}
 
     public void onStartAdventureCompete(Biome biome) {
-        adventureService = new AdventureService(this,inventory,biome,rand);
+        adventureService = new AdventureService(this,inventory,biome);
+        adventureService.startAdventure();
+    }
+
+    private void adventureService() {
     }
 
     public AdventureService getAdventureService() { return adventureService;}

@@ -7,17 +7,15 @@ import java.util.Random;
 public class AdventureService {
     private final Storable inventory;
     private int adventureDepth;
-    private final EncounterService encounterService;
+    private EncounterService encounterService;
     private int adventureScore;
     private final State state;
     private final Biome biome;
 
-    public AdventureService(State state, Storable inventory, Biome biome, Random rand){
+    public AdventureService(State state, Storable inventory, Biome biome){
         this.state = state;
         this.inventory = state.getInventory();
         this.biome = biome;
-        this.encounterService = new EncounterService(state,rand);
-        nextEncounter();
     }
 
     public Biome getBiome() {
@@ -36,6 +34,10 @@ public class AdventureService {
 
     public void finishAdventure(){
 
+    }
+    public void startAdventure(){
+        this.encounterService = new EncounterService(state);
+        nextEncounter();
     }
 
     public void addItem(Item item){
