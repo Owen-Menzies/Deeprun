@@ -1,0 +1,73 @@
+package seng201.team0.gui;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import seng201.team0.models.Choice;
+import seng201.team0.models.State;
+
+import java.util.List;
+
+public class TextEncounterController extends ScreenController{
+    @FXML
+    public Label titleLabel;
+    @FXML
+    public Label descriptionLabel;
+    @FXML
+    public Button Option1Button;
+    @FXML
+    public Button Option2Button;
+    @FXML
+    public Button Option3Button;
+    private List<Button> optionButtons;
+
+    private Choice choice;
+    protected TextEncounterController(State state, Choice choice) {
+        super(state);
+        this.choice = choice;
+    }
+    @FXML
+    public void initialize(){
+        titleLabel.setText(choice.getTitle());
+        descriptionLabel.setText(choice.getDescription());
+        optionButtons = List.of(Option1Button,Option2Button,Option3Button);
+        // disable unused buttons
+        for (int i = 2; i >= choice.getSubchoices().size(); i--) {
+            optionButtons.get(i).setDisable(true);
+            optionButtons.get(i).setVisible(false);
+
+        }
+        // set the title of used buttons to the options choice
+        for (int i = 0; i < choice.getSubchoices().size(); i++) {
+            optionButtons.get(i).setText(choice.getSubchoices().get(i).getTitle());
+        }
+
+
+
+    }
+
+    @Override
+    protected String getFxmlFile() {
+        return "/fxml/text_encounter.fxml";
+    }
+
+    @Override
+    protected String getTitle() {
+        return "Encounter";
+    }
+
+    public void onOption1Pressed(ActionEvent actionEvent) {
+        choice.getSubchoices().getFirst().runEvent();
+    }
+
+    public void onOption2Pressed(ActionEvent actionEvent) {
+        choice.getSubchoices().get(1).runEvent();
+
+    }
+
+    public void onOption3Pressed(ActionEvent actionEvent) {
+        choice.getSubchoices().getLast().runEvent();
+
+    }
+}

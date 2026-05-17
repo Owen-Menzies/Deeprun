@@ -10,13 +10,12 @@ public class ChoiceReward extends Choice implements RunnableEvent{
     private final int rewardGoldRandom;
     private final List<Item> rewardItems;
     private final Map<Item, Integer> rewardRandomItems;
-    private final State state;
     private final Random rand;
 
     public ChoiceReward(String title, int depthIncrement, List<Choice> subchoices, String description,
                         int rewardGold, int rewardGoldRandom, List<Item> rewardItems, Map<Item, Integer> rewardRandomItems,
                         State state) {
-        super(title, depthIncrement, subchoices, description);
+        super(title, depthIncrement, subchoices, description,state);
         this.rewardGold = rewardGold;
         this.rewardGoldRandom = rewardGoldRandom;
         if (rewardItems == null){
@@ -25,7 +24,6 @@ public class ChoiceReward extends Choice implements RunnableEvent{
         this.rewardItems = rewardItems;
         this.rewardRandomItems = rewardRandomItems;
         this.rand = state.getRand();
-        this.state = state;
     }
 
     public int getRewardGold() {
@@ -60,7 +58,7 @@ public class ChoiceReward extends Choice implements RunnableEvent{
 
     @Override
     public void runEvent() {
-        state.startRewardScreen(getRewardGold(), getRewardItems());
+        super.getState().startRewardScreen(getRewardGold(), getRewardItems());
 
     }
 

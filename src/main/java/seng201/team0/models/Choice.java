@@ -6,17 +6,18 @@ import java.util.List;
 public class Choice implements RunnableEvent {
     private String description;
     private String title;
-
+    private State state;
 
 
     private int depthIncrement;
     private List<Choice> subchoices;
 
-    public Choice(String title, int depthIncrement, List<Choice> subchoices, String description) {
+    public Choice(String title, int depthIncrement, List<Choice> subchoices, String description,State state) {
         this.title = title;
         this.depthIncrement = depthIncrement;
         this.subchoices = subchoices;
         this.description = description;
+        this.state = state;
     }
 
     public String getTitle() {
@@ -35,8 +36,12 @@ public class Choice implements RunnableEvent {
         return subchoices;
     }
 
+    public State getState() {
+        return state;
+    }
+
     @Override
     public void runEvent() {
-
+        state.startTextEncounter(this);
     }
 }

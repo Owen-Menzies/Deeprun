@@ -21,9 +21,9 @@ public class EncounterService {
 
     public void generateNextEncounter() {
         Encounter encounter = encounterGenerator.GoblinBridge();
-        Choice choice = encounter.getChoices().getFirst();
+        Choice choice = encounter.getChoice();
         choice.runEvent();
-        previousEncounters.add(currentEncounter);
+        previousEncounters.add(encounter);
 
     }
 
@@ -36,5 +36,7 @@ public class EncounterService {
         FightService fightService = new FightService(state, monsters,choiceFight);
         state.startFightScreen(fightService);
     }
+
+
 
 }

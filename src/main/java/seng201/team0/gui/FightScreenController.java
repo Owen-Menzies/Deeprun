@@ -82,17 +82,13 @@ public class FightScreenController extends ScreenController{
         adventurerButtons = List.of(Adventurer0,Adventurer1,Adventurer2,Adventurer3,Adventurer4);
         monsterButtons = List.of(Monster0, Monster1, Monster2, Monster3, Monster4, Monster5, Monster6, Monster7, Monster8, Monster9);
         turnOrderButtons = new ArrayList<>();
-        int adventurerLoc = 0;
-        int monsterLoc = 0;
         for(Creature creature : turnOrder){
             if(creature.getClass() == Adventurer.class) {
                 int position = adventurers.indexOf(creature);
                 turnOrderButtons.add(adventurerButtons.get(position));
-                adventurerLoc += 1;
             } else {
                 int position = monsters.indexOf(creature);
                 turnOrderButtons.add(monsterButtons.get(position));
-                monsterLoc += 1;
             }
 
         }

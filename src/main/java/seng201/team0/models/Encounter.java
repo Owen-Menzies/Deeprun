@@ -8,15 +8,14 @@ public class Encounter {
 
     private Biome biome;
     private int encounterDepth;
-    private String description;
-    private final List<Choice> choices;
     private String imagePath;
+    private Choice choice;
 
-    public Encounter(Biome biome, int encounterDepth, String description, String imagePath,List<Choice> choices) {
+    public Encounter(Biome biome, int encounterDepth, String imagePath, Choice choice) {
         this.biome = biome;
         this.encounterDepth = encounterDepth;
-        this.description = description;
-        this.choices = choices;
+
+        this.choice = choice;
         this.imagePath = imagePath;
 
     }
@@ -29,12 +28,8 @@ public class Encounter {
         return encounterDepth;
     }
 
-    public String getDescription() {
-        return description;
-    }
-
-    public List<Choice> getChoices() {
-        return choices;
+    public Choice getChoice() {
+        return choice;
     }
 
     public String getImagePath() {

@@ -33,7 +33,7 @@ public class EncounterGenerator {
 
 
         Choice fightGoblins = new ChoiceFight("Battle the goblins",5,null,
-                null,0,monsters,encounterService,rewardFightGoblins);
+                null,0,monsters,encounterService,rewardFightGoblins,state);
 
         Choice payToll = new ChoiceReward("Pay the toll",2,null,
                 "You bite the bullet and pay the goblins",-5,0,null,null,state);
@@ -41,7 +41,7 @@ public class EncounterGenerator {
         List<Choice> goblinBridgeSubchoices = new ArrayList<>();
         goblinBridgeSubchoices.add(fightGoblins);
         goblinBridgeSubchoices.add(payToll);
-
-        return new Encounter(Biome.FOREST,5,goblinBridge,"",goblinBridgeSubchoices);
+        Choice goblinBridgeChoice = new Choice("Toll bridge",10,goblinBridgeSubchoices,goblinBridge,state);
+        return new Encounter(Biome.FOREST,5, "", goblinBridgeChoice);
     }
 }

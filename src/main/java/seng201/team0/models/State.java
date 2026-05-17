@@ -56,6 +56,9 @@ public class State {
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
     }
+    public void startTextEncounter(Choice choice ){
+        navigator.launchTextEncounterScreen(this,choice);
+    }
     public void startRewardScreen(int rewardGold, List<Item> rewardItems) {navigator.launchRewardScreen(this, rewardGold, rewardItems);}
 
     public void onStartAdventureCompete(Biome biome) {

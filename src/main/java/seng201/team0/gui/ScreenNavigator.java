@@ -5,6 +5,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import seng201.team0.models.Choice;
 import seng201.team0.models.Item;
 import seng201.team0.models.State;
 import seng201.team0.services.FightService;
@@ -42,6 +43,10 @@ public class ScreenNavigator {
 
     public void launchGuildScreen(State state) {
         ScreenController controller = new GuildScreenController(state);
+        launchScreen(controller);
+    }
+    public void launchTextEncounterScreen(State state, Choice choice) {
+        ScreenController controller = new TextEncounterController(state, choice);
         launchScreen(controller);
     }
 
