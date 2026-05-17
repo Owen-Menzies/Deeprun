@@ -182,8 +182,8 @@ public class Adventurer extends Creature implements Object {
         if (armour.type() != ItemType.ARMOUR){
             throw new IllegalArgumentException("given Item is not an Armour");
         }
-        decreaseStats(this.weapon);
-        increaseStats(weapon);
+        decreaseStats(this.armour);
+        increaseStats(armour);
         Item currentItem = this.armour;
         this.armour = armour;
         return currentItem;

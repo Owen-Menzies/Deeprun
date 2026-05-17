@@ -125,14 +125,13 @@ public class Creature {
         this.maxHealth += maxHealth;
     }
 
-    public void subtractMaxHealth(int maxHealth) throws IllegalArgumentException{
-        isValid(this.maxHealth,maxHealth);
-        if (this.maxHealth == maxHealth){
-            throw new IllegalArgumentException("This delta of maxHealth would make maxHealth = 0");
+    public void subtractMaxHealth(int maxHealth) throws IllegalArgumentException {
+        if (this.maxHealth - maxHealth <= 0) {
+            throw new IllegalArgumentException("This delta of maxHealth would make maxHealth = 0 or negative");
         }
         this.maxHealth -= maxHealth;
-        if (this.maxHealth < currentHealth){
-            currentHealth = maxHealth;
+        if (this.maxHealth < currentHealth) {
+            currentHealth = this.maxHealth;
         }
     }
 

@@ -6,7 +6,6 @@ import javafx.scene.text.Font;
 import seng201.team0.models.*;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 public class GuildScreenController extends ScreenController {
@@ -562,6 +561,8 @@ public class GuildScreenController extends ScreenController {
             }
         } else {
             notEquipping = true;
+            selectedTopIndex = 6;
+            selectedBottomIndex = 6;
             equipToAdventurer(top, index);
         }
     }
@@ -606,7 +607,10 @@ public class GuildScreenController extends ScreenController {
                 break;
             case POTION:
                 adventurer.usePotion(equippingItem);
+                break;
         }
+        equippingItem = null;
+        swapToAdventurers();
         onHoverAdventurers(adventurer);
         deselectAll();
     }
@@ -622,9 +626,16 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void deselectAll() {
-        for (int i = 0; i < 5; i++) {
-            deselectIndex(true, i);
-            deselectIndex(false, i);
+
+        selectedTopIndex = 6;
+        selectedBottomIndex = 6;
+
+        for (Button button : topButtons) {
+            button.setUnderline(false);
+        }
+
+        for (Button button : bottomButtons) {
+            button.setUnderline(false);
         }
     }
 
@@ -657,21 +668,22 @@ public class GuildScreenController extends ScreenController {
     public void onHover(boolean top, int i) {
         resetText();
         if (guildPage.equals("Adventurers")) {
-            if (top) {
+            if (top && i < getState().getPartySize()) {
                 onHoverAdventurers(getState().getAdventurer(i));
-            } else {
+            } else if (!top && i < guild.getReserveSize()) {
                 onHoverAdventurers(guild.getReserveAdventurer(i));
             }
         } else if (guildPage.equals("Market")) {
-            if (top) {
+            if (top && i < guild.getAvailableAdventurersSize()) {
                 onHoverMarketAdventurers(guild.getAvailableAdventurer(i));
-            } else {
+            } else if (!top && i < guild.getShopItemsSize()) {
                 onHoverMarketItems(guild.getShopItem(i));
             }
         } else if (guildPage.equals("Items")) {
-            if (top) {
-                onHoverItems(guild.getStorageItem(((inventoryPage - 1) * 5) + i));
-            } else {
+            int storageIndex = ((inventoryPage - 1) * 5) + i;
+            if (top && storageIndex < guild.getStorageSize()) {
+                onHoverItems(guild.getStorageItem(storageIndex));
+            } else if (!top && i < getState().getInventorySize()) {
                 onHoverItems(getState().getInventoryItem(i));
             }
         }
@@ -739,6 +751,7 @@ public class GuildScreenController extends ScreenController {
                     case SPLASH_5: infoLabel7.setText("Damage Type: Splash"); infoLabel8.setText("Price: " + item.cost()); break;
                     case SPLASH_ALL: infoLabel7.setText("Damage Type: Major Splash"); infoLabel8.setText("Price: " + item.cost()); break;
                 }
+                break;
             case ARMOUR:
                 infoLabel6.setText("Type: Armor");
                 break;
