@@ -114,6 +114,21 @@ public class State {
         return party;
     }
 
+    public void checkDeaths(){
+        int count = 0;
+        int totalPartySize = getPartySize();
+        for (int i = 0; i < totalPartySize; i++) {
+            Adventurer adventurer = (Adventurer) party.getObject(count);
+            if ( adventurer.getCurrentHealth() <= 0){
+                party.removeObject(count);
+                count -= 1;
+            }
+            count += 1;
+
+
+        }
+    }
+
     public void healEntirePartyFull(){
         for (Object adventurer : party.getAllObjects()){
             Adventurer tempAdventurer = (Adventurer) adventurer;

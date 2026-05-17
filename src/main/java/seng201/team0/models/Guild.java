@@ -123,7 +123,7 @@ public class Guild {
     }
 
     public boolean purchaseAdventurer(Adventurer adventurer) {
-        int price = adventurer.getHiringCost();
+        int price = adventurer.getCost();
         if (state.getGold() < price) {
             return false;
         }

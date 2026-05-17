@@ -278,7 +278,7 @@ public class GuildScreenController extends ScreenController {
                 setButtonsMarket();
                 goldLabel.setText("" + getState().getGold());
                 errorLabel.setText("");
-            } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getHiringCost()) {
+            } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getCost()) {
                 errorLabel.setText("Not enough gold to hire adventurer");
             } else {
                 errorLabel.setText("No space for adventurer in party or reserves");
@@ -729,7 +729,7 @@ public class GuildScreenController extends ScreenController {
         infoLabel4.setText("Perception: " + adventurer.getPerception());
         infoLabel5.setText("Taunt: " + adventurer.getTaunt());
         infoLabel6.setText("Pay: " + adventurer.getPay());
-        infoLabel7.setText("Hiring cost: " + adventurer.getHiringCost());
+        infoLabel7.setText("Hiring cost: " + adventurer.getCost());
         infoLabel8.setText("");
     }
 

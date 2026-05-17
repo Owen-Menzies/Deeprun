@@ -17,14 +17,15 @@ public class Adventurer extends Creature implements Object {
     private Item armour;
     private Item weapon;
     private final int pay;
-    private int hiringCost;
+    private int cost;
     private String name;
     private int taunt;
 
-    public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay) {
+    public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay,int cost) {
         super(maxHealth, damage, perception, name, imagePath, damageType);
         this.pay = pay;
         this.taunt = taunt;
+        this.cost = cost;
     }
 
     //randomizes adventurer stats between 1 and their respected ranges.
@@ -35,10 +36,10 @@ public class Adventurer extends Creature implements Object {
         int taunt = rand.nextInt(1,TAUNTRANGE);
 
         int pay = rand.nextInt(1,PAYRANGE) ;
-        int hiringCost = rand.nextInt(1,HIRINGCOSTRANGE);
+        int cost = rand.nextInt(1,HIRINGCOSTRANGE);
         this.taunt = taunt;
         this.pay = pay;
-        this.hiringCost = hiringCost;
+        this.cost = cost;
         NameGenerator nameGenerator = new NameGenerator(rand);
         super(maxHealth, damage, perception, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
     }
@@ -97,7 +98,7 @@ public class Adventurer extends Creature implements Object {
         return pay;
     }
 
-    public int getHiringCost() { return hiringCost; }
+    public int getCost() { return cost; }
 
     public void removeEnchantment(){
         isNotNull(enchantment);
@@ -198,7 +199,7 @@ public class Adventurer extends Creature implements Object {
     }
 
     public int getTaunt() {
-        return taunt;
+        return Math.max(taunt, 0);
     }
 
 

@@ -88,11 +88,11 @@ public class FightService {
             }
         }
         int roll = rand.nextInt(totalTaunt+1);
-        roll -= adventurers.getFirst().getTaunt();
+        roll -= tempAdventurers.getFirst().getTaunt();
         int target = 0;
         while (roll > 0){
             target += 1;
-            roll -= adventurers.get(target).getTaunt();
+            roll -= tempAdventurers.get(target).getTaunt();
         }
         return adventurers.indexOf(tempAdventurers.get(target));
 
@@ -111,6 +111,7 @@ public class FightService {
     public void runFight() {
         if(numMonsters == 0){
             fightScreenController.setTitle("You Win!");
+            state.checkDeaths();
             choiceFight.runReward();
 
         } else if (numAdventurers == 0) {

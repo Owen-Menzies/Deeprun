@@ -56,7 +56,9 @@ public class RewardScreenController extends ScreenController {
     }
 
     // To be implemented
-    @FXML void onContinue() {}
+    @FXML void onContinue() {
+        getState().getAdventureService().nextEncounter();
+    }
 
     @FXML void onUse() {
         if (inventoryShowingItems) {
