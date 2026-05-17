@@ -11,13 +11,15 @@ public class ChoiceReward extends Choice implements RunnableEvent{
     private final List<Item> rewardItems;
     private final Map<Item, Integer> rewardRandomItems;
     private final Random rand;
+    private final int score;
 
     public ChoiceReward(String title, int depthIncrement, List<Choice> subchoices, String description,
                         int rewardGold, int rewardGoldRandom, List<Item> rewardItems, Map<Item, Integer> rewardRandomItems,
-                        State state) {
+                        State state, int score) {
         super(title, depthIncrement, subchoices, description,state);
         this.rewardGold = rewardGold;
         this.rewardGoldRandom = rewardGoldRandom;
+        this.score = score;
         if (rewardItems == null){
             rewardItems = new ArrayList<>();
         }

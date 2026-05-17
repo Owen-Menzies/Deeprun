@@ -10,6 +10,7 @@ public class EncounterService {
     private Encounter currentEncounter;
     private final State state;
     private Random rand;
+    private int score = 0;
     private EncounterGenerator encounterGenerator;
     public EncounterService(State state, Random rand) {
         this.state = state;
@@ -37,6 +38,11 @@ public class EncounterService {
         state.startFightScreen(fightService);
     }
 
+    public int getScore() {
+        return (int) (score * state.getDifficulty().multiplier);
+    }
 
-
+    public void addScore(int score){
+        this.score += score;
+    }
 }

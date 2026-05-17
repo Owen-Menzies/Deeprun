@@ -1,5 +1,6 @@
 package seng201.team0.gui;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -382,4 +383,8 @@ public class RewardScreenController extends ScreenController {
     protected String getTitle() {
         return "Reward Screen";
     }
+
+    public void onEndAdventure(ActionEvent actionEvent) {
+    }
+
 }
