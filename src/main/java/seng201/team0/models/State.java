@@ -51,6 +51,7 @@ public class State {
 
     public void onAdventureBegin() {
         navigator.launchStartAdventure(this);
+        healEntirePartyFull();
     }
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
@@ -110,6 +111,12 @@ public class State {
         return party;
     }
 
+    public void healEntirePartyFull(){
+        for (Object adventurer : party.getAllObjects()){
+            Adventurer tempAdventurer = (Adventurer) adventurer;
+            tempAdventurer.healToFull();
+        }
+    }
 
     //Returns true and adds adventurer to party if size of party is not at capacity, false otherwise.
     public boolean addAdventurerToParty(Adventurer adventurer) {

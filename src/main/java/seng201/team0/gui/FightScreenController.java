@@ -59,7 +59,7 @@ public class FightScreenController extends ScreenController{
     private List<Button> adventurerButtons;
     private List<Button> monsterButtons;
     private State state;
-
+    private List<Button> turnOrderButtons;
 
 
     protected FightScreenController(State state, FightService fightService) {
@@ -73,7 +73,6 @@ public class FightScreenController extends ScreenController{
     public void initialize() {
         List<Object> adventurersTemp = state.getParty().getAllObjects();
         List<Adventurer> adventurers = new ArrayList<>();
-
         for (Object object : adventurersTemp) {
             adventurers.add((Adventurer) object);
         }
@@ -82,6 +81,21 @@ public class FightScreenController extends ScreenController{
         List<Creature> turnOrder = fightService.getTurnOrder();
         adventurerButtons = List.of(Adventurer0,Adventurer1,Adventurer2,Adventurer3,Adventurer4);
         monsterButtons = List.of(Monster0, Monster1, Monster2, Monster3, Monster4, Monster5, Monster6, Monster7, Monster8, Monster9);
+        turnOrderButtons = new ArrayList<>();
+        int adventurerLoc = 0;
+        int monsterLoc = 0;
+        for(Creature creature : turnOrder){
+            if(creature.getClass() == Adventurer.class) {
+                int position = adventurers.indexOf(creature);
+                turnOrderButtons.add(adventurerButtons.get(position));
+                adventurerLoc += 1;
+            } else {
+                int position = monsters.indexOf(creature);
+                turnOrderButtons.add(monsterButtons.get(position));
+                monsterLoc += 1;
+            }
+
+        }
         for (int i = MAX_PARTY_SIZE-1; i >= adventurers.size(); i--) {
             adventurerButtons.get(i).setDisable(true);
             adventurerButtons.get(i).setVisible(false);
@@ -90,23 +104,41 @@ public class FightScreenController extends ScreenController{
             monsterButtons.get(i).setDisable(true);
             monsterButtons.get(i).setVisible(false);
         }
-        String generateTurnOrderString = "";
-        for(Creature creature : turnOrder) {
-            generateTurnOrderString = generateTurnOrderString + creature.getName() + "\n";
-        }
-        turnOrderString.setText(generateTurnOrderString);
+
         for (int i = 0; i < adventurers.size(); i++) {
-            adventurerButtons.get(i).setText(adventurers.get(i).getName()+" "+adventurers.get(i).getCurrentHealth());
+            adventurerButtons.get(i).setText(adventurers.get(i).getName());
         }
         for (int i = 0; i < monsters.size(); i++) {
-            monsterButtons.get(i).setText(monsters.get(i).getName()+" "+monsters.get(i).getCurrentHealth());
+            monsterButtons.get(i).setText(monsters.get(i).getName());
         }
+//        for (int i = 0; i < turnOrder.size(); i++) {
+//            turnOrderButtons.get(i).setText(turnOrder.get(i).getName());
+//        }
 
+
+        generateTurnOrder(turnOrder);
+//        System.out.println("initialize called");
+//        new Exception().printStackTrace();
         fightService.runFight();
 
     }
+    public void setErrorLabel(String message){
+        errorLabel.setText(message);
+    }
+    public void setTitle(String message){
+        titleLabel.setText(message);
+    }
+
     public void onMonsterButtonClicked(){
-        fightService.attackMonster(selectedMonster);
+        fightService.playerAttack(selectedMonster);
+    }
+    public void displayDeadCreature(int index){
+//        System.out.println("index = " + index);
+//        System.out.println("turnOrderButtons.get(index) = " + turnOrderButtons.get(index));
+        turnOrderButtons.get(index).setDisable(true);
+        turnOrderButtons.get(index).setOpacity(0.5);
+        turnOrderButtons.get(index).setStyle("-fx-background-color: #880000");
+//        System.out.println("Style : "+turnOrderButtons.get(index).getStyle());
     }
 
     public void onAdventurer0Clicked(ActionEvent actionEvent) { selectedAdventurer = 0;}
@@ -126,10 +158,23 @@ public class FightScreenController extends ScreenController{
     public void onMonster8Clicked(ActionEvent actionEvent) { selectedMonster = 8; onMonsterButtonClicked();}
     public void onMonster9Clicked(ActionEvent actionEvent) { selectedMonster = 9; onMonsterButtonClicked();}
 
-    public void adventurerTurn(int index){
-        adventurerButtons.get(index).setStyle("-fx-background-color: #00fff0");
+    public void generateTurnOrder(List<Creature> turnOrder){
+        String generateTurnOrderString = "";
+        for(Creature creature : turnOrder) {
+            if (creature.getCurrentHealth() > 0) {
+                generateTurnOrderString = generateTurnOrderString + creature.getName() + " " + creature.getCurrentHealth() + "\n";
+            }
+        }
+        turnOrderString.setText(generateTurnOrderString);
+    }
+
+    public void styleCreature(int index, String style){
+//        System.out.println("Style : "+turnOrderButtons.get(index).getStyle());
+        turnOrderButtons.get(index).setStyle(style);
 
     }
+
+
     public List<Button> getAdventurerButtons() { return adventurerButtons; }
 
     public List<Button> getMonsterButtons() { return monsterButtons; }

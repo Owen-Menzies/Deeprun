@@ -200,4 +200,6 @@ public class Adventurer extends Creature implements Object {
     public int getTaunt() {
         return taunt;
     }
+
+
 }

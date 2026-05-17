@@ -11,10 +11,10 @@ public class EncounterGenerator {
     private Random rand;
     private EncounterService encounterService;
     private State state;
-    public EncounterGenerator(Random rand, EncounterService encounterService, State state) {
-        this.rand = rand;
+    public EncounterGenerator(EncounterService encounterService, State state) {
         this.encounterService = encounterService;
         this.state = state;
+        this.rand = state.getRand();
 
 
     }
@@ -25,7 +25,7 @@ public class EncounterGenerator {
                 "Seated across it are five goblins, feet dangling, eating something rottern." +
                 " A hand-painted sign reads: TOLl — 5 GOLD. One goblin waves cheerfully.";
         ChoiceReward rewardFightGoblins = new ChoiceReward(null,0,null,null
-                ,10,5,null,null,rand,state);
+                ,10,5,null,null,state);
 
         List<Creature> monsters = new ArrayList<>();
         monsters.addAll(MonsterGenerator.GOBLIN.getMonster(4));
@@ -36,7 +36,7 @@ public class EncounterGenerator {
                 null,0,monsters,encounterService,rewardFightGoblins);
 
         Choice payToll = new ChoiceReward("Pay the toll",2,null,
-                "You bite the bullet and pay the goblins",-5,0,null,null,rand,state);
+                "You bite the bullet and pay the goblins",-5,0,null,null,state);
 
         List<Choice> goblinBridgeSubchoices = new ArrayList<>();
         goblinBridgeSubchoices.add(fightGoblins);

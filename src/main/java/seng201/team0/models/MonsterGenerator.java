@@ -34,9 +34,14 @@ public enum MonsterGenerator {
         }
     public List<Creature> getMonster(int quantity) {
         List<Creature> monsters = new ArrayList<>();
-        Creature creature = new Creature(maxHealth,damage,perception,name,imagePath,damageType);
+        //
+
+        Creature creature;
         for (int i = 0; i < quantity; i++) {
+            creature = new Creature(maxHealth,damage,perception,name,imagePath,damageType);
+
             monsters.add(creature);
+
 
 
         }

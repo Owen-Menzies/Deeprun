@@ -13,9 +13,9 @@ public class EncounterService {
     private EncounterGenerator encounterGenerator;
     public EncounterService(State state, Random rand) {
         this.state = state;
-        this.encounterGenerator =  new EncounterGenerator(rand,this,state);
+        this.encounterGenerator =  new EncounterGenerator(this,state);
 
-        generateNextEncounter();
+//        generateNextEncounter();
 
     }
 
@@ -31,9 +31,9 @@ public class EncounterService {
 
     }
 
-    public void startFight(List<Creature> monsters){
+    public void startFight(List<Creature> monsters, ChoiceFight choiceFight){
 
-        FightService fightService = new FightService(state, monsters);
+        FightService fightService = new FightService(state, monsters,choiceFight);
         state.startFightScreen(fightService);
     }
 

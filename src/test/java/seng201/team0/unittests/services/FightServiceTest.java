@@ -53,7 +53,7 @@ class FightServiceTest {
         }
 
 
-        fightService = new FightService(state,monsters);
+        fightService = new FightService(state,monsters, null);
     }
 
     /**

@@ -2,6 +2,7 @@ package seng201.team0.services;
 
 import seng201.team0.gui.FightScreenController;
 import seng201.team0.models.Adventurer;
+import seng201.team0.models.ChoiceFight;
 import seng201.team0.models.Creature;
 import seng201.team0.models.State;
 
@@ -20,13 +21,22 @@ public class FightService {
     private int turnOrderPosition = 0;
     private FightScreenController fightScreenController;
     private final Random rand;
+    private List<Integer> adventurerPositons = List.of(-1,-1,-1,-1,-1);
+    private List<Integer> monsterPositons = List.of(-1,-1,-1,-1,-1,-1,-1,-1,-1,-1);
+    private ChoiceFight choiceFight;
 
-    public FightService(State state, List<Creature> monsters) {
+    public FightService(State state, List<Creature> monsters,ChoiceFight choiceFight) {
         this.state = state;
         this.rand = state.getRand();
+        this.choiceFight = choiceFight;
         this.numMonsters = monsters.size();
         // shuffle the order of monsters for more unique fights
-        Collections.shuffle(monsters);
+//        Collections.shuffle(monsters);
+        int count = 0;
+        for (Creature creature : monsters){
+            count += 1;
+            creature.setName(creature.getName() + count);
+        }
         this.monsters = monsters;
         ArrayList<Creature> tempTurnOrder = new ArrayList<>(monsters);
         // cast List<Object> to List<Adventurer> add to positionsOfAdventurers and add to turn order for shuffling
@@ -53,6 +63,13 @@ public class FightService {
             totalPerception -= tempTurnOrder.get(i).getPerception();
 
             turnOrder.add(tempTurnOrder.get(i));
+            if (turnOrder.getLast().getClass() == Adventurer.class){
+
+            } else{
+//
+
+
+            }
             tempTurnOrder.remove(i);
 
         }
@@ -61,19 +78,26 @@ public class FightService {
     }
 
     private int weightedTarget(){
+        List<Adventurer> tempAdventurers = new ArrayList<>();
+
         int totalTaunt = 0;
         for (Adventurer adventurer : adventurers){
-            totalTaunt += adventurer.getTaunt();
+            if (adventurer.getCurrentHealth() > 0){
+                totalTaunt += adventurer.getTaunt();
+                tempAdventurers.add(adventurer);
+            }
         }
-        int roll = rand.nextInt(totalTaunt);
+        int roll = rand.nextInt(totalTaunt+1);
         roll -= adventurers.getFirst().getTaunt();
         int target = 0;
         while (roll > 0){
             target += 1;
             roll -= adventurers.get(target).getTaunt();
         }
-        return target;
+        return adventurers.indexOf(tempAdventurers.get(target));
+
     }
+
     private int weightedMonsterAttackDamage(Creature creature){
         int maxRoll = creature.getDamage()/3;
         maxRoll *= (int) state.getDifficulty().multiplier;
@@ -84,32 +108,54 @@ public class FightService {
 
 
     // uses recursion to run the actual fight until someone wins
-    public void runFight(){
+    public void runFight() {
+        if(numMonsters == 0){
+            fightScreenController.setTitle("You Win!");
+            choiceFight.runReward();
+
+        } else if (numAdventurers == 0) {
+            fightScreenController.setTitle("You Lose!");
+
+        }
+        else {
+        fightScreenController.setErrorLabel("");
+        fightScreenController.generateTurnOrder(turnOrder);
+
         Creature creature = turnOrder.get(turnOrderPosition);
+        if (creature.getCurrentHealth() <= 0){
+            turnOrderPosition = (turnOrderPosition + 1) % turnOrder.size();
+            runFight();
 
-        if (creature.getClass() ==  Adventurer.class){
+        }
+        else if (creature.getClass() ==  Adventurer.class){
 
-            fightScreenController.adventurerTurn(adventurers.indexOf(turnOrder.get(turnOrderPosition)));
+            fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #00fff0");
 
         }
         // if the creature is a monster
         else{
+//            fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #880000");
+//            wait(1000);
+//            fightScreenController.styleCreature(turnOrderPosition,"");
+
             int target = weightedTarget();
             int damage = weightedMonsterAttackDamage(creature);
-            adventurers.get(target).takeDamage(damage);
-            String updatedHealth = adventurers.get(target).getName() + " " + adventurers.get(target).getCurrentHealth();
-            fightScreenController.getAdventurerButtons().get(target).setText(updatedHealth);
+            System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
+            boolean dead =  adventurers.get(target).takeDamage(damage);
+            if(dead){
+                killCreature(turnOrder.indexOf(adventurers.get(target)));
+            }
+//            System.out.println("dead = " + dead);
+//            String updatedHealth = adventurers.get(target).getName() + " " + adventurers.get(target).getCurrentHealth();
+//            fightScreenController.getAdventurerButtons().get(target).setText(updatedHealth);
             turnOrderPosition += 1;
+            turnOrderPosition = turnOrderPosition % turnOrder.size();
             runFight();
 
         }
-
-
-
-
+        }
 
     }
-
     // for testing purposes
     public List<Creature> getTurnOrder() {
         return turnOrder;
@@ -119,14 +165,34 @@ public class FightService {
         return monsters;
     }
 
-    public void attackMonster(int position){
-        int damage = turnOrder.get(turnOrderPosition).getDamage();
-        boolean dead = turnOrder.get(position).takeDamage(damage);
-        if(dead){
-            if (turnOrderPosition > position){
-                turnOrderPosition -= 1;
-            }
+    public void killCreature(int targetPos){
+        fightScreenController.displayDeadCreature(targetPos);
+        if (turnOrder.get(targetPos).getClass() == Adventurer.class){
+            numAdventurers -= 1;
+        } else{
+            numMonsters -= 1;
         }
+    }
+
+    public void playerAttack(int position){
+        Creature creature = turnOrder.get(turnOrderPosition);
+        if (creature.getClass() == Adventurer.class){
+            fightScreenController.setErrorLabel("");
+            int damage = creature.getDamage();
+            boolean dead = monsters.get(position).takeDamage(damage);
+            if(dead){
+                position = turnOrder.indexOf(monsters.get(position));
+                killCreature(position);
+            }
+        } else{
+            fightScreenController.setErrorLabel("Please wait for your turn");
+        }
+
+        fightScreenController.styleCreature(turnOrderPosition,"");
+        turnOrderPosition += 1;
+        turnOrderPosition = turnOrderPosition % turnOrder.size();
+        runFight();
+
         // fix later
     }
 

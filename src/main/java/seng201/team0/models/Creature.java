@@ -8,8 +8,8 @@ public class Creature {
     private int currentHealth;
     private int damage;
     private int perception;
-    private int taunt;
-    private final String name;
+
+    private String name;
     private final String imagePath;
     private DamageType damageType;
 
@@ -17,7 +17,7 @@ public class Creature {
     private static final int MAXHEALTHRANGE = 11;
     private static final int DAMAGERANGE = 11;
     private static final int PERCEPTIONRANGE = 11;
-    private static final int TAUNTRANGE = 11;
+
 
 
     public Creature(int seed) {
@@ -26,7 +26,7 @@ public class Creature {
         this.maxHealth = rand.nextInt(1,MAXHEALTHRANGE) ;
         this.damage = rand.nextInt(1,DAMAGERANGE);
         this.perception = rand.nextInt(1,PERCEPTIONRANGE);
-        this.taunt = rand.nextInt(1,TAUNTRANGE);
+
         name = "Random Monster";
         imagePath = "";
         damageType = DamageType.SINGLE;
@@ -84,6 +84,7 @@ public class Creature {
     public String getName() {
         return name;
     }
+    public void setName(String name) { this.name = name; }
 
     public String getImagePath() {
         return imagePath;
@@ -155,9 +156,12 @@ public class Creature {
         }
 
     }
+    public void healToFull() {
+        this.currentHealth = this.maxHealth;
+    }
 
     @Override
     public String toString() {
-        return "Creature(MaxHealth:"+ maxHealth + " Damage:"+damage+" Perception:"+perception+" Taunt:"+taunt;
+        return "Creature(MaxHealth:"+ maxHealth + " Damage:"+damage+" Perception:"+perception+" Name:"+name;
     }
 }
