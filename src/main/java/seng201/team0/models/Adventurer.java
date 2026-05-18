@@ -30,13 +30,13 @@ public class Adventurer extends Creature implements Object {
 
     //randomizes adventurer stats between 1 and their respected ranges.
     public Adventurer(Random rand) {
-        int maxHealth = rand.nextInt(1,MAXHEALTHRANGE) ;
-        int damage = rand.nextInt(1,DAMAGERANGE);
-        int perception = rand.nextInt(1,PERCEPTIONRANGE);
-        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int maxHealth = rand.nextInt(7,MAXHEALTHRANGE) ;
+        int damage = rand.nextInt(7,DAMAGERANGE);
+        int perception = rand.nextInt(7,PERCEPTIONRANGE);
+        int taunt = rand.nextInt(7,TAUNTRANGE);
 
-        int pay = rand.nextInt(1,PAYRANGE) ;
-        int cost = rand.nextInt(1,HIRINGCOSTRANGE);
+        int pay = rand.nextInt(7,PAYRANGE) ;
+        int cost = rand.nextInt(7,HIRINGCOSTRANGE);
         this.taunt = taunt;
         this.pay = pay;
         this.cost = cost;

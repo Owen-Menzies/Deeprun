@@ -110,7 +110,7 @@ public class FightService {
     // uses recursion to run the actual fight until someone wins
     public void runFight() {
         if(numMonsters == 0){
-            fightScreenController.setTitle("You Win!");
+//            fightScreenController.setTitle("You Win!");
             state.checkDeaths();
             choiceFight.runReward();
 
