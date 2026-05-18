@@ -149,7 +149,7 @@
          <children>
             <Button fx:id="actionButton1" minWidth="64.0" mnemonicParsing="false" onAction="#onAction1" text="action 1" GridPane.halignment="RIGHT" GridPane.rowIndex="1" />
             <Button fx:id="actionButton2" minWidth="64.0" mnemonicParsing="false" onAction="#onAction2" text="action 2" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
-            <Label fx:id="errorLabel" textFill="#e11212" GridPane.columnSpan="2147483647">
+            <Label fx:id="errorLabel" textFill="#e11212" wrapText="true" GridPane.columnSpan="2147483647">
                <GridPane.margin>
                   <Insets left="5.0" />
                </GridPane.margin>

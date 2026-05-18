@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.text.Font;
 import seng201.team0.models.*;
+import seng201.team0.services.GuildService;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -41,6 +42,7 @@ public class GuildScreenController extends ScreenController {
     private ArrayList<Button> topButtons = new ArrayList<>();
     private ArrayList<Button> bottomButtons = new ArrayList<>();
 
+    private GuildService guildService;
     private String guildPage = "";
     private Guild guild;
     private int inventoryPage = 1;
@@ -54,6 +56,7 @@ public class GuildScreenController extends ScreenController {
         super(state);
         this.guild = state.getGuild();
         guild.initializeMarket();
+        guildService = new GuildService(state, guild);
     }
 
     @FXML
@@ -259,89 +262,30 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void purchaseInMarket() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select either an item or an adventurer to purchase");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            errorLabel.setText("Select only one adventurer or item to purchase");
-        } else if (selectedTopIndex == 6) {
-            if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
-                deselectAll();
-                setButtonsMarket();
-                goldLabel.setText("Gold: " + getState().getGold());
-                errorLabel.setText("");
-            } else {
-                errorLabel.setText("Not enough gold to purchase");
-            }
-        } else {
-            if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
-                deselectAll();
-                setButtonsMarket();
-                goldLabel.setText("Gold: " + getState().getGold());
-                errorLabel.setText("");
-            } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getCost()) {
-                errorLabel.setText("Not enough gold to hire adventurer");
-            } else {
-                errorLabel.setText("No space for adventurer in party or reserves");
-            }
+        GuildActionResult result = guildService.purchaseInMarket(selectedTopIndex, selectedBottomIndex);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
+            deselectAll();
+            setButtonsMarket();
+            goldLabel.setText("Gold: " + getState().getGold());
         }
     }
 
     @FXML void swapAdventurers() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select adventurers to swap");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            Adventurer temp = guild.swapAdventurer(selectedBottomIndex, getState().getAdventurer(selectedTopIndex));
-            getState().getParty().addObject(temp, selectedTopIndex);
+        GuildActionResult result = guildService.swapAdventurers(selectedTopIndex, selectedBottomIndex);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
             deselectAll();
             setButtonsAdventurers();
-            errorLabel.setText("");
-        } else if (selectedTopIndex == 6) {
-            if (!getState().addAdventurerToParty(guild.getReserveAdventurer(selectedBottomIndex))) {
-                errorLabel.setText("Party is full");
-            } else {
-                guild.fireReserveAdventurer(selectedBottomIndex);
-                deselectAll();
-                setButtonsAdventurers();
-                errorLabel.setText("");
-            }
-        } else {
-            if (getState().getPartySize() == 1) {
-                errorLabel.setText("Party must have at least one adventurer");
-            } else if (!guild.addToReserves(getState().getAdventurer(selectedTopIndex))) {
-                errorLabel.setText("Reserves is full");
-            } else {
-                getState().removeAdventurerFromParty(selectedTopIndex);
-                deselectAll();
-                setButtonsAdventurers();
-                errorLabel.setText("");
-            }
         }
     }
 
     @FXML void swapItems() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select items to swap");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            Item temp = guild.swapItem(selectedTopIndex+((inventoryPage-1)*5), getState().getInventoryItem(selectedBottomIndex));
-            getState().getInventory().addObject(temp, selectedBottomIndex);
+        GuildActionResult result = guildService.swapItems(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
             deselectAll();
             setButtonsItems();
-            errorLabel.setText("");
-        } else if (selectedTopIndex == 6) {
-            guild.addItemToStorage(getState().getInventoryItem(selectedBottomIndex));
-            getState().getInventory().removeObject(selectedBottomIndex);
-            deselectAll();
-            setButtonsItems();
-            errorLabel.setText("");
-        } else {
-            if (getState().addItemToInventory(guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5)))) {
-                guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
-                deselectAll();
-                setButtonsItems();
-                errorLabel.setText("");
-            } else {
-                errorLabel.setText("Inventory is full");
-            }
         }
     }
 
@@ -356,78 +300,24 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void retireAdventurer() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select an adventurer to retire");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            errorLabel.setText("Select only one adventurer to retire");
-        } else if (selectedTopIndex == 6) {
-            retrieveItems(guild.getReserveAdventurer(selectedBottomIndex));
-            guild.fireReserveAdventurer(selectedBottomIndex);
+        GuildActionResult result = guildService.retireAdventurer(selectedTopIndex, selectedBottomIndex);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
             deselectAll();
             setButtonsAdventurers();
-            errorLabel.setText("");
-        } else {
-            Adventurer removed = getState().getAdventurer(selectedTopIndex);
-            if (getState().removeAdventurerFromParty(selectedTopIndex)) {
-                retrieveItems(removed);
-                deselectAll();
-                setButtonsAdventurers();
-                errorLabel.setText("");
-                resetText();
-            } else {
-                errorLabel.setText("Party must have at least one adventurer");
-            }
         }
     }
 
-    @FXML void retrieveItems(Adventurer adventurer) {
-        if (adventurer.getWeapon() != null) {
-            if (!getState().addItemToInventory(adventurer.getWeapon())) {
-                guild.getStorageItems().add(adventurer.getWeapon());
-            }
-        }
-        if (adventurer.getArmour() != null) {
-            if (!getState().addItemToInventory(adventurer.getArmour())) {
-                guild.getStorageItems().add(adventurer.getArmour());
-            }
-        }
-        if (adventurer.getEnchantment() != null) {
-            if (!getState().addItemToInventory(adventurer.getEnchantment())) {
-                guild.getStorageItems().add(adventurer.getEnchantment());
-            }
-        }
-    }
-
+    // Calls equipItem in guildService then triggers equip mode
     @FXML void equipItem() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select an item to equip");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            errorLabel.setText("Select only one item to equip");
-        } else {
-            if (selectedTopIndex == 6) {
-                equippingItem = getState().getInventoryItem(selectedBottomIndex);
-                if (!equippingItem.name().equals("Potion of Healing")) {
-                    getState().getInventory().removeObject(selectedBottomIndex);
-                }
-            } else {
-                equippingItem = guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5));
-                if (!equippingItem.name().equals("Potion of Healing")) {
-                    guild.getStorageItems().remove(equippingItem);
-                }
-            }
-            if (!equippingItem.name().equals("Potion of Healing")) {
-                swapToAdventurers();
-                notEquipping = false;
-                errorLabel.setText("");
-                deselectAll();
-            } else {
-                errorLabel.setText("Healing potions can only be used in battle");
-            }
+        GuildActionResult result = guildService.equipItem(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
+            equippingItem = result.item();
+            swapToAdventurers();
+            notEquipping = false;
+            deselectAll();
         }
-    }
-
-    @FXML void equippingError() {
-        errorLabel.setText("Select an adventurer to equip the item to");
     }
 
     @FXML void onAction3() {
@@ -437,35 +327,14 @@ public class GuildScreenController extends ScreenController {
     }
 
     @FXML void unequipAdventurer() {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
-            errorLabel.setText("Select an adventurer to unequip items from");
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            errorLabel.setText("Select only one adventurer to unequip items from");
-        } else {
-            Adventurer adventurer;
-            if (selectedTopIndex == 6) {
-                adventurer = guild.getReserveAdventurer(selectedBottomIndex);
-            } else {
-                adventurer = getState().getAdventurer(selectedTopIndex);
-            }
-            retrieveItems(adventurer);
-            if (adventurer.getWeapon() != null) {
-                adventurer.removeWeapon();
-            }
-            if (adventurer.getArmour() != null) {
-                adventurer.removeArmour();
-            }
-            if (adventurer.getEnchantment() != null) {
-                adventurer.removeEnchantment();
-            }
-            errorLabel.setText("");
-            resetText();
+        GuildActionResult result = guildService.unequipAdventurer(selectedTopIndex, selectedBottomIndex);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
             deselectAll();
+            resetText();
             setButtonsAdventurers();
-
         }
     }
-
 
     @FXML void onTopButton1() {
         if (selectedTopIndex != 0) {
@@ -547,6 +416,7 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    // updates which button is selected, deselecting others on the same section
     @FXML void updateSelected(boolean top, int index) {
         if (notEquipping) {
             for (int i = 0; i < 5; i++) {
@@ -574,47 +444,14 @@ public class GuildScreenController extends ScreenController {
         } else {
             adventurer = guild.getReserveAdventurer(index);
         }
-        switch (equippingItem.type()){
-            case WEAPON:
-                if (adventurer.getWeapon() == null) {
-                    adventurer.setWeapon(equippingItem);
-                } else {
-                    Item temp = adventurer.swapWeapon(equippingItem);
-                    if (!getState().addItemToInventory(temp)) {
-                        guild.getStorageItems().add(temp);
-                    }
-                }
-                break;
-            case ARMOUR:
-                if (adventurer.getArmour() == null) {
-                    adventurer.setArmour(equippingItem);
-                } else {
-                    Item temp = adventurer.swapArmour(equippingItem);
-                    if (!getState().addItemToInventory(temp)) {
-                        guild.getStorageItems().add(temp);
-                    }
-                }
-                break;
-            case ENCHANTMENT:
-                if (adventurer.getEnchantment() == null) {
-                    adventurer.setEnchantment(equippingItem);
-                } else {
-                    Item temp = adventurer.swapEnchantment(equippingItem);
-                    if (!getState().addItemToInventory(temp)) {
-                        guild.getStorageItems().add(temp);
-                    }
-                }
-                break;
-            case POTION:
-                adventurer.usePotion(equippingItem);
-                break;
-        }
+        guildService.equipToAdventurer(adventurer, equippingItem);
         equippingItem = null;
         swapToAdventurers();
         onHoverAdventurers(adventurer);
         deselectAll();
     }
 
+    // deselects a certain button
     @FXML void deselectIndex(boolean top, int index) {
         if (top) {
             selectedTopIndex = 6;
@@ -625,20 +462,19 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    // deselects all buttons
     @FXML void deselectAll() {
-
         selectedTopIndex = 6;
         selectedBottomIndex = 6;
-
         for (Button button : topButtons) {
             button.setUnderline(false);
         }
-
         for (Button button : bottomButtons) {
             button.setUnderline(false);
         }
     }
 
+    // Scrolls through items in storage to the left
     @FXML void onInventoryLeft() {
         inventoryPage = inventoryPage - 1;
         setInventoryScroll();
@@ -646,6 +482,7 @@ public class GuildScreenController extends ScreenController {
         deselectAll();
     }
 
+    // Scrolls through items in storage to the right
     @FXML void onInventoryRight() {
         inventoryPage = inventoryPage + 1;
         setInventoryScroll();
@@ -653,6 +490,7 @@ public class GuildScreenController extends ScreenController {
         deselectAll();
     }
 
+    // Calls onHover with relevant information about the button being hovered on.
     @FXML void onTopHover1() { onHover(true, 0); }
     @FXML void onTopHover2() { onHover(true, 1); }
     @FXML void onTopHover3() { onHover(true, 2); }
@@ -664,7 +502,7 @@ public class GuildScreenController extends ScreenController {
     @FXML void onBottomHover4() { onHover(false, 3); }
     @FXML void onBottomHover5() { onHover(false, 4); }
 
-
+    // Calls one of the other onHover functions depending on what guildPage is and what button is being hovered
     public void onHover(boolean top, int i) {
         resetText();
         if (guildPage.equals("Adventurers")) {
@@ -689,6 +527,7 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    // Formats information labels for displaying information about items in storage and inventory
     @FXML void onHoverItems(Item item) {
         onHoverMarketItems(item);
         infoLabel8.setText("");
@@ -711,17 +550,19 @@ public class GuildScreenController extends ScreenController {
 
     }
 
+    // Formats information labels for displaying information about adventurers in party and reserves
     @FXML void onHoverAdventurers(Adventurer adventurer) {
         infoLabel1.setText("Max Health: " + adventurer.getMaxHealth());
         infoLabel2.setText("Damage: " + adventurer.getDamage());
         infoLabel3.setText("Perception: " + adventurer.getPerception());
         infoLabel4.setText("Taunt: " + adventurer.getTaunt());
         infoLabel5.setText("Pay: " + adventurer.getPay());
-        infoLabel6.setText("Enchantment: " + itemToString(adventurer.getEnchantment()));
-        infoLabel7.setText("Armour: " + itemToString(adventurer.getArmour()));
-        infoLabel8.setText("Weapon: " + itemToString(adventurer.getWeapon()));
+        infoLabel6.setText("Enchantment: " + guildService.itemToString(adventurer.getEnchantment()));
+        infoLabel7.setText("Armour: " + guildService.itemToString(adventurer.getArmour()));
+        infoLabel8.setText("Weapon: " + guildService.itemToString(adventurer.getWeapon()));
     }
 
+    // Formats information labels for displaying information about adventurers in the market
     @FXML void onHoverMarketAdventurers(Adventurer adventurer) {
         infoLabel1.setText("");
         infoLabel2.setText("Max Health: " + adventurer.getMaxHealth());
@@ -733,6 +574,7 @@ public class GuildScreenController extends ScreenController {
         infoLabel8.setText("");
     }
 
+    // Formats information labels for displaying information about items in the market
     @FXML void onHoverMarketItems(Item item) {
         infoLabel1.setText("");
         infoLabel2.setText("Max Health: " + item.maxHealth());
@@ -772,66 +614,21 @@ public class GuildScreenController extends ScreenController {
 
     }
 
-    public String itemToString(Item item) {
-        if (item == null) {
-            return "None";
-        } else {
-            StringBuilder sb = new StringBuilder();
-            sb.append(item.name());
-            sb.append("\n");
-            if (item.damage() > 0) {
-                sb.append("Damage: +");
-                sb.append(item.damage());
-                sb.append(" ");
-            }
-            if (item.maxHealth() > 0) {
-                sb.append("Max Health: +");
-                sb.append(item.maxHealth());
-                sb.append(" ");
-            }
-            if (item.perception() > 0) {
-                sb.append("Perception: +");
-                sb.append(item.perception());
-                sb.append(" ");
-            }
-            if (item.taunt() > 0) {
-                sb.append("Taunt: +");
-                sb.append(item.taunt());
-            }
-            if (item.damageType() != null) {
-                switch (item.damageType()) {
-                    case SINGLE: sb.append("\nDamage Type: Single"); break;
-                    case SPLASH_3: sb.append("\nDamage Type: Minor Splash"); break;
-                    case SPLASH_5: sb.append("\nDamage Type: Splash"); break;
-                    case SPLASH_ALL: sb.append("\nDamage Type: Major Splash"); break;
-                }
-            }
-            return sb.toString();
-        }
-    }
-
+    // Checks if the user is currently in the process of equipping an item to an adventurer
     public boolean allowedToChange() {
         if (!notEquipping) {
-            equippingError();
+            errorLabel.setText("Select an adventurer to equip the item to");
         }
         return notEquipping;
     }
 
     public boolean canPayAdventurers() {
-        int adventurerPay = 0;
-        int i=0;
-        while (i<getState().getPartySize()) {
-            adventurerPay = adventurerPay + getState().getAdventurer(i).getPay();
-            i = i + 1;
-        }
-        if (getState().spendGold(adventurerPay)) {
-            return true;
-        } else {
-            errorLabel.setText("You cannot afford to pay your adventurers");
-            return false;
-        }
+        GuildActionResult result = guildService.canPayAdventurers();
+        errorLabel.setText(result.errorMessage());
+        return result.success();
     }
 
+    // Begins expedition if user is not currently equipping an item and can afford to pay their adventurers
     @FXML void onBeginExpedition() {
         if (allowedToChange() && canPayAdventurers()) {
             getState().onAdventureBegin();

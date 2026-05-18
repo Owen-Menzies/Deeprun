@@ -27,6 +27,7 @@ public class EndGameScreenController extends ScreenController {
         scoreLabel.setText("Final score: "+getState().getPoints());
     }
 
+    // Starts a new game
     @FXML void onPlayAgain() {
         new State(getState().getNavigator());
     }

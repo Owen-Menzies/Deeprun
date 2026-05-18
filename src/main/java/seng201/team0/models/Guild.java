@@ -7,15 +7,12 @@ import java.util.Map;
 
 public class Guild {
     static final int MAX_RESERVE_SIZE = 5;
-    static final int REFRESH_INCREASE = 10;
     private State state;
     private ArrayList<Item> shopItems;
     private ArrayList<Item> storageItems =  new ArrayList<>();
     private ArrayList<Adventurer> availableAdventurers;
     private ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
     private Map<ItemRarity, Double> rarityChances = new HashMap<>();
-    private int adventurerRefreshPrice = 0;
-    private int itemRefreshPrice = 0;
 
     public Guild(State state) {
         rarityChances.put(ItemRarity.COMMON, 0.5);
@@ -53,14 +50,6 @@ public class Guild {
         return rarityChances;
     }
 
-    public int getAdventurerRefreshPrice() {
-        return adventurerRefreshPrice;
-    }
-
-    public int getItemRefreshPrice() {
-        return itemRefreshPrice;
-    }
-
     public int getReserveSize() {
         return reserveAdventurers.size();
     }
@@ -71,33 +60,21 @@ public class Guild {
 
     public int getAvailableAdventurersSize() {return availableAdventurers.size();}
 
-    public boolean refreshItems() {
-        if (state.spendGold(itemRefreshPrice)) {
-            shopItems = new ArrayList<>();
-            for (int i = 0; i < 5; i++) {
-                shopItems.add(state.generateItem());
-            }
-            itemRefreshPrice += REFRESH_INCREASE;
-            return true;
+    public void refreshItems() {
+        shopItems = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            shopItems.add(state.generateItem());
         }
-        return false;
     }
 
-    public boolean refreshAdventurers() {
-        if (state.spendGold(adventurerRefreshPrice)) {
-            availableAdventurers = new ArrayList<>();
-            for (int i = 0; i < 5; i++) {
-                availableAdventurers.add(new Adventurer(state.getRand()));
-            }
-            adventurerRefreshPrice += REFRESH_INCREASE;
-            return true;
+    public void refreshAdventurers() {
+        availableAdventurers = new ArrayList<>();
+        for (int i = 0; i < 5; i++) {
+            availableAdventurers.add(new Adventurer(state.getRand()));
         }
-        return false;
     }
 
     public void initializeMarket() {
-        adventurerRefreshPrice = 0;
-        itemRefreshPrice = 0;
         refreshItems();
         refreshAdventurers();
     }
