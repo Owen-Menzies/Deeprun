@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.Item;
 import seng201.team0.models.State;
+import seng201.team0.services.GuildService;
 
 import java.util.ArrayList;
 
@@ -89,9 +90,10 @@ public class EndOfAdventureScreenController extends ScreenController {
     public void afterAdventureEvent() {
         int chance = getState().getRand().nextInt(100);
         if (chance < RETIREMENTCHANCE && getState().getPartySize() != 1) {
+            GuildService guildService = new GuildService(getState(), getState().getGuild());
             int index = getState().getRand().nextInt(getState().getPartySize());
             infoLabel3.setText(getState().getAdventurer(index).getName()+" has decided to retire from the guild");
-            getState().removeAdventurerFromParty(index);
+            guildService.retireAdventurer(index, 6);
         } else if (chance < STATDECREASECHANCE) {
             int index = getState().getRand().nextInt(getState().getPartySize());
             decreaseRandomStat(getState().getAdventurer(index));
