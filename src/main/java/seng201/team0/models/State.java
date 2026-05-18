@@ -38,6 +38,9 @@ public class State {
     }
 
     public State() {}
+    public State(boolean a ) {
+        this.rand = new Random();
+    }
 
     public void onSetupComplete(String name, int numExpeditions) {
         setGuildName(name);

@@ -756,8 +756,6 @@ public class EncounterGenerator {
                         "Documents, seals, coin. You take the lot.",
                 70, 50, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 14);
-        System.out.println("itemGenerator = " +(itemGenerator.generateNullItem().name() == null));
-        System.out.println("itemGenerator = " + itemGenerator.generateNullItem().name());
         ChoiceReward rewardRobFail = new ChoiceReward(
                 "Not as defenceless as he looked", 0, null,
                 "The little man moves faster than expected. A hidden lever drops a grate and suddenly " +

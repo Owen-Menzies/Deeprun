@@ -63,6 +63,7 @@ public class ItemGenerator {
             case 2: return generateWeaponItem();
             case 3: return generateEnchantmentItem();
         }
+        // never possible to run but here for java
         return generatePotionItem();
     }
 

@@ -5,6 +5,7 @@ import seng201.team0.models.*;
 
 import java.lang.Object;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -24,11 +25,15 @@ public class FightService {
     public FightService(State state, List<Creature> monsters,ChoiceFight choiceFight) {
         this.state = state;
         this.rand = state.getRand();
+
         this.choiceFight = choiceFight;
+
+        this.numAdventurers = state.getPartySize();
         this.numMonsters = monsters.size();
         // shuffle the order of monsters for more unique fights
-//        Collections.shuffle(monsters);
+        Collections.shuffle(monsters);
         int count = 0;
+        // add all the monsters to the monster list, and make their names unique
         for (Creature creature : monsters){
             count += 1;
             creature.setName(creature.getName() + count);
@@ -40,42 +45,34 @@ public class FightService {
             adventurers.add((Adventurer) object);
             tempTurnOrder.add((Creature) adventurers.getLast());
         }
-        this.numAdventurers = state.getPartySize();
         int totalPerception = 0;
         for(Creature creature : tempTurnOrder){
             totalPerception += creature.getPerception();
-//            System.out.println("creature = " + creature);
         }
-//        System.out.println("totalPerception = " + totalPerception);
 
         // generate a random ordering of adventurers and monsters weighted by perception
         while (!tempTurnOrder.isEmpty()) {
+            // select the next adventurer/monster
             int nextItemIndex = rand.nextInt(totalPerception) - tempTurnOrder.getFirst().getPerception();;
             int i = 0;
             while (nextItemIndex > 0) {
                 i += 1;
                 nextItemIndex -= tempTurnOrder.get(i).getPerception();
             }
+
+            // add the adventurer/monster to the list and decrement the total perception
             totalPerception -= tempTurnOrder.get(i).getPerception();
-
             turnOrder.add(tempTurnOrder.get(i));
-            if (turnOrder.getLast().getClass() == Adventurer.class){
-
-            } else{
-//
-
-
-            }
             tempTurnOrder.remove(i);
 
         }
 
 
     }
-
+    // generate the monster's target, weighted by taunt
     private int weightedTarget(){
         List<Adventurer> tempAdventurers = new ArrayList<>();
-
+        // ensure that only alive adventurer's taunt are added to the total
         int totalTaunt = 0;
         for (Adventurer adventurer : adventurers){
             if (adventurer.getCurrentHealth() > 0){
@@ -83,6 +80,7 @@ public class FightService {
                 tempAdventurers.add(adventurer);
             }
         }
+        // select the next target
         int roll = rand.nextInt(totalTaunt+1);
         roll -= tempAdventurers.getFirst().getTaunt();
         int target = 0;
@@ -93,25 +91,25 @@ public class FightService {
         return adventurers.indexOf(tempAdventurers.get(target));
 
     }
-
+    // get the monster damage affected by the difficulty
     private int weightedMonsterAttackDamage(Creature creature){
-        int maxRoll = creature.getDamage()/3;
+        double maxRoll = (double) creature.getDamage() /3;
         maxRoll *= (int) state.getDifficulty().multiplier;
-
-        int damage = rand.nextInt(maxRoll+1) + creature.getDamage();
-        return damage;
+        return rand.nextInt((int) (maxRoll+1)) + creature.getDamage();
     }
 
 
-    // uses recursion to run the actual fight until someone wins
+    // the main fight loop,
+    // checks if the fight is over,
+    // runs the monster attack and recurses until it's the players turn,
+    // then highlights the active Adventurer
     public void runFight() {
         if(numMonsters == 0){
-//            fightScreenController.setTitle("You Win!");
+            // remove the Adventurers that are dead from the party
             state.checkDeaths();
             choiceFight.runReward();
 
         } else if (numAdventurers == 0) {
-            fightScreenController.setTitle("You Lose!");
             state.startGameOverScreen(false);
         }
         else {
@@ -119,11 +117,13 @@ public class FightService {
         fightScreenController.generateTurnOrder(turnOrder);
 
         Creature creature = turnOrder.get(turnOrderPosition);
+        // if the current creature is dead, skip it
         if (creature.getCurrentHealth() <= 0){
             turnOrderPosition = (turnOrderPosition + 1) % turnOrder.size();
             runFight();
 
         }
+        // If it is the players turn, highlight the active adventurer
         else if (creature.getClass() ==  Adventurer.class){
 
             fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #00fff0");
@@ -137,13 +137,14 @@ public class FightService {
             // attack each target
             for(Integer i : targetList){
                 int damage = weightedMonsterAttackDamage(creature);
-                System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
+//                System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
+                // apply the damage and check if the target died
                 boolean dead =  adventurers.get(target).takeDamage(damage);
                 if(dead){
                     killCreature(turnOrder.indexOf(adventurers.get(target)));
                 }
             }
-//            String updatedHealth = adventurers.get(target).getName() + " " + adventurers.get(target).getCurrentHealth();
+            // increment the turn order and run the fight loop
             turnOrderPosition += 1;
             turnOrderPosition = turnOrderPosition % turnOrder.size();
             runFight();
@@ -152,8 +153,8 @@ public class FightService {
 
     }
 
+    // create the possible targets for different splash types
     private List<Integer> getValidTargets(Creature creature, int target) {
-        // create the possible targets for different splash types
         List<Integer> tempTargetList = switch (creature.getDamageType()) {
             case SINGLE -> List.of(target);
             case SPLASH_3 -> switch (target) {
@@ -184,26 +185,31 @@ public class FightService {
 
         return targetList;
     }
-    // for testing purposes
-    public List<Creature> getTurnOrder() { return turnOrder; }
-    public List<Creature> getMonsters() { return monsters; }
+
 
     public void killCreature(int targetPos){
+        // display the dealth
         fightScreenController.displayDeadCreature(targetPos);
+        // decrement the adventurer count or monster count depending on who was killed
         if (turnOrder.get(targetPos).getClass() == Adventurer.class){
             numAdventurers -= 1;
         } else{
             numMonsters -= 1;
         }
     }
-
+    // make the player attack a monster
     public void playerAttack(int target){
         Creature creature = turnOrder.get(turnOrderPosition);
+
+        // ensure that it is the player's turn
         if (creature.getClass() == Adventurer.class){
             fightScreenController.setErrorLabel("");
+
+            // get the damage and each target
             int damage = creature.getDamage();
             List<Integer> targetList = getValidTargets(creature, target);
-            // attack each target
+
+            // apply the damage to each target
             for(Integer i : targetList){
                 boolean dead = monsters.get(i).takeDamage(damage);
                 if(dead){
@@ -214,18 +220,28 @@ public class FightService {
         } else{
             fightScreenController.setErrorLabel("Please wait for your turn");
         }
-
+        // unhighlight the active Adventurer and increment the turnOrderPosition, then run the fight loop
         fightScreenController.styleCreature(turnOrderPosition,"");
         turnOrderPosition += 1;
         turnOrderPosition = turnOrderPosition % turnOrder.size();
         runFight();
 
-        // fix later
     }
 
+    public List<Creature> getTurnOrder() { return turnOrder; }
+    public List<Creature> getMonsters() { return monsters; }
 
+    // set the fightScreenController. Has to be done like this as they both depend on each other.
     public void setFightScreenController(FightScreenController fightScreenController) {
         this.fightScreenController = fightScreenController;
+    }
+
+    public int getTurnOrderPosition() {
+        return turnOrderPosition;
+    }
+
+    public void setTurnOrderPosition(int turnOrderPosition) {
+        this.turnOrderPosition = turnOrderPosition;
     }
 }
 

@@ -21,16 +21,18 @@ class StorableTest {
     int perception = 1;
     int taunt = 1;
     int pay = 1 ;
+    int cost = 1;
     String name = "John";
     String imagePath = "";
     DamageType damageType = DamageType.SINGLE;
 
 
-    Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
-    Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
-    Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
-    Adventurer a4 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
-    Adventurer a5 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
+    Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
+    Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
+    Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
+    Adventurer a4 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
+    Adventurer a5 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
+
 
 
     @BeforeEach
@@ -53,14 +55,14 @@ class StorableTest {
     }
     @Test
     void testAddToParty(){
-        Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
+        Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
         adventurers.add(a3);
         party.addObject(a3);
         assertEquals(adventurers,party.getObjects());
     }
     @Test
     void testAddToPartyIndex(){
-        Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
+        Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
         adventurers.set(1,a3);
         party.addObject(a3,1);
         assertEquals(adventurers,party.getObjects());
@@ -83,7 +85,7 @@ class StorableTest {
         party.addObject(a5);
         assertEquals(a5,party.getObject(4));
         assertThrows(IndexOutOfBoundsException.class, () -> party.getObject(5));
-        Adventurer a6 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay);
+        Adventurer a6 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
         assertThrows(IndexOutOfBoundsException.class, () -> party.addObject(a6));
 
     }
