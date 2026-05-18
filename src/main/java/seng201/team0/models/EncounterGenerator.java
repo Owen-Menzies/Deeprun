@@ -829,5 +829,473 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 3, "", root);
     }
 
+    public Encounter TheHermitsHut() {
 
+        String encounterDescription = "A thin trail of smoke rises through the canopy ahead. Following it leads " +
+                "you to a moss-covered hut barely distinguishable from the undergrowth around it. " +
+                "Bundles of dried herbs hang from the eaves. A crow regards you from the roof with " +
+                "evident disapproval. The door is open and from inside comes the smell of something " +
+                "cooking and the sound of someone muttering to themselves at length and with conviction.";
+
+        // ── CALL OUT A GREETING ───────────────────────────────────────────────
+        ChoiceReward rewardGreetingWelcome = new ChoiceReward(
+                "A surprisingly good meal", 3, null,
+                "The muttering stops. A wiry old woman appears in the doorway, looks your party up and down, " +
+                        "and apparently decides you will do. You spend an hour eating surprisingly good stew " +
+                        "and listening to opinions about the forest you will not soon forget. " +
+                        "She sends you off with a bundle from her shelves, pressed into your hands without ceremony.",
+                20, 10, List.of(itemGenerator.generatePotionItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 8);
+
+        ChoiceReward rewardGreetingHostile = new ChoiceReward(
+                "Firmly redirected", 2, null,
+                "The muttering stops. Something is thrown at the door from inside, hitting it with considerable " +
+                        "force. A voice informs you, with impressive specificity, where you can go and how to get there. " +
+                        "You find a small cache of supplies left on a stump a little further down the path — " +
+                        "whether by the hermit or someone else entirely is unclear.",
+                15, 15, null, null, state, 4);
+
+        Map<Choice, Integer> greetingOutcomes = new LinkedHashMap<>();
+        greetingOutcomes.put(rewardGreetingWelcome, 1);
+        greetingOutcomes.put(rewardGreetingHostile, 1);
+
+        Choice callGreeting = new ChoiceRandom(
+                "Call out a greeting", 1,
+                greetingOutcomes,
+                "You stop at the treeline and announce yourself politely. The muttering inside pauses.",
+                state);
+
+        // ── SEARCH THE AREA ───────────────────────────────────────────────────
+        ChoiceReward rewardSearchCache = new ChoiceReward(
+                "Useful findings", 3, null,
+                "Behind the hut you find a small garden, a woodpile, and a leather satchel hanging " +
+                        "from a branch that was almost certainly not meant for you. " +
+                        "You leave the garden alone. The satchel comes with you.",
+                25, 20, List.of(itemGenerator.generateItem()), null, state, 9);
+
+        List<Creature> monstersSearch = new ArrayList<>();
+        monstersSearch.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+        monstersSearch.add(MonsterGenerator.CAVE_BAT.getMonster());
+
+        ChoiceReward rewardSearchFail = new ChoiceReward(
+                "Chased off empty handed", 0, null,
+                "The undergrowth around the hut turns out to be considerably more occupied than it looked. " +
+                        "You fight your way clear and decide this particular hermit has adequate security.",
+                10, 10, null, null, state, 5);
+
+        Choice searchFight = new ChoiceFight(
+                "Something moves in the undergrowth", 0, null,
+                "The bushes around the hut erupt. A pair of wolves, large and clearly territorial, " +
+                        "come out of the treeline at speed. The crow on the roof watches with interest.",
+                1, monstersSearch, encounterService, rewardSearchFail, state);
+
+        Map<Choice, Integer> searchOutcomes = new LinkedHashMap<>();
+        searchOutcomes.put(rewardSearchCache, 1);
+        searchOutcomes.put(searchFight, 2);
+
+        Choice searchArea = new ChoiceRandom(
+                "Search the area", 1,
+                searchOutcomes,
+                "While whoever lives here is occupied inside you slip around the perimeter of the hut, " +
+                        "eyes open for anything useful left outside.",
+                state);
+
+        // ── KNOCK AND OFFER TO TRADE ──────────────────────────────────────────
+        ChoiceReward rewardTradeSuccess = new ChoiceReward(
+                "A fair exchange", 3, null,
+                "The old woman trades shrewdly and without sentiment. You come away having spent " +
+                        "more than you intended and feeling inexplicably good about it. " +
+                        "Whatever she put in that last vial is probably legal in most jurisdictions.",
+                0, 0, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 11);
+
+        ChoiceReward rewardTradePoor = new ChoiceReward(
+                "Nothing to trade", 2, null,
+                "The door opens a crack. An eye looks at what you are offering. The door closes. " +
+                        "After a long pause a single potion is pushed under the gap with one gnarled finger " +
+                        "and you hear the bolt slide home. Apparently that is that.",
+                0, 0, List.of(itemGenerator.generatePotionItem()), null, state, 5);
+
+        Map<Choice, Integer> tradeOutcomes = new LinkedHashMap<>();
+        tradeOutcomes.put(rewardTradeSuccess, 1);
+        tradeOutcomes.put(rewardTradePoor, 1);
+
+        Choice knockTrade = new ChoiceRandom(
+                "Knock and offer to trade", 1,
+                tradeOutcomes,
+                "You approach the door and knock twice, holding up your pack where it can be seen " +
+                        "through the gap in the doorframe. Everyone in the forest wants something.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(callGreeting);
+        subchoices.add(searchArea);
+        subchoices.add(knockTrade);
+
+        Choice root = new Choice("The Hermit's Hut", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.FOREST, 3, "", root);
+    }
+
+    public Encounter TheWoundedHunter() {
+
+        String encounterDescription = "The sound reaches you before the sight — a low, controlled breathing " +
+                "that speaks of someone managing significant pain. Propped against the roots of a great oak " +
+                "is a hunter, one leg trapped beneath a fallen branch of considerable size. His bow lies " +
+                "just out of reach. He watches your approach with eyes that are alert and cautious in equal measure. " +
+                "'I'd offer to stand,' he says, 'but circumstances prevent it.'";
+
+        // ── LIFT THE BRANCH ───────────────────────────────────────────────────
+        ChoiceReward rewardLiftReward = new ChoiceReward(
+                "A hunter's gratitude", 3, null,
+                "It takes three of you to shift the branch. The hunter gets his feet under him slowly, " +
+                        "tests the leg, and nods once. He is not a man who says thank you easily but he manages it. " +
+                        "He reaches into his coat and produces a small wrapped bundle — a good day's take before " +
+                        "the branch had other ideas. He presses it on you and limps off into the trees.",
+                30, 20, List.of(itemGenerator.generatePotionItem()),
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 10);
+
+        Choice liftBranch = new ChoiceReward(
+                "Lift the branch", 2, null,
+                "You put your shoulders into it. The hunter grits his teeth and pulls himself clear " +
+                        "the moment there is room to do so.",
+                30, 20, List.of(itemGenerator.generatePotionItem()),
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 10);
+
+        // ── ASK WHAT HE KNOWS ─────────────────────────────────────────────────
+        ChoiceReward rewardKnowsSafe = new ChoiceReward(
+                "Useful intelligence", 3, null,
+                "The hunter knows this forest the way most people know their own kitchen. " +
+                        "He describes a game trail that cuts two hours off your path, a hollow tree " +
+                        "with a ranger's cache inside, and warns you away from the northern ridge entirely. " +
+                        "'Something big moved in three days ago,' he says. 'I'm not paid enough to find out what.' " +
+                        "The cache is exactly where he said.",
+                40, 20, List.of(itemGenerator.generateItem()), null, state, 11);
+
+        List<Creature> monstersKnows = new ArrayList<>();
+        monstersKnows.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+        monstersKnows.add(MonsterGenerator.HARPY.getMonster());
+
+        ChoiceReward rewardKnowsDanger = new ChoiceReward(
+                "He wasn't wrong", 0, null,
+                "The cache is real. So is whatever has been stalking the area since you found it. " +
+                        "You fight your way clear and resolve to listen more carefully next time a wounded man " +
+                        "tells you to avoid somewhere.",
+                20, 15, List.of(itemGenerator.generatePotionItem()), null, state, 8);
+
+        Choice dangerFight = new ChoiceFight(
+                "Something found you first", 0, null,
+                "The ranger's cache is nestled in a hollow oak exactly as described. " +
+                        "Something large and territorial has apparently had the same idea.",
+                0, monstersKnows, encounterService, rewardKnowsDanger, state);
+
+        Map<Choice, Integer> knowsOutcomes = new LinkedHashMap<>();
+        knowsOutcomes.put(rewardKnowsSafe, 1);
+        knowsOutcomes.put(dangerFight, 1);
+
+        Choice askWhatHeKnows = new ChoiceRandom(
+                "Ask what he knows", 1,
+                knowsOutcomes,
+                "A man who hunts this forest for a living knows things worth knowing. " +
+                        "You crouch beside him and ask what he has seen lately.",
+                state);
+
+        // ── TAKE HIS GEAR AND LEAVE ───────────────────────────────────────────
+        ChoiceReward rewardTakeGearLeave = new ChoiceReward(
+                "Walked away richer", 2, null,
+                "He watches you take the bow without a word. His expression says everything his mouth doesn't. " +
+                        "You are fifty yards down the path when something hits a tree trunk next to your head " +
+                        "— a throwing knife, from a man with a broken leg and apparently excellent aim. " +
+                        "A warning, not a miss. You keep walking.",
+                0, 0, List.of(itemGenerator.generateItem()), null, state, 1);
+
+        List<Creature> monstersTakeGear = new ArrayList<>();
+        monstersTakeGear.add(MonsterGenerator.WEREWOLF.getMonster());
+
+        ChoiceReward rewardTakeGearFight = new ChoiceReward(
+                "Poetic justice", 0, null,
+                "Whatever has been tracking the hunter all morning catches up with you instead — " +
+                        "apparently you inherited more than his bow. " +
+                        "You deal with it and reflect that the forest has a long memory.",
+                10, 10, null, null, state, 0);
+
+        Choice takeGearFight = new ChoiceFight(
+                "Something was following him", 0, null,
+                "You are barely out of sight of the oak when a shape drops from the canopy ahead. " +
+                        "Large. Fast. It was tracking the hunter. Now it is tracking you.",
+                0, monstersTakeGear, encounterService, rewardTakeGearFight, state);
+
+        Map<Choice, Integer> takeGearOutcomes = new LinkedHashMap<>();
+        takeGearOutcomes.put(rewardTakeGearLeave, 1);
+        takeGearOutcomes.put(takeGearFight, 2);
+
+        Choice takeGearAndLeave = new ChoiceRandom(
+                "Take his gear and leave", 1,
+                takeGearOutcomes,
+                "He can't stop you and you both know it. His bow is a fine one. " +
+                        "You reach for it.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(liftBranch);
+        subchoices.add(askWhatHeKnows);
+        subchoices.add(takeGearAndLeave);
+
+        Choice root = new Choice("The Wounded Hunter", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.FOREST, 3, "", root);
+    }
+
+    public Encounter SpiderSilkAndWarnings() {
+
+        String encounterDescription = "The path ahead is wrong. It takes a moment to place why — the undergrowth " +
+                "on either side is laced with threads of silk, fine enough to miss in poor light but catching " +
+                "the afternoon sun now in long silver lines between the branches. A cartwheel lies abandoned " +
+                "in the ditch, wrapped almost entirely in webbing. Sitting on a milestone at the edge of the " +
+                "silk line is a young farmhand, knees together, not moving, staring at the trees. " +
+                "He looks up when you approach. 'They took my horse,' he says. 'Twenty minutes ago.'";
+
+        // ── FOLLOW THE SILK INTO THE TREES ────────────────────────────────────
+        ChoiceReward rewardFollowSuccess = new ChoiceReward(
+                "Horse recovered", 0, null,
+                "You find the horse thirty yards into the trees, upright and indignant, wrapped loosely " +
+                        "from shoulder to flank. It takes a knife and some patience to cut it free. " +
+                        "The farmhand nearly weeps. He empties his pockets without being asked — " +
+                        "not much, but given sincerely. On the way back you notice the silk lines run " +
+                        "deeper into the forest than you initially thought. Much deeper.",
+                35, 15, List.of(itemGenerator.generatePotionItem()), null, state, 8);
+
+        List<Creature> monstersFollow = new ArrayList<>();
+        monstersFollow.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
+        monstersFollow.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
+
+        Choice followFight = new ChoiceFight(
+                "The spiders are still there", 0, null,
+                "The horse is easy enough to find. The spiders that took it are less pleased " +
+                        "about your arrival than the horse is.",
+                2, monstersFollow, encounterService, rewardFollowSuccess, state);
+
+        List<Choice> followSubchoices = new ArrayList<>();
+        followSubchoices.add(followFight);
+
+        Choice followSilk = new Choice(
+                "Follow the silk into the trees", 1,
+                followSubchoices,
+                "You draw weapons and push into the undergrowth along the heaviest line of webbing. " +
+                        "The farmhand stays on his milestone.",
+                state);
+
+        // ── EXAMINE THE WEBBING ───────────────────────────────────────────────
+        ChoiceReward rewardExamineOnly = new ChoiceReward(
+                "Troubling findings", 2, null,
+                "The silk is thicker than any spider you have encountered before should be able to produce. " +
+                        "The cartwheel has been wrapped since this morning at most — the wood beneath is still dry. " +
+                        "Whatever is out there is working fast and there is more than one of them. " +
+                        "You advise the farmhand to find a different road and make a note of the location. " +
+                        "Someone ought to know about this.",
+                15, 10, null, null, state, 5);
+
+        List<Creature> monstersExamine = new ArrayList<>();
+        monstersExamine.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(2));
+        monstersExamine.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
+
+        ChoiceReward rewardExamineFight = new ChoiceReward(
+                "They noticed you noticing", 0, null,
+                "You are midway through your examination when the silk nearest your hand goes taut. " +
+                        "Something on the other end pulls back. Then several things come out of the treeline at once.",
+                20, 10, null, null, state, 6);
+
+        Choice examineFight = new ChoiceFight(
+                "The silk goes taut", 0, null,
+                "You are midway through your examination when the nearest strand pulls tight " +
+                        "and the undergrowth begins to move.",
+                0, monstersExamine, encounterService, rewardExamineFight, state);
+
+        Map<Choice, Integer> examineOutcomes = new LinkedHashMap<>();
+        examineOutcomes.put(rewardExamineOnly, 2);
+        examineOutcomes.put(examineFight, 1);
+
+        Choice examineWebbing = new ChoiceRandom(
+                "Examine the webbing", 1,
+                examineOutcomes,
+                "Before committing to anything you crouch beside the cartwheel and look more carefully " +
+                        "at what you are dealing with.",
+                state);
+
+        // ── TALK TO THE FARMHAND ──────────────────────────────────────────────
+        ChoiceReward rewardTalkLeave = new ChoiceReward(
+                "Forewarned", 2, null,
+                "The farmhand saw more than he initially let on. The spiders came from the north — " +
+                        "from the direction of the old Thornwood. He has seen silk on the road twice this week " +
+                        "and heard that a shepherd two valleys over lost an entire flock overnight. " +
+                        "He doesn't know what to make of it. You are beginning to have some ideas. " +
+                        "You send him south and continue with your eyes open.",
+                20, 0, null, null, state, 6);
+
+        List<Creature> monstersTalk = new ArrayList<>();
+        monstersTalk.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(2));
+        monstersTalk.addAll(MonsterGenerator.SPIDER_JUMPER.getMonster(2));
+
+        ChoiceReward rewardTalkFight = new ChoiceReward(
+                "No time to finish the conversation", 0, null,
+                "The farmhand is mid-sentence when his eyes go wide at something behind you. " +
+                        "The jumping spiders were in the canopy the entire time, apparently waiting. " +
+                        "The farmhand runs. You do not have that option.",
+                25, 10, List.of(itemGenerator.generatePotionItem()), null, state, 7);
+
+        Choice talkFight = new ChoiceFight(
+                "Ambushed from above", 0, null,
+                "The farmhand's eyes go wide at something over your shoulder. " +
+                        "Shapes drop from the canopy on silk lines — fast, precise, and already mid-leap.",
+                5, monstersTalk, encounterService, rewardTalkFight, state);
+
+        Map<Choice, Integer> talkOutcomes = new LinkedHashMap<>();
+        talkOutcomes.put(rewardTalkLeave, 2);
+        talkOutcomes.put(talkFight, 1);
+
+        Choice talkToFarmhand = new ChoiceRandom(
+                "Talk to the farmhand", 1,
+                talkOutcomes,
+                "The farmhand looks like a man with more to say if someone would sit with him a moment. " +
+                        "You settle onto the milestone beside him and ask what he actually saw.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(followSilk);
+        subchoices.add(examineWebbing);
+        subchoices.add(talkToFarmhand);
+
+        Choice root = new Choice("Silk on the Road", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.FOREST, 2, "", root);
+    }
+
+    public Encounter TheThornwoodHeart() {
+
+        String encounterDescription = "The Thornwood lives up to its name. The trees here grow wrong — " +
+                "bark split and pale, branches bent inward as though pulled by something underneath. " +
+                "The silk is everywhere now, not threads but sheets, draped between trunks like sails, " +
+                "heavy and opaque. The light is wrong. The sound is wrong. Nothing in here is singing " +
+                "or calling or moving except you. At the centre of it all stands what was once a " +
+                "woodcutter's settlement — four buildings, a well, a fence. All of it encased. " +
+                "All of it silent. Except the well. From the well comes a voice, hoarse and very small, " +
+                "that says: 'Please. Is someone there.'";
+
+        // ── GO TO THE WELL ────────────────────────────────────────────────────
+        ChoiceReward rewardWellSurvivor = new ChoiceReward(
+                "A survivor recovered", 0, null,
+                "It is a girl, twelve at most, who has been in the well for two days living on the " +
+                        "knowledge that spiders do not like water. She is dehydrated and ferocious and knows " +
+                        "exactly what happened here. Three nights ago something came from deeper in the Thornwood " +
+                        "— vast, she says, many-legged, with eyes that caught the firelight in a ring. " +
+                        "It did not come alone. The settlement was wrapped before anyone could run. " +
+                        "She went for the well and she does not know about the others. " +
+                        "She makes you promise before she will climb out. You promise. " +
+                        "She is not the sort of child who forgets a promise. " +
+                        "She presses a locket into your hand — her father's, she says. Good luck, she says. " +
+                        "You are going to need it.",
+                0, 0, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 20);
+
+        List<Creature> monstersWell = new ArrayList<>();
+        monstersWell.addAll(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
+        monstersWell.add(MonsterGenerator.SPIDER_VENOM_SAC.getMonster());
+
+        Choice wellFight = new ChoiceFight(
+                "Clear the well", 0, null,
+                "Three spiders crest the nearest rooftop the moment you step into the open. " +
+                        "They have been watching the well. They know what is in it.",
+                1, monstersWell, encounterService, rewardWellSurvivor, state);
+
+        List<Choice> wellSubchoices = new ArrayList<>();
+        wellSubchoices.add(wellFight);
+
+        Choice goToWell = new Choice(
+                "Go to the well", 1,
+                wellSubchoices,
+                "You move toward the voice, weapons drawn, eyes on the rooftops. " +
+                        "Something shifts in the webbing above the nearest building.",
+                state);
+
+        // ── SEARCH THE SETTLEMENT ─────────────────────────────────────────────
+        ChoiceReward rewardSearchSettlement = new ChoiceReward(
+                "Evidence recovered", 0, null,
+                "The buildings are empty of people. They are not empty of everything. " +
+                        "A journal on the woodcutter's table, last entry three nights ago, describes tracks " +
+                        "found at the Thornwood's edge — not animal tracks, the writer notes with evident " +
+                        "unease, but impressions, eight of them, each the size of a wagon wheel, " +
+                        "arranged in a pattern he has never seen. He underlines the date. " +
+                        "It is the same night the farmhand's horse was taken. " +
+                        "Beneath the floorboards of the storehouse you find the settlement's lockbox, " +
+                        "missed in the chaos. Whatever came here was not interested in gold.",
+                55, 35, List.of(itemGenerator.generateItem()), null, state, 14);
+
+        List<Creature> monstersSearch = new ArrayList<>();
+        monstersSearch.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
+        monstersSearch.addAll(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
+
+        Choice searchFight = new ChoiceFight(
+                "The settlement is not as empty as it looks", 0, null,
+                "The first building is clear. The second is not. They were waiting in the rafters, " +
+                        "still and patient, and you did not look up.",
+                0, monstersSearch, encounterService, rewardSearchSettlement, state);
+
+        Map<Choice, Integer> searchOutcomes = new LinkedHashMap<>();
+        searchOutcomes.put(rewardSearchSettlement, 1);
+        searchOutcomes.put(searchFight, 2);
+
+        Choice searchSettlement = new ChoiceRandom(
+                "Search the settlement", 1,
+                searchOutcomes,
+                "The buildings may hold answers. Or supplies. Possibly both. " +
+                        "You push open the nearest door with the tip of a blade.",
+                state);
+
+        // ── FOLLOW THE SILK TO ITS SOURCE ─────────────────────────────────────
+        ChoiceReward rewardFollowSource = new ChoiceReward(
+                "The source located", 0, null,
+                "The silk grows thicker the further you push into the Thornwood until the trees " +
+                        "themselves are no longer fully visible, wrapped to their crowns in dense white. " +
+                        "Then the trees stop. A clearing opens that should not exist this deep in the forest, " +
+                        "a perfect circle of bare earth. At its centre the ground rises in a mound " +
+                        "ten feet high and breathing — actually breathing, a slow rhythmic expansion and " +
+                        "contraction, as though something underneath is sleeping. " +
+                        "The silk all leads here. Every line in the Thornwood originates from this point. " +
+                        "At the edge of the clearing you find a ranger's pack, cut open and emptied, " +
+                        "one boot still attached to what remains of its owner. " +
+                        "You back away slowly and do not look away until the trees are between you and the mound again.",
+                30, 20, List.of(itemGenerator.generatePotionItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
+
+        List<Creature> monstersFollow = new ArrayList<>();
+        monstersFollow.add(MonsterGenerator.SPIDER_JUMPER.getMonster());
+        monstersFollow.add(MonsterGenerator.SPIDER_VENOM_SAC.getMonster());
+        monstersFollow.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
+
+        Choice followFight = new ChoiceFight(
+                "The sentinels find you first", 0, null,
+                "You are two hundred yards from the settlement when the silk nearest your face " +
+                        "vibrates once, deliberately, like a plucked string. " +
+                        "The answer comes from three directions simultaneously.",
+                0, monstersFollow, encounterService, rewardFollowSource, state);
+
+        List<Choice> followSubchoices = new ArrayList<>();
+        followSubchoices.add(followFight);
+
+        Choice followSilkSource = new Choice(
+                "Follow the silk to its source", 2,
+                followSubchoices,
+                "Every line of silk in this place originates from somewhere. " +
+                        "You follow the heaviest concentration deeper into the Thornwood.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(goToWell);
+        subchoices.add(searchSettlement);
+        subchoices.add(followSilkSource);
+
+        Choice root = new Choice("The Thornwood Heart", 3, subchoices, encounterDescription, state);
+        return new Encounter(Biome.FOREST, 5, "", root);
+    }
 }

@@ -29,6 +29,10 @@ public class EncounterService {
         encounters.add(encounterGenerator.GraveyardShift());
         encounters.add(encounterGenerator.AbandonedMineEntrance());
         encounters.add(encounterGenerator.TheForger());
+        encounters.add(encounterGenerator.TheHermitsHut());
+        encounters.add(encounterGenerator.TheWoundedHunter());
+        encounters.add(encounterGenerator.SpiderSilkAndWarnings());
+        encounters.add(encounterGenerator.TheThornwoodHeart());
     }
 
     public void generateNextEncounter() {

@@ -64,8 +64,8 @@ public enum MonsterGenerator {
         }
     public List<Creature> getMonster(int quantity) {
         List<Creature> monsters = new ArrayList<>();
-        //
 
+        // generate a random
         Creature creature;
         for (int i = 0; i < quantity; i++) {
             creature = new Creature(maxHealth,damage,perception,name,imagePath,damageType);
