@@ -60,6 +60,7 @@ public class ChoiceReward extends Choice implements RunnableEvent{
 
     @Override
     public void runEvent() {
+        super.getState().getAdventureService().getEncounterService().addScore(score);
         super.getState().startRewardScreen(getRewardGold(), getRewardItems());
 
     }

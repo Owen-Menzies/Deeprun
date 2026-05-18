@@ -43,9 +43,11 @@ public class EndOfAdventureScreenController extends ScreenController {
 
     @FXML
     public void initialize() {
-        adventureLabel.setText("End of adventure "+getState().getExpeditionNumber()+"/"+getState().getMaxExpeditions());
-        goldLabel.setText("Gold: "+getState().getGold());
-        scoreLabel.setText("Score: "+getState().getPoints());
+        adventureLabel.setText("End of adventure "+ getState().getExpeditionNumber() + "/" + getState().getMaxExpeditions());
+        goldLabel.setText("Gold: " + getState().getGold());
+        int points = getState().getAdventureService().getEncounterService().getPoints();
+        scoreLabel.setText("Score: " + points);
+        getState().addPoints(points);
         partyButtons.add(partyButton1);
         partyButtons.add(partyButton2);
         partyButtons.add(partyButton3);
@@ -127,7 +129,7 @@ public class EndOfAdventureScreenController extends ScreenController {
             case 4:
                 if (adventurer.getTaunt() > 1) {
                     adventurer.subtractTaunt(1);
-                    infoLabel3.setText(adventurer.getName() + " has lost 1 taunt from their exhuastion");
+                    infoLabel3.setText(adventurer.getName() + " has lost 1 taunt from their exhaustion");
                 }
                 break;
         }

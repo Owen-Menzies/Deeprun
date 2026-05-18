@@ -10,7 +10,7 @@ public class EncounterService {
     private Encounter currentEncounter;
     private final State state;
     private Random rand;
-    private int score = 0;
+    private int points = 0;
     private EncounterGenerator encounterGenerator;
     private AdventureService adventureService;
 
@@ -19,8 +19,12 @@ public class EncounterService {
         this.rand = state.getRand();
         this.adventureService = state.getAdventureService();
         this.encounterGenerator =  new EncounterGenerator(this,state);
-        encounters.add(encounterGenerator.GoblinBridge());
 //        generateNextEncounter();
+        createAllEncounters();
+
+    }
+    public void createAllEncounters(){
+        encounters.add(encounterGenerator.GoblinBridge());
 
     }
 
@@ -41,25 +45,35 @@ public class EncounterService {
                 }
             }
         }
+        if (currentClosest == null) {
+            state.incrementExpeditionNumber();
+            if (state.getExpeditionNumber() == state.getMaxExpeditions()) {
+                state.startGameOverScreen(true);
+            } else {
+                state.onAdventureEnd();
+            }
+        } else{
+            // run the encounter
+            previousEncounters.add(currentClosest);
+            Choice choice = currentClosest.getChoice();
+            choice.runEvent();
+        }
         // If every single encounter has been done before, then just do the closest one
         // Note this will mean that once the players done them all, they will keep repeating the encounter
         // with the highest depth
-        if (currentClosest == null){
-            for (Encounter encounter : encounters){
-                if (encounter.getBiome() == adventureService.getBiome()){
-                    if (currentClosest == null){
-                        currentClosest = encounter;
-                    } else if (Math.abs(currentClosest.getEncounterDepth() - depth ) > Math.abs(encounter.getEncounterDepth()-depth)) {
-                        currentClosest = encounter;
-                    }
-                }
-            }
-        }
-        // run the encounter
-        previousEncounters.add(currentClosest);
-        assert currentClosest != null;
-        Choice choice = currentClosest.getChoice();
-        choice.runEvent();
+
+//        if (currentClosest == null){
+//            for (Encounter encounter : encounters){
+//                if (encounter.getBiome() == adventureService.getBiome()){
+//                    if (currentClosest == null){
+//                        currentClosest = encounter;
+//                    } else if (Math.abs(currentClosest.getEncounterDepth() - depth ) > Math.abs(encounter.getEncounterDepth()-depth)) {
+//                        currentClosest = encounter;
+//                    }
+//                }
+//            }
+//        }
+
 
     }
 
@@ -73,11 +87,11 @@ public class EncounterService {
         state.startFightScreen(fightService);
     }
 
-    public int getScore() {
-        return (int) (score * state.getDifficulty().multiplier);
+    public int getPoints() {
+        return (int) (points * state.getDifficulty().multiplier);
     }
 
-    public void addScore(int score){
-        this.score += score;
+    public void addScore(int points){
+        this.points += points;
     }
 }

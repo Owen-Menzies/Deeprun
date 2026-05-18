@@ -59,4 +59,8 @@ public class AdventureService {
     public int getAdventureDepth() {
         return adventureDepth;
     }
+
+    public EncounterService getEncounterService() {
+        return encounterService;
+    }
 }
