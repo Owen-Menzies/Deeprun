@@ -205,4 +205,8 @@ public class ItemGenerator {
         }
         return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,null, ItemRarity.COMMON,name);
     }
+    public Item generateNullItem(){
+        return new Item(-1,-1,-1,-1,-1,-1,null,null,null,null);
+
+    }
 }

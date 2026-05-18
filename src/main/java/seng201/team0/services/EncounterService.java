@@ -23,7 +23,12 @@ public class EncounterService {
     }
     public void createAllEncounters(){
         encounters.add(encounterGenerator.GoblinBridge());
-
+        encounters.add(encounterGenerator.MerchantUnderAttack());
+        encounters.add(encounterGenerator.AbandonedTavern());
+        encounters.add(encounterGenerator.CollapsedBridge());
+        encounters.add(encounterGenerator.GraveyardShift());
+        encounters.add(encounterGenerator.AbandonedMineEntrance());
+        encounters.add(encounterGenerator.TheForger());
     }
 
     public void generateNextEncounter() {

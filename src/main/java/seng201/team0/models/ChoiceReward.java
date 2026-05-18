@@ -50,7 +50,14 @@ public class ChoiceReward extends Choice implements RunnableEvent{
             itemIndex -= rewardRandomItems.get(item);
             if (itemIndex <= 0){
                 List<Item> tempList = new ArrayList<>(rewardItems);
-                tempList.add(item);
+                if (item.name() != null){
+//                    rewardItems.add(item);
+                    tempList.add(item);
+
+                }
+//                return rewardItems;
+                System.out.println("item = " + item);
+                System.out.println("tempList = " + tempList);
                 return tempList;
             }
 
