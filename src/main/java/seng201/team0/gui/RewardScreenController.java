@@ -50,6 +50,7 @@ public class RewardScreenController extends ScreenController {
         inventoryButtons.add(inventory4);
         inventoryButtons.add(inventory5);
         String positive;
+        getState().gainGold(rewardGold);
         if (rewardGold > 0) { positive = "+";} else { positive = "";}
         goldGainedLabel.setText("Gold: "+getState().getGold()+" (" + positive + rewardGold +")");
         setBottomButtons();
@@ -113,17 +114,18 @@ public class RewardScreenController extends ScreenController {
             } else {
                 if (selectedRewardItem == 0) {
                     getState().addItemToInventory(rewardItems.get(0));
+                    itemReward1.setText("");
                     itemReward1.setDisable(true);
-                    itemReward1.setVisible(false);
+                    itemReward1.setOpacity(0.5);
                     selectedRewardItem = 3;
                 } else if (selectedRewardItem == 1) {
                     getState().addItemToInventory(rewardItems.get(1));
+                    itemReward2.setText("");
                     itemReward2.setDisable(true);
-                    itemReward2.setVisible(false);
+                    itemReward2.setOpacity(0.5);
                     selectedRewardItem = 3;
                 }
                 setBottomButtons();
-                setItemRewardButtons();
                 errorLabel.setText("");
                 deselectReward();
             }
