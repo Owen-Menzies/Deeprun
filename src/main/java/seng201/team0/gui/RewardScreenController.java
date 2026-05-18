@@ -49,13 +49,14 @@ public class RewardScreenController extends ScreenController {
         inventoryButtons.add(inventory3);
         inventoryButtons.add(inventory4);
         inventoryButtons.add(inventory5);
-        goldGainedLabel.setText("Gold gained: " + rewardGold);
+        String positive;
+        if (rewardGold > 0) { positive = "+";} else { positive = "";}
+        goldGainedLabel.setText("Gold: "+getState().getGold()+" (" + positive + rewardGold +")");
         setBottomButtons();
         setItemRewardButtons();
         resetText();
     }
 
-    // To be implemented
     @FXML void onContinue() {
         getState().getAdventureService().nextEncounter();
     }
@@ -362,7 +363,7 @@ public class RewardScreenController extends ScreenController {
                 infoLabel5.setText("Type: Armour");
                 break;
             case WEAPON:
-                infoLabel5.setText("Weapon");
+                infoLabel5.setText("Type: Weapon");
                 infoLabel6.setText("Damage Type: " + item.damageType());
         }
     }
@@ -387,6 +388,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     public void onEndAdventure(ActionEvent actionEvent) {
+        getState().onAdventureEnd();
     }
 
 }

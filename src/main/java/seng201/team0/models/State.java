@@ -46,6 +46,10 @@ public class State {
 
     public void onSetupContinuedComplete() {
         setGold(difficulty.startingGold);
+        startGuildScreen();
+    }
+
+    public void startGuildScreen() {
         navigator.launchGuildScreen(this);
     }
 
@@ -53,6 +57,11 @@ public class State {
         navigator.launchStartAdventure(this);
         healEntirePartyFull();
     }
+
+    public void onAdventureEnd() {
+        navigator.launchEndAdventure(this);
+    }
+
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
     }

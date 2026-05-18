@@ -826,14 +826,7 @@ public class GuildScreenController extends ScreenController {
 
     // Button on guild for testing delete for final product
     @FXML void onTestClicked() {
-        ItemGenerator generator = new ItemGenerator(getState().getRand());
-        for (int i=0; i < 5; i++) {
-            getState().addItemToInventory(generator.generatePotionItem());
-        }
-        ArrayList<Item> rewardItems = new ArrayList<>();
-        rewardItems.add(generator.generateItem());
-        rewardItems.add(generator.generateItem());
-        getState().startRewardScreen(100, rewardItems);
+        getState().onAdventureEnd();
     }
 
     @Override
