@@ -267,7 +267,7 @@ public class GuildScreenController extends ScreenController {
             if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
                 deselectAll();
                 setButtonsMarket();
-                goldLabel.setText("" + getState().getGold());
+                goldLabel.setText("Gold: " + getState().getGold());
                 errorLabel.setText("");
             } else {
                 errorLabel.setText("Not enough gold to purchase");
@@ -276,7 +276,7 @@ public class GuildScreenController extends ScreenController {
             if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
                 deselectAll();
                 setButtonsMarket();
-                goldLabel.setText("" + getState().getGold());
+                goldLabel.setText("Gold: " + getState().getGold());
                 errorLabel.setText("");
             } else if (getState().getGold() < guild.getAvailableAdventurer(selectedTopIndex).getCost()) {
                 errorLabel.setText("Not enough gold to hire adventurer");
@@ -817,8 +817,23 @@ public class GuildScreenController extends ScreenController {
         return notEquipping;
     }
 
+    public boolean canPayAdventurers() {
+        int adventurerPay = 0;
+        int i=0;
+        while (i<getState().getPartySize()) {
+            adventurerPay = adventurerPay + getState().getAdventurer(i).getPay();
+            i = i + 1;
+        }
+        if (getState().spendGold(adventurerPay)) {
+            return true;
+        } else {
+            errorLabel.setText("You cannot afford to pay your adventurers");
+            return false;
+        }
+    }
+
     @FXML void onBeginExpedition() {
-        if (allowedToChange()) {
+        if (allowedToChange() && canPayAdventurers()) {
             getState().incrementExpeditionNumber();
             getState().onAdventureBegin();
         }

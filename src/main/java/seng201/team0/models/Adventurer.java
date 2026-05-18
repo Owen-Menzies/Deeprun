@@ -16,7 +16,7 @@ public class Adventurer extends Creature implements Object {
     private Item enchantment;
     private Item armour;
     private Item weapon;
-    private final int pay;
+    private int pay;
     private int cost;
     private String name;
     private int taunt;
@@ -96,6 +96,10 @@ public class Adventurer extends Creature implements Object {
 
     public int getPay() {
         return pay;
+    }
+
+    public void changePay(int change) {
+        this.pay = pay + change;
     }
 
     public int getCost() { return cost; }

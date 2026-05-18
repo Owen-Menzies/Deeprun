@@ -30,6 +30,9 @@ public class EndOfAdventureScreenController extends ScreenController {
     @FXML Button inventoryButton3;
     @FXML Button inventoryButton4;
     @FXML Button inventoryButton5;
+    private final int RETIREMENTCHANCE = 5;
+    private final int STATDECREASECHANCE = 15;
+    private final int STATINCREASECHANCE = 35;
     private ArrayList<Button> partyButtons = new ArrayList<>();
     private ArrayList<Button> inventoryButtons = new ArrayList<>();
 
@@ -54,6 +57,7 @@ public class EndOfAdventureScreenController extends ScreenController {
         inventoryButtons.add(inventoryButton4);
         inventoryButtons.add(inventoryButton5);
         resetText();
+        afterAdventureEvent();
         setButtons();
     }
 
@@ -77,6 +81,83 @@ public class EndOfAdventureScreenController extends ScreenController {
                 inventoryButtons.get(i).setDisable(true);
                 inventoryButtons.get(i).setOpacity(0.5);
             }
+        }
+    }
+
+    public void afterAdventureEvent() {
+        int chance = getState().getRand().nextInt(100);
+        if (chance < RETIREMENTCHANCE && getState().getPartySize() != 1) {
+            int index = getState().getRand().nextInt(getState().getPartySize());
+            infoLabel3.setText(getState().getAdventurer(index).getName()+" has decided to retire from the guild");
+            getState().removeAdventurerFromParty(index);
+        } else if (chance < STATDECREASECHANCE) {
+            int index = getState().getRand().nextInt(getState().getPartySize());
+            decreaseRandomStat(getState().getAdventurer(index));
+        } else if (chance < STATINCREASECHANCE) {
+            int index = getState().getRand().nextInt(getState().getPartySize());
+            increaseRandomStat(getState().getAdventurer(index));
+        }
+    }
+
+    public void decreaseRandomStat(Adventurer adventurer) {
+        int stat = getState().getRand().nextInt(5);
+        switch (stat) {
+            case 0:
+                if (adventurer.getMaxHealth() > 1) {
+                    adventurer.subtractMaxHealth(1);
+                    infoLabel3.setText(adventurer.getName() + " has lost 1 max health from exhaustion");
+                }
+                break;
+            case 1:
+                if (adventurer.getDamage() > 0) {
+                    adventurer.subtractDamage(1);
+                    infoLabel3.setText(adventurer.getName() + " has lost 1 damage from a minor injury");
+                }
+                break;
+            case 2:
+                if (adventurer.getPerception() > 0) {
+                    adventurer.subtractPerception(1);
+                    infoLabel3.setText(adventurer.getName() + " has lost 1 perception from lack of sleep");
+                }
+                break;
+            case 3:
+                adventurer.changePay(1);
+                infoLabel3.setText(adventurer.getName() + " has demanded an extra gold pay for future adventures");
+                break;
+            case 4:
+                if (adventurer.getTaunt() > 1) {
+                    adventurer.subtractTaunt(1);
+                    infoLabel3.setText(adventurer.getName() + " has lost 1 taunt from their exhuastion");
+                }
+                break;
+        }
+    }
+
+    public void increaseRandomStat(Adventurer adventurer) {
+        int stat = getState().getRand().nextInt(5);
+        switch (stat) {
+            case 0:
+                adventurer.addMaxHealth(1);
+                infoLabel3.setText(adventurer.getName() + " has gained 1 max health from their experiences");
+                break;
+            case 1:
+                adventurer.addDamage(1);
+                infoLabel3.setText(adventurer.getName() + " has gained 1 damage from battle");
+                break;
+            case 2:
+                adventurer.addPerception(1);
+                infoLabel3.setText(adventurer.getName() + " has gained 1 perception from their experiences");
+                break;
+            case 3:
+                if (adventurer.getPay() > 1) {
+                    adventurer.changePay(-1);
+                    infoLabel3.setText(adventurer.getName() + " has taken a 1 gold pay cut");
+                }
+                break;
+            case 4:
+                adventurer.addTaunt(1);
+                infoLabel3.setText(adventurer.getName() + " has gained 1 taunt from their experiences");
+                break;
         }
     }
 
