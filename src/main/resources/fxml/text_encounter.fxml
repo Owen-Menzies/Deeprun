@@ -25,7 +25,7 @@
       </Label>
       <Label fx:id="descriptionLabel" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec dictum, nisl quis pulvinar consectetur, neque nunc ullamcorper lacus, eu pharetra velit ipsum nec nulla. Nam nec massa laoreet, ultricies lorem eget, gravida turpis. Aliquam erat volutpat. Vestibulum convallis tempor nunc, at tempor velit blandit at. Fusce suscipit sodales blandit. Nullam at arcu in nulla lobortis posuere. Sed luctus sit amet justo eu ullamcorper. Duis accumsan tortor ut eros pulvinar volutpat. Mauris a ligula feugiat, hendrerit turpis in, sodales turpis. Vestibulum pharetra laoreet sollicitudin." wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <GridPane.margin>
-            <Insets bottom="40.0" left="20.0" right="20.0" />
+            <Insets bottom="60.0" left="20.0" right="20.0" />
          </GridPane.margin></Label>
       <Button fx:id="Option1Button" mnemonicParsing="false" onAction="#onOption1Pressed" text="Option 1" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="TOP">
          <padding>

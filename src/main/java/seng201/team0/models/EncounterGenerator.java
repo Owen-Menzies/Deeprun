@@ -24,7 +24,7 @@ public class EncounterGenerator {
                 "Seated across it are five goblins, feet dangling, eating something rottern." +
                 " A hand-painted sign reads: TOLL — 5,000,000 GOLD. One goblin waves cheerfully.";
         ChoiceReward rewardFightGoblins = new ChoiceReward(null,0,null,null
-                ,10,150,List.of(itemGenerator.generatePotionItem()),null,state,20);
+                ,10,10,List.of(itemGenerator.generatePotionItem()),null,state,20);
 
         List<Creature> monsters = new ArrayList<>();
         monsters.addAll(MonsterGenerator.GOBLIN.getMonster(4));
@@ -426,8 +426,8 @@ public class EncounterGenerator {
                 20, 10, null, null, state, 3);
 
         List<Creature> monstersWatchman = new ArrayList<>();
-        monstersWatchman.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
-        monstersWatchman.add(MonsterGenerator.SKELETON_WARRIOR.getMonster());
+        monstersWatchman.addAll(MonsterGenerator.ZOMBIE.getMonster(3));
+        monstersWatchman.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
 
         ChoiceReward rewardWatchmanHelps = new ChoiceReward(
                 "Graveyard cleared", 0, null,
@@ -469,7 +469,7 @@ public class EncounterGenerator {
 
         List<Creature> monstersQuiet = new ArrayList<>();
         monstersQuiet.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
-        monstersQuiet.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
+        monstersQuiet.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
 
         Choice quietFight = new ChoiceFight(
                 "They close in", 0, null,
@@ -498,9 +498,9 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 15);
 
         List<Creature> monstersWall = new ArrayList<>();
-        monstersWall.add(MonsterGenerator.ZOMBIE.getMonster());
-        monstersWall.add(MonsterGenerator.SKELETON_WARRIOR.getMonster());
-        monstersWall.add(MonsterGenerator.SKELETON_ARCHER.getMonster());
+        monstersWall.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
+        monstersWall.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersWall.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
 
         Choice wallFight = new ChoiceFight(
                 "Drop in from above", 2, null,
@@ -554,7 +554,7 @@ public class EncounterGenerator {
                 state, 22);
 
         List<Creature> monstersGolem = new ArrayList<>();
-        monstersGolem.add(MonsterGenerator.GOLEM.getMonster());
+        monstersGolem.addAll(MonsterGenerator.GOLEM.getMonster(2));
 
         Choice fightGolem = new ChoiceFight(
                 "Force the vault — wake the guardian", 5, null,
@@ -575,7 +575,7 @@ public class EncounterGenerator {
                 state, 14);
 
         List<Creature> monstersSurvivorPath = new ArrayList<>();
-        monstersSurvivorPath.addAll(MonsterGenerator.CAVE_BAT.getMonster(4));
+        monstersSurvivorPath.addAll(MonsterGenerator.CAVE_BAT.getMonster(8));
         monstersSurvivorPath.add(MonsterGenerator.SPIDER_BROODMOTHER.getMonster());
 
         Choice escortSurvivor = new ChoiceFight(
@@ -678,7 +678,7 @@ public class EncounterGenerator {
                 state, 18);
 
         List<Creature> monstersObserve = new ArrayList<>();
-        monstersObserve.add(MonsterGenerator.GOLEM.getMonster());
+        monstersObserve.addAll(MonsterGenerator.GOLEM.getMonster(2));
 
         Choice observeFight = new ChoiceFight(
                 "It notices you — fight", 4, null,

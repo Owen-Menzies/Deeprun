@@ -36,6 +36,7 @@ public class ChoiceFight extends Choice implements RunnableEvent{
 
     @Override
     public void runEvent() {
+        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
         encounterService.startFight(monsters,this);
         // run the reward for the fight
     }
