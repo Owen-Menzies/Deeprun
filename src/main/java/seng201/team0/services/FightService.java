@@ -1,29 +1,25 @@
 package seng201.team0.services;
 
 import seng201.team0.gui.FightScreenController;
-import seng201.team0.models.Adventurer;
-import seng201.team0.models.ChoiceFight;
-import seng201.team0.models.Creature;
-import seng201.team0.models.State;
+import seng201.team0.models.*;
 
+import java.lang.Object;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
 public class FightService {
-    private List<Creature> turnOrder = new ArrayList<>();
+    private final List<Creature> turnOrder = new ArrayList<>();
     private final State state;
-    private List<Creature> monsters;
-    private List<Adventurer> adventurers = new ArrayList<>();
+
+    private final List<Creature> monsters = new ArrayList<>();
+    private final List<Adventurer> adventurers = new ArrayList<>();
     private int numMonsters;
     private int numAdventurers;
     private int turnOrderPosition = 0;
     private FightScreenController fightScreenController;
     private final Random rand;
-    private List<Integer> adventurerPositons = List.of(-1,-1,-1,-1,-1);
-    private List<Integer> monsterPositons = List.of(-1,-1,-1,-1,-1,-1,-1,-1,-1,-1);
-    private ChoiceFight choiceFight;
+    private final ChoiceFight choiceFight;
 
     public FightService(State state, List<Creature> monsters,ChoiceFight choiceFight) {
         this.state = state;
@@ -36,8 +32,8 @@ public class FightService {
         for (Creature creature : monsters){
             count += 1;
             creature.setName(creature.getName() + count);
+            this.monsters.add(creature);
         }
-        this.monsters = monsters;
         ArrayList<Creature> tempTurnOrder = new ArrayList<>(monsters);
         // cast List<Object> to List<Adventurer> add to positionsOfAdventurers and add to turn order for shuffling
         for (Object object : state.getParty().getAllObjects()) {
@@ -135,36 +131,62 @@ public class FightService {
         }
         // if the creature is a monster
         else{
-//            fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #880000");
-//            wait(1000);
-//            fightScreenController.styleCreature(turnOrderPosition,"");
-
+            // select a target
             int target = weightedTarget();
-            int damage = weightedMonsterAttackDamage(creature);
-            System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
-            boolean dead =  adventurers.get(target).takeDamage(damage);
-            if(dead){
-                killCreature(turnOrder.indexOf(adventurers.get(target)));
+            List<Integer> targetList = getValidTargets(creature, target);
+            // attack each target
+            for(Integer i : targetList){
+                int damage = weightedMonsterAttackDamage(creature);
+                System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
+                boolean dead =  adventurers.get(target).takeDamage(damage);
+                if(dead){
+                    killCreature(turnOrder.indexOf(adventurers.get(target)));
+                }
             }
-//            System.out.println("dead = " + dead);
 //            String updatedHealth = adventurers.get(target).getName() + " " + adventurers.get(target).getCurrentHealth();
-//            fightScreenController.getAdventurerButtons().get(target).setText(updatedHealth);
             turnOrderPosition += 1;
             turnOrderPosition = turnOrderPosition % turnOrder.size();
             runFight();
-
+            }
         }
+
+    }
+
+    private List<Integer> getValidTargets(Creature creature, int target) {
+        // create the possible targets for different splash types
+        List<Integer> tempTargetList = switch (creature.getDamageType()) {
+            case SINGLE -> List.of(target);
+            case SPLASH_3 -> switch (target) {
+                case 0, 5 -> List.of(target, target + 1, target + 5, target - 5);
+                case 4, 9 -> List.of(target, target - 1, target + 5, target - 5);
+                default -> List.of(target, target + 1, target - 1, target + 5, target - 5);
+            };
+            case SPLASH_5 -> switch (target) {
+                case 0, 5 -> List.of(target, target + 1, target + 2, target + 5, target - 5, target + 6, target - 4);
+                case 4, 9 -> List.of(target, target - 1, target - 2, target + 5, target - 5, target - 6, target + 4);
+                case 1, 6 ->
+                        List.of(target, target + 1, target - 1, target + 2, target + 5, target - 5, target + 6, target - 4, target + 4, target - 6);
+                case 3, 8 ->
+                        List.of(target, target + 1, target - 1, target - 2, target + 5, target - 5, target + 6, target - 4, target + 4, target - 6);
+                default ->
+                        List.of(target, target + 1, target - 1, target + 2, target - 2, target + 5, target - 5,
+                                target + 6, target - 4, target + 4, target - 6);
+            };
+            case SPLASH_ALL -> List.of(0, 1, 2, 3, 4, 5, 6, 7, 8, 9);
+        };
+        // validate the targets are within the alive, possible targets
+        List<Integer> targetList = new ArrayList<>(tempTargetList);
+        if (creature.getClass() == Adventurer.class){
+            targetList.removeIf(t -> t < 0 || t >= this.monsters.size() || this.monsters.get(t).getCurrentHealth() <= 0);
+        } else {
+            targetList.removeIf(t -> t< 0 || t >= adventurers.size() || adventurers.get(t).getCurrentHealth() <= 0);
         }
 
+        return targetList;
     }
     // for testing purposes
-    public List<Creature> getTurnOrder() {
-        return turnOrder;
-    }
-
-    public List<Creature> getPositionsOfMonsters() {
-        return monsters;
-    }
+    public List<Creature> getTurnOrder() { return turnOrder; }
+    public List<Creature> getMonsters() { return monsters; }
 
     public void killCreature(int targetPos){
         fightScreenController.displayDeadCreature(targetPos);
@@ -175,15 +197,19 @@ public class FightService {
         }
     }
 
-    public void playerAttack(int position){
+    public void playerAttack(int target){
         Creature creature = turnOrder.get(turnOrderPosition);
         if (creature.getClass() == Adventurer.class){
             fightScreenController.setErrorLabel("");
             int damage = creature.getDamage();
-            boolean dead = monsters.get(position).takeDamage(damage);
-            if(dead){
-                position = turnOrder.indexOf(monsters.get(position));
-                killCreature(position);
+            List<Integer> targetList = getValidTargets(creature, target);
+            // attack each target
+            for(Integer i : targetList){
+                boolean dead = monsters.get(i).takeDamage(damage);
+                if(dead){
+                    i = turnOrder.indexOf(monsters.get(i));
+                    killCreature(i);
+                }
             }
         } else{
             fightScreenController.setErrorLabel("Please wait for your turn");

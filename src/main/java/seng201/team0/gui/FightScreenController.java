@@ -77,7 +77,7 @@ public class FightScreenController extends ScreenController{
             adventurers.add((Adventurer) object);
         }
 
-        List<Creature> monsters = fightService.getPositionsOfMonsters();
+        List<Creature> monsters = fightService.getMonsters();
         List<Creature> turnOrder = fightService.getTurnOrder();
         adventurerButtons = List.of(Adventurer0,Adventurer1,Adventurer2,Adventurer3,Adventurer4);
         monsterButtons = List.of(Monster0, Monster1, Monster2, Monster3, Monster4, Monster5, Monster6, Monster7, Monster8, Monster9);

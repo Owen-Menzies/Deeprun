@@ -15,8 +15,8 @@ public class ChoiceFight extends Choice implements RunnableEvent{
     private final EncounterService encounterService;
     private final ChoiceReward reward;
 
-    public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
-                       int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService, ChoiceReward reward,State state) {
+        public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
+                           int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService, ChoiceReward reward,State state) {
 
         super(title, depthIncrement, subchoices, description,state);
         this.perceptionMonsterBonus = perceptionMonsterBonus;

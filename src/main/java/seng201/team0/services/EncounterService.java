@@ -7,7 +7,6 @@ import java.util.*;
 public class EncounterService {
     private final List<Encounter> encounters = new ArrayList<>();
     private final Set<Encounter> previousEncounters = new HashSet<Encounter>();
-    private Encounter currentEncounter;
     private final State state;
     private Random rand;
     private int points = 0;
@@ -19,7 +18,6 @@ public class EncounterService {
         this.rand = state.getRand();
         this.adventureService = state.getAdventureService();
         this.encounterGenerator =  new EncounterGenerator(this,state);
-//        generateNextEncounter();
         createAllEncounters();
 
     }
@@ -58,21 +56,6 @@ public class EncounterService {
             Choice choice = currentClosest.getChoice();
             choice.runEvent();
         }
-        // If every single encounter has been done before, then just do the closest one
-        // Note this will mean that once the players done them all, they will keep repeating the encounter
-        // with the highest depth
-
-//        if (currentClosest == null){
-//            for (Encounter encounter : encounters){
-//                if (encounter.getBiome() == adventureService.getBiome()){
-//                    if (currentClosest == null){
-//                        currentClosest = encounter;
-//                    } else if (Math.abs(currentClosest.getEncounterDepth() - depth ) > Math.abs(encounter.getEncounterDepth()-depth)) {
-//                        currentClosest = encounter;
-//                    }
-//                }
-//            }
-//        }
 
 
     }

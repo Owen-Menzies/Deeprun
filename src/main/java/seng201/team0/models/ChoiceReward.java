@@ -53,6 +53,7 @@ public class ChoiceReward extends Choice implements RunnableEvent{
                 tempList.add(item);
                 return tempList;
             }
+
         }
         throw new RuntimeException("Could not generate rewardRandomItems");
 //        return rewardItems;

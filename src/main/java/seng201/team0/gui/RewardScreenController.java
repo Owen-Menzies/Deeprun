@@ -113,10 +113,14 @@ public class RewardScreenController extends ScreenController {
             } else {
                 if (selectedRewardItem == 0) {
                     getState().addItemToInventory(rewardItems.get(0));
-                    rewardItems.remove(0);
+                    itemReward1.setDisable(true);
+                    itemReward1.setVisible(false);
+                    selectedRewardItem = 3;
                 } else if (selectedRewardItem == 1) {
                     getState().addItemToInventory(rewardItems.get(1));
-                    rewardItems.remove(1);
+                    itemReward2.setDisable(true);
+                    itemReward2.setVisible(false);
+                    selectedRewardItem = 3;
                 }
                 setBottomButtons();
                 setItemRewardButtons();
