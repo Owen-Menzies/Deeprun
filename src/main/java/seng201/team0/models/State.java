@@ -62,6 +62,10 @@ public class State {
         navigator.launchEndAdventure(this);
     }
 
+    public void startGameOverScreen(boolean win) {
+        navigator.launchEndGame(this, win);
+    }
+
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
     }

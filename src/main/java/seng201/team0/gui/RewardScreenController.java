@@ -388,7 +388,12 @@ public class RewardScreenController extends ScreenController {
     }
 
     public void onEndAdventure(ActionEvent actionEvent) {
-        getState().onAdventureEnd();
+        getState().incrementExpeditionNumber();
+        if (getState().getExpeditionNumber() == getState().getMaxExpeditions()) {
+            getState().startGameOverScreen(true);
+        } else {
+            getState().onAdventureEnd();
+        }
     }
 
 }

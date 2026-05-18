@@ -834,7 +834,6 @@ public class GuildScreenController extends ScreenController {
 
     @FXML void onBeginExpedition() {
         if (allowedToChange() && canPayAdventurers()) {
-            getState().incrementExpeditionNumber();
             getState().onAdventureBegin();
         }
     }

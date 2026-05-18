@@ -116,7 +116,7 @@ public class FightService {
 
         } else if (numAdventurers == 0) {
             fightScreenController.setTitle("You Lose!");
-
+            state.startGameOverScreen(false);
         }
         else {
         fightScreenController.setErrorLabel("");
