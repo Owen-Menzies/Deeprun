@@ -23,6 +23,7 @@ public class State {
     private final int MAX_PARTY_SIZE = 5;
     private final int MAX_INVENTORY_SIZE = 5;
 
+    // Instantiating state in the game
     public State(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
@@ -36,8 +37,11 @@ public class State {
     public State(Storable party){
         this.party = party;
     }
-
-    public State() {}
+    public State() {
+        party = new Storable(MAX_PARTY_SIZE);
+        guild = new Guild(this);
+        inventory = new Storable(MAX_INVENTORY_SIZE);
+    }
     public State(boolean a ) {
         this.rand = new Random();
     }
