@@ -7,9 +7,6 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import seng201.team0.models.State;
 
-import java.util.Arrays;
-import java.util.Objects;
-
 public class SetupScreenController extends ScreenController {
 
     @FXML
@@ -31,6 +28,9 @@ public class SetupScreenController extends ScreenController {
         super(state);
     }
 
+    /**
+     * Initializes a listener on the expeditionNumSlider that changes the numExpeditionText when it's value changes
+     */
     @FXML
     public void initialize() {
         expeditionNumSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
@@ -38,6 +38,9 @@ public class SetupScreenController extends ScreenController {
         });
     }
 
+    /**
+     * Saves the users name if it is valid and their number of expeditions, then launches the second setup screen
+     */
     @FXML
     public void onSetupConfirmed() {
         if (isNameValid()) {
@@ -47,6 +50,10 @@ public class SetupScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Determines if a players guild name is value
+     * @return true if the name is between 3 and 15 characters and contains only letters and digits, false otherwise
+     */
     public boolean isNameValid() {
         String name = nameTextField.getText();
         if (name.length() < 3) {

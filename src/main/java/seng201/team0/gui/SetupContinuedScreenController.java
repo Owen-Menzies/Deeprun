@@ -47,6 +47,9 @@ public class SetupContinuedScreenController extends ScreenController {
         super(state);
     }
 
+    /**
+     * Initializes the buttons to display a list of possible adventurers to choose from
+     */
     @FXML
     public void initialize() {
         for (int i = 0; i < 7; i ++) {
@@ -60,6 +63,10 @@ public class SetupContinuedScreenController extends ScreenController {
         adventurerButton6.setText(adventurerOptions.get(5).getName());
     }
 
+    /**
+     * Adds the selected adventurers to the players party if they have selected a difficulty and three adventurers, then
+     * launches the guild screen
+     */
     @FXML
     public void onSetupConfirmed() {
         if (difficultySelected() && threeSelected()) {
@@ -71,6 +78,9 @@ public class SetupContinuedScreenController extends ScreenController {
 
     }
 
+    /**
+     * Sets game difficulty to easy, selects the easy button, and deselects all other buttons
+     */
     @FXML
     public void easySelected() {
         getState().setDifficulty(Difficulty.EASY);
@@ -79,6 +89,9 @@ public class SetupContinuedScreenController extends ScreenController {
         hardButton.setDisable(false);
     }
 
+    /**
+     * Sets game difficulty to normal, selects the normal button, and deselects all other buttons
+     */
     @FXML
     public void normalSelected() {
         getState().setDifficulty(Difficulty.NORMAL);
@@ -87,6 +100,9 @@ public class SetupContinuedScreenController extends ScreenController {
         hardButton.setDisable(false);
     }
 
+    /**
+     * Sets game difficulty to hard, selects the hard button, and deselects all other buttons
+     */
     @FXML
     public void hardSelected() {
         getState().setDifficulty(Difficulty.HARD);
@@ -95,45 +111,55 @@ public class SetupContinuedScreenController extends ScreenController {
         hardButton.setDisable(true);
     }
 
+    /**
+     * Calls changeStateLabels with the adventurer displayed at the button hovered over
+     */
     @FXML
     public void onHover1() {
         changeStatsLabels(adventurerOptions.get(1));
     }
-
     @FXML
     public void onHover2() {
         changeStatsLabels(adventurerOptions.get(2));
     }
-
     @FXML
     public void onHover3() {
         changeStatsLabels(adventurerOptions.get(3));
     }
-
     @FXML
     public void onHover4() {
         changeStatsLabels(adventurerOptions.get(4));
     }
-
     @FXML
     public void onHover5() {
         changeStatsLabels(adventurerOptions.get(5));
     }
-
     @FXML
     public void onHover6() {
         changeStatsLabels(adventurerOptions.get(6));
     }
 
+    /**
+     * Selects the adventurer at index and adds them to selectedAdventurers
+     * @param index the adventurer being selected
+     */
     @FXML
     public void selectAdventurer(int index) {
         selectedAdventurers.add(adventurerOptions.get(index));
     }
 
+    /**
+     * Removes the adventurer at index from selectedAdventurers
+     * @param index the adventurer being deselected
+     */
     public void unselectAdventurer(int index) {
         selectedAdventurers.remove(adventurerOptions.get(index));
     }
 
+    /**
+     * Calls unselectAdventurer at the relevant index if button is already selected, calls selectAdventurer if the button
+     * is not already selected and there are not already three selected adventurers
+     */
     @FXML
     public void onAdventurerButton1Clicked() {
         if (adventurerButton1.getOpacity() == 0.5) {
@@ -144,7 +170,6 @@ public class SetupContinuedScreenController extends ScreenController {
             adventurerButton1.setOpacity(0.5);
         }
     }
-
     @FXML
     public void onAdventurerButton2Clicked() {
         if (adventurerButton2.getOpacity() == 0.5) {
@@ -155,7 +180,6 @@ public class SetupContinuedScreenController extends ScreenController {
             adventurerButton2.setOpacity(0.5);
         }
     }
-
     @FXML
     public void onAdventurerButton3Clicked() {
         if (adventurerButton3.getOpacity() == 0.5) {
@@ -166,7 +190,6 @@ public class SetupContinuedScreenController extends ScreenController {
             adventurerButton3.setOpacity(0.5);
         }
     }
-
     @FXML
     public void onAdventurerButton4Clicked() {
         if (adventurerButton4.getOpacity() == 0.5) {
@@ -177,7 +200,6 @@ public class SetupContinuedScreenController extends ScreenController {
             adventurerButton4.setOpacity(0.5);
         }
     }
-
     @FXML
     public void onAdventurerButton5Clicked() {
         if (adventurerButton5.getOpacity() == 0.5) {
@@ -188,7 +210,6 @@ public class SetupContinuedScreenController extends ScreenController {
             adventurerButton5.setOpacity(0.5);
         }
     }
-
     @FXML
     public void onAdventurerButton6Clicked() {
         if (adventurerButton6.getOpacity() == 0.5) {
@@ -200,6 +221,10 @@ public class SetupContinuedScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Changes the labels to display the stats of the adventurer being hovered
+     * @param adventurer the adventurer being hovered
+     */
     @FXML
     public void changeStatsLabels(Adventurer adventurer) {
         healthLabel.setText("Max Health: " + adventurer.getMaxHealth());
@@ -209,6 +234,10 @@ public class SetupContinuedScreenController extends ScreenController {
         payLabel.setText("Pay: " + adventurer.getPay());
     }
 
+    /**
+     * Checks whether the player has selected three adventurers, and displays an error message if not
+     * @return true if the player has selected three adventurers, false otherwise
+     */
     public boolean threeSelected() {
         if (selectedAdventurers.size() != 3) {
             errorMessageLabel.setText("Please select three adventurers");
@@ -217,6 +246,10 @@ public class SetupContinuedScreenController extends ScreenController {
         return true;
     }
 
+    /**
+     * Checks whether the player has selected a difficulty, and displays an error message if not
+     * @return true if the player has selected a difficulty, false otherwise
+     */
     public boolean difficultySelected() {
         if (getState().getDifficulty() == null) {
             errorMessageLabel.setText("Please select a difficulty.");

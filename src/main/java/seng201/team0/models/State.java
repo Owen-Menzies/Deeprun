@@ -8,6 +8,9 @@ import seng201.team0.services.FightService;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * A class for controlling and containing the game state
+ */
 public class State {
     private int gold;
     private String guildName;
