@@ -79,7 +79,7 @@ public class RewardScreenController extends ScreenController {
      * Triggers the next encounter
      */
     @FXML void onContinue() {
-        getState().getEncounterService().nextEncounter();
+        getState().getAdventureService().generateNextEncounter();
     }
 
     /**

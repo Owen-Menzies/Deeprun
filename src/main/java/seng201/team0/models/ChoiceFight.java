@@ -1,6 +1,6 @@
 package seng201.team0.models;
 
-import seng201.team0.services.EncounterService;
+import seng201.team0.services.AdventureService;
 import java.util.List;
 
 /**
@@ -13,28 +13,29 @@ public class ChoiceFight extends Choice {
 
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;
-    private final EncounterService encounterService;
+    private final AdventureService adventureService;
     private final ChoiceReward reward;
 
     /**
-     *
+     * A choice that starts a fight between the player and their Adventurers from the party,
+     * and the Monsters in this FightChoice
      * @param title of the fight
      * @param depthIncrement increase the depth of the adventurer
      * @param subchoices potential subChoices to run after the fight, not implemented
-     * @param description decription of fight
+     * @param description description of fight
      * @param perceptionMonsterBonus give the monsters a higher perception in the fight
      * @param monsters a List of monsters to fight
-     * @param encounterService
+     * @param adventureService
      * @param reward reward for winning the fight
      * @param state
      */
     public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
-                           int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService, ChoiceReward reward,State state) {
+                       int perceptionMonsterBonus, List<Creature> monsters, AdventureService adventureService, ChoiceReward reward, State state) {
 
         super(title, depthIncrement, subchoices, description,state);
         this.perceptionMonsterBonus = perceptionMonsterBonus;
         this.monsters = monsters;
-        this.encounterService = encounterService;
+        this.adventureService = adventureService;
         this.reward = reward;
     }
 
@@ -53,8 +54,8 @@ public class ChoiceFight extends Choice {
      */
     @Override
     public void runEvent() {
-        super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
-        encounterService.startFight(monsters,this);
+        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
+        adventureService.startFight(this);
         // run the reward for the fight
     }
 
@@ -65,4 +66,5 @@ public class ChoiceFight extends Choice {
         reward.runEvent();
     }
 
+    public List<Creature> getMonsters() { return monsters; }
 }

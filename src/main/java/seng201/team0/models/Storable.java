@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * Storable class to store Objects,
  * Can add, remove, get and swap Objects into and out of the data
- * Has a max size defined by the Constructor
+ * Has a max size defined by the Constructor.
  */
 public class Storable {
     private final List<Object> objects = new ArrayList<>();
@@ -70,7 +70,7 @@ public class Storable {
     }
 
     /**
-     * Swap an Object in storage, returns the Object that is currently in storage
+     * Swap an Object in storage, returns the Object that is currently in storage.
      * @param index index of desired Object to swap
      * @param object Object desired to store
      * @return Object in the desired index

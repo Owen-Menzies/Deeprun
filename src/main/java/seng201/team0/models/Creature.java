@@ -112,7 +112,7 @@ public class Creature {
     /**
      * Decrease the max health of a creature, and the current health if it would be above the new max health
      * @param maxHealth amount to increase
-     * @throws IllegalArgumentException if it would make the new max health <= 0
+     * @throws IllegalArgumentException if it would make the new max health less than or equal to 0
      */
     public void subtractMaxHealth(int maxHealth) throws IllegalArgumentException {
         if (this.maxHealth - maxHealth <= 0) {

@@ -17,6 +17,22 @@ public class ChoiceReward extends Choice {
     private final Map<Item, Integer> rewardRandomItems;
     private final Random rand;
     private final int points;
+
+    /**
+     * Creates a ChoiceReward object that, when executed through runEvent, starts the RewardScreen to reward the player
+     * @param title title displayed
+     * @param depthIncrement Change the game state by increasing the depth of the encounterService
+     * @param subchoices A List of subchoices for potential future subsequent choices
+     * @param description A description of why the player got the reward, can be empty
+     * @param rewardGold A guaranteed amount of gold to be added to the players total
+     * @param rewardGoldRandom A random amount of gold to be added to the players total
+     *                        by a non-negative standard Gaussian distribution, scaled by rewardGoldRandom
+     * @param rewardItems Guaranteed items for the player to be given
+     * @param rewardRandomItems Random items for the player to be given. One will be selected
+     *                          from the Map rewardRandomItems, no item will be given if the Item is the null Item
+     * @param state the current state of the game
+     * @param points An amount of points to be added to the total of the adventure, in the encounterService
+     */
     public ChoiceReward(String title, int depthIncrement, List<Choice> subchoices, String description,
                         int rewardGold, int rewardGoldRandom, List<Item> rewardItems, Map<Item, Integer> rewardRandomItems,
                         State state, int points) {
@@ -86,8 +102,8 @@ public class ChoiceReward extends Choice {
      */
     @Override
     public void runEvent() {
-        super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
-        super.getState().getEncounterService().addPoints(points);
+        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
+        super.getState().getAdventureService().addPoints(points);
         super.getState().startRewardScreen(getRewardGold(), getRewardItems(), getDescription());
 
     }

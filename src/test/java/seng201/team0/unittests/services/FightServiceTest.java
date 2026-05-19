@@ -1,17 +1,10 @@
 package seng201.team0.unittests.services;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.RepeatedTest;
-import org.junit.jupiter.api.Test;
-import seng201.team0.gui.FXAppEntry;
-import seng201.team0.gui.ScreenNavigator;
 import seng201.team0.models.*;
-import seng201.team0.services.EncounterService;
+import seng201.team0.services.AdventureService;
 import seng201.team0.services.FightService;
-import javafx.stage.Stage;
 
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -47,8 +40,8 @@ class FightServiceTest {
         monsters.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
 
         ChoiceFight fightGoblins = new ChoiceFight("Battle the goblins",5,null,
-                null,0,monsters,new EncounterService(state,Biome.FOREST),null,state);
-        fightService = new FightService(state,monsters, fightGoblins);
+                null,0,monsters,new AdventureService(state,Biome.FOREST),null,state);
+        fightService = new FightService(state, fightGoblins);
     }
 
     /**

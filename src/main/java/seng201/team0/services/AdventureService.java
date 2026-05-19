@@ -4,7 +4,12 @@ import seng201.team0.models.*;
 
 import java.util.*;
 
-public class EncounterService {
+/**
+ * AdventureService Manages the Encounters that the player will view.
+ * It holds the past, present and future encounters, picking one encounter for the player to do
+ * when generateNextEncounter() is called.
+ */
+public class AdventureService {
     private final List<Encounter> encounters = new ArrayList<>();
     private final Set<Encounter> previousEncounters = new HashSet<Encounter>();
     private final State state;
@@ -13,18 +18,30 @@ public class EncounterService {
     private final Biome biome;
     private int adventureDepth = 0;
     private EncounterGenerator encounterGenerator;
-//    private AdventureService adventureService;
 
-    public EncounterService(State state, Biome biome) {
+    /**
+     * An AdventureService to store the current state of the encounters.
+     * Creates a list of all possible encounters.
+     * A new AdventureService should be made every time the
+     * player goes on a new Adventure, so that each repeated encounter has
+     * working, alive monsters.
+     * @param state the current state of the game
+     * @param biome the biome that the player picked for the next adventure
+     */
+    public AdventureService(State state, Biome biome) {
         this.state = state;
         this.rand = state.getRand();
-//        this.adventureService = state.getAdventureService();
         this.encounterGenerator =  new EncounterGenerator(this,state);
         this.biome = biome;
         createAllEncounters();
 
     }
     // regenerate every encounter
+
+    /**
+     * Creates a list of all the possible encounters using EncounterGenerator.
+     * These encounters can be run for the main gameplay loop of the player.
+     */
     public void createAllEncounters(){
         encounters.add(encounterGenerator.GoblinBridge()); // Forrest
         encounters.add(encounterGenerator.MerchantUnderAttack()); // City
@@ -57,11 +74,20 @@ public class EncounterService {
 
 
     }
-    // select the next encounter
+    /**
+     * Selects the next Encounter from the encounters list.
+     * Selects them based on the following criteria:
+     * creates depth = adventureDepth + a random int from [-3,3] inclusive.
+     * Then uses getEncounter to pick the encounter to be run,
+     * and runs the encounter if the encounter is not null,
+     * else ends the adventure.
+     *
+     */
+
     public void generateNextEncounter() {
 
         int depth = adventureDepth;
-        depth += rand.nextInt(-4,3);
+        depth += rand.nextInt(-3,4);
         Encounter currentClosest = getEncounter(depth);
         // end the adventure if all the encounters have been done
         if (currentClosest == null) {
@@ -81,6 +107,13 @@ public class EncounterService {
 
     }
 
+    /**
+     * Find the encounter from the list closest to a specified depth,
+     * with the conditions that the encounter has the same biome as the adventure,
+     * and the encounter has not been done yet.
+     * @param depth the depth to find the closest encounter
+     * @return the encounter to be run. Can be null if no encounter satisfies the conditions
+     */
     private Encounter getEncounter(int depth) {
         Encounter currentClosest = null;
         // loop through every possible encounter
@@ -100,22 +133,25 @@ public class EncounterService {
         return currentClosest;
     }
 
-    public void startAdventure(){
-        generateNextEncounter();
-    }
-
-    public void nextEncounter(){
-        generateNextEncounter();
-    }
     // start a fight
-    public void startFight(List<Creature> monsters, ChoiceFight choiceFight){
 
-        FightService fightService = new FightService(state, monsters,choiceFight);
+    /**
+     * start a fight between the player and the monsters.
+     * @param choiceFight the choiceFight with the fight information
+     */
+    public void startFight( ChoiceFight choiceFight){
+
+        FightService fightService = new FightService(state,choiceFight);
         state.startFightScreen(fightService);
     }
     // return the total points multiplied by the difficulty multiplier
+
+    /**
+     * returns the points achieved by the run.
+     * @return points accumulated by the adventure * (Difficulty multiplier + 2*(Difficulty multiplier -1))
+     */
     public int getPoints() {
-        return (int) (points * state.getDifficulty().multiplier);
+        return (int) (points * ((state.getDifficulty().multiplier-1)*2+state.getDifficulty().multiplier));
     }
     // add points to the current encounter's total
     public void addPoints(int points){
@@ -125,7 +161,4 @@ public class EncounterService {
         adventureDepth += depth;
     }
 
-    public int getAdventureDepth() {
-        return adventureDepth;
-    }
 }

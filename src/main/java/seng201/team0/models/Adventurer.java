@@ -25,7 +25,7 @@ public class Adventurer extends Creature implements Object {
     private int taunt;
 
     /**
-     * Creates the Aventurer
+     * Creates the Adventurer
      * @param maxHealth int
      * @param damage int
      * @param perception int

@@ -16,7 +16,8 @@ public class Choice  {
     private final List<Choice> subchoices;
 
     /**
-     *
+     * Base class for other Choice types, and the implementation of text choices that just
+     * displays text and several options to the player
      * @param title of the encounter
      * @param depthIncrement increase the adventure depth by this
      * @param subchoices possible choices that can be made from this choice to form a decision tree
@@ -58,7 +59,7 @@ public class Choice  {
      */
 
     public void runEvent() {
-        state.getEncounterService().addAdventureDepth(depthIncrement);
+        state.getAdventureService().addAdventureDepth(depthIncrement);
         state.startTextEncounter(this);
     }
 }

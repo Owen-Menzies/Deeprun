@@ -21,7 +21,7 @@ public class ChoiceRandom extends Choice {
      */
     @Override
     public void runEvent() {
-        super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
+        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
         int totalChance = 0;
         for (Integer i : subchoices.values()){
             totalChance += i;

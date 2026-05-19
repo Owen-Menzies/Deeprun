@@ -9,11 +9,16 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * FightService contains all the logic needed for a fight, targeting, damaging, killing and storing both monsters
+ * and adventurers. It does this by the runFight() which runs monster's turns and highlights the
+ * active adventurer when it is the player's turn
+ */
 public class FightService {
     private final List<Creature> turnOrder = new ArrayList<>();
     private final State state;
 
-    private final List<Creature> monsters = new ArrayList<>();
+    private List<Creature> monsters;
     private final List<Adventurer> adventurers = new ArrayList<>();
     private int numMonsters;
     private int numAdventurers;
@@ -22,13 +27,21 @@ public class FightService {
     private final Random rand;
     private final ChoiceFight choiceFight;
 
-    public FightService(State state, List<Creature> monsters,ChoiceFight choiceFight) {
+    /**
+     * Sets up the fight:
+     * creates turn order, which is the order of which different Adventurers and Monsters will take turns in
+     * creates adventurer and monster lists for easier targeting and damaging
+     * @param state the current state of the game
+     * @param choiceFight the fight information to be processed into a fight
+     */
+    public FightService(State state, ChoiceFight choiceFight) {
         this.state = state;
         this.rand = state.getRand();
 
         this.choiceFight = choiceFight;
 
         this.numAdventurers = state.getPartySize();
+        this.monsters = choiceFight.getMonsters();
         this.numMonsters = monsters.size();
         // shuffle the order of monsters for more unique fights
         Collections.shuffle(monsters);
@@ -37,7 +50,6 @@ public class FightService {
         for (Creature creature : monsters){
             count += 1;
             creature.setName(creature.getName() + count);
-            this.monsters.add(creature);
             creature.addPerception(choiceFight.getPerceptionMonsterBonus());
         }
         ArrayList<Creature> tempTurnOrder = new ArrayList<>(monsters);
@@ -71,6 +83,12 @@ public class FightService {
 
     }
     // generate the monster's target, weighted by taunt
+
+    /**
+     * Generate the target of a monsters attack using a weighted random choice,
+     * weighted by an Adventurers taunt. High taunt means more likely to be attacked by the monster linearly
+     * @return a specified target in the Adventurers list to be attacked by a monster
+     */
     private int weightedTarget(){
         List<Adventurer> tempAdventurers = new ArrayList<>();
         // ensure that only alive adventurer's taunt are added to the total
@@ -104,6 +122,20 @@ public class FightService {
     // checks if the fight is over,
     // runs the monster attack and recurses until it's the players turn,
     // then highlights the active Adventurer
+
+    /**
+     * The main fight loop:
+     * Checks if the fight is over and if not who's turn it is. If the fight is over and the player
+     * won, reward the player and update the game state. Else if the fight is lost,
+     * update the game state and end the adventure through state.
+     * Then checks if it is the player's turn, if it is, highlights the active adventurer.
+     * Else it is the monster's turn.
+     * Firstly use weightedTarget and getValidTargets to find the targets the monster will attack.
+     * Then loop through each target attacked by the monster,dealing weightedMonsterAttackDamage damage
+     * to each Adventure, calculated every time. Then checks if the adventurer is dead, and recurses runFight
+     * until the fight is over, or it is the players turn.
+     *
+     */
     public void runFight() {
         if(numMonsters == 0){
             // remove the Adventurers that are dead from the party
@@ -122,23 +154,19 @@ public class FightService {
         if (creature.getCurrentHealth() <= 0){
             turnOrderPosition = (turnOrderPosition + 1) % turnOrder.size();
             runFight();
-
         }
         // If it is the players turn, highlight the active adventurer
         else if (creature.getClass() ==  Adventurer.class){
-
             fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #00fff0");
-
         }
         // if the creature is a monster
         else{
             // select a target
             int target = weightedTarget();
-            List<Integer> targetList = getValidTargets(creature, target);
+            List<Integer> targetList = getValidTargets(target);
             // attack each target
             for(Integer i : targetList){
                 int damage = weightedMonsterAttackDamage(creature);
-//                System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
                 // apply the damage and check if the target died
                 boolean dead =  adventurers.get(i).takeDamage(damage);
                 if(dead){
@@ -155,8 +183,14 @@ public class FightService {
     }
 
     // create the possible targets for different splash types
-    private List<Integer> getValidTargets(Creature creature, int target) {
-        List<Integer> tempTargetList = switch (creature.getDamageType()) {
+
+    /**
+     * Determine the targets of an attack based on the damage type (single,splash_3,etc.)
+     * @param target the specified target of an attack, the centre of where the splash spreads from if appropriate
+     * @return a list of valid targets. Targets are alive and within the range of the attack
+     */
+    private List<Integer> getValidTargets(int target) {
+        List<Integer> tempTargetList = switch (turnOrder.get(turnOrderPosition).getDamageType()) {
             case SINGLE -> List.of(target);
             case SPLASH_3 -> switch (target) {
                 case 0, 5 -> List.of(target, target + 1, target + 5, target - 5);
@@ -178,7 +212,7 @@ public class FightService {
         };
         // validate the targets are within the alive, possible targets
         List<Integer> targetList = new ArrayList<>(tempTargetList);
-        if (creature.getClass() == Adventurer.class){
+        if (turnOrder.get(turnOrderPosition).getClass() == Adventurer.class){
             targetList.removeIf(t -> t < 0 || t >= this.monsters.size() || this.monsters.get(t).getCurrentHealth() <= 0);
         } else {
             targetList.removeIf(t -> t< 0 || t >= adventurers.size() || adventurers.get(t).getCurrentHealth() <= 0);
@@ -187,9 +221,12 @@ public class FightService {
         return targetList;
     }
 
-
+    /**
+     * Kill a creature, and decrement the respective counts of numAdventures or numMonsters appropriately.
+     * @param targetPos the turnOrder position of the dead creature
+     */
     public void killCreature(int targetPos){
-        // display the dealth
+        // display the death
         fightScreenController.displayDeadCreature(targetPos);
         // decrement the adventurer count or monster count depending on who was killed
         if (turnOrder.get(targetPos).getClass() == Adventurer.class){
@@ -199,6 +236,14 @@ public class FightService {
         }
     }
     // make the player attack a monster
+
+    /**
+     * Execute the players turn, attacking a specified monster and
+     * dealing the appropriate damage to each appropriate target.
+     * Then runs the main combat loop, runFight() to progress the fight.
+     * @param target the target of the attack
+     *
+     */
     public void playerAttack(int target){
         Creature creature = turnOrder.get(turnOrderPosition);
 
@@ -206,12 +251,12 @@ public class FightService {
         if (creature.getClass() == Adventurer.class){
             fightScreenController.setErrorLabel("");
 
-            // get the damage and each target
-            int damage = creature.getDamage();
-            List<Integer> targetList = getValidTargets(creature, target);
+            List<Integer> targetList = getValidTargets(target);
 
             // apply the damage to each target
             for(Integer i : targetList){
+                // get the damage and each target
+                int damage = creature.getDamage();
                 boolean dead = monsters.get(i).takeDamage(damage);
                 if(dead){
                     i = turnOrder.indexOf(monsters.get(i));
@@ -235,14 +280,6 @@ public class FightService {
     // set the fightScreenController. Has to be done like this as they both depend on each other.
     public void setFightScreenController(FightScreenController fightScreenController) {
         this.fightScreenController = fightScreenController;
-    }
-
-    public int getTurnOrderPosition() {
-        return turnOrderPosition;
-    }
-
-    public void setTurnOrderPosition(int turnOrderPosition) {
-        this.turnOrderPosition = turnOrderPosition;
     }
 
     public String getTitle(){

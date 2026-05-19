@@ -77,7 +77,7 @@ public class GuildService {
     }
 
     /**
-     * Swaps two items between storage and inventory or one item to the other container
+     * Swaps two items between storage and inventory or one item to the other container.
      * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
      * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
      * @return a GuildActionResult indicating success or failure with an error message
@@ -104,7 +104,7 @@ public class GuildService {
     }
 
     /**
-     * Deletes adventurer from reserves or party and sends their items back to storage
+     * Deletes adventurer from reserves or party and sends their items back to storage.
      * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
      * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
      * @return a GuildActionResult indicating success or failure with an error message
@@ -130,7 +130,7 @@ public class GuildService {
     }
 
     /**
-     * Removes items of an adventurer and returns them to storage
+     * Removes items of an adventurer and returns them to storage.
      * @param adventurer the adventurer that is having their items removed
      */
     public void retrieveItems(Adventurer adventurer) {
@@ -183,7 +183,7 @@ public class GuildService {
     }
 
     /**
-     * Equips equippingItem to adventurer. If adventurer had an item in equippingItems slot it is returned to storage
+     * Equips equippingItem to adventurer. If adventurer had an item in equippingItems slot it is returned to storage.
      * @param adventurer the adventurer that is being equipped to
      * @param equippingItem the item to be equipped to the adventurer
      */
@@ -226,7 +226,7 @@ public class GuildService {
     }
 
     /**
-     * unequips all items from adventurer and returns them to storage
+     * unequips all items from adventurer and returns them to storage.
      * @param selectedTopIndex the index of the selected party adventurer, 6 if none selected
      * @param selectedBottomIndex the index of the selected reserve adventurer, 6 if none selected
      * @return a GuildActionResult indicating success or failure with an error message
@@ -258,7 +258,7 @@ public class GuildService {
     }
 
     /**
-     * Checks if the guild has enough gold to pay the adventurers for the expedition
+     * Checks if the guild has enough gold to pay the adventurers for the expedition.
      * @return a GuildActionResult indicating if the guild can afford to pay the adventurers, cannot afford the current party
      * or cannot afford any combination of adventurers, which triggers a game over
      */
@@ -278,7 +278,7 @@ public class GuildService {
 
     /**
      * Checks if the player has enough gold to afford an expedition with any of their adventures, triggers a game loss
-     * if not
+     * if not.
      * @return a GuildActionResult indicating success or failure triggering a game over
      */
     public GuildActionResult isPaySoftlocked() {
@@ -301,7 +301,7 @@ public class GuildService {
     }
 
     /**
-     * Formats the item into a presentable String
+     * Formats the item into a presentable String.
      * @param item the item to be formatted into a String
      * @return a format String representation of the item
      */
