@@ -42,7 +42,7 @@ public class Choice implements RunnableEvent {
 
     @Override
     public void runEvent() {
-        state.getAdventureService().addAdventureDepth(depthIncrement);
+        state.getEncounterService().addAdventureDepth(depthIncrement);
         state.startTextEncounter(this);
     }
 }

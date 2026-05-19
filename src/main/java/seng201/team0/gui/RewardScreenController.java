@@ -64,7 +64,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     @FXML void onContinue() {
-        getState().getAdventureService().nextEncounter();
+        getState().getEncounterService().nextEncounter();
     }
 
     @FXML void onUse() {

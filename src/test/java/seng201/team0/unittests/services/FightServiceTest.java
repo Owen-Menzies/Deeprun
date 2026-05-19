@@ -47,7 +47,7 @@ class FightServiceTest {
         monsters.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
 
         ChoiceFight fightGoblins = new ChoiceFight("Battle the goblins",5,null,
-                null,0,monsters,new EncounterService(state),null,state);
+                null,0,monsters,new EncounterService(state,Biome.FOREST),null,state);
         fightService = new FightService(state,monsters, fightGoblins);
     }
 

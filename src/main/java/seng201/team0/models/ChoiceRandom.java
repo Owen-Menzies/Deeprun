@@ -13,7 +13,7 @@ public class ChoiceRandom extends Choice implements RunnableEvent{
 
     @Override
     public void runEvent() {
-        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
+        super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
         int totalChance = 0;
         for (Integer i : subchoices.values()){
             totalChance += i;

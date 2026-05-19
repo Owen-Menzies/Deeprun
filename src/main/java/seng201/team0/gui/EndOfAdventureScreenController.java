@@ -46,7 +46,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     public void initialize() {
         adventureLabel.setText("End of adventure "+ getState().getExpeditionNumber() + "/" + getState().getMaxExpeditions());
         goldLabel.setText("Gold: " + getState().getGold());
-        int points = getState().getAdventureService().getEncounterService().getPoints();
+        int points = getState().getEncounterService().getPoints();
         scoreLabel.setText("Score: " + points);
         getState().addPoints(points);
         partyButtons.add(partyButton1);

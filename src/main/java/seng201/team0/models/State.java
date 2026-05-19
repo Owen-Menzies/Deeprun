@@ -1,7 +1,8 @@
 package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
-import seng201.team0.services.AdventureService;
+//import seng201.team0.services.AdventureService;
+import seng201.team0.services.EncounterService;
 import seng201.team0.services.FightService;
 
 import java.util.List;
@@ -19,7 +20,7 @@ public class State {
     private Difficulty difficulty;
     private ScreenNavigator navigator;
     private Storable inventory;
-    private AdventureService adventureService;
+    private EncounterService encounterService;
     private final int MAX_PARTY_SIZE = 5;
     private final int MAX_INVENTORY_SIZE = 5;
 
@@ -79,14 +80,14 @@ public class State {
     public void startRewardScreen(int rewardGold, List<Item> rewardItems, String description) {navigator.launchRewardScreen(this, rewardGold, rewardItems, description);}
 
     public void onStartAdventureCompete(Biome biome) {
-        adventureService = new AdventureService(this,biome);
-        adventureService.startAdventure();
+        encounterService = new EncounterService(this,biome);
+        encounterService.startAdventure();
     }
 
     private void adventureService() {
     }
 
-    public AdventureService getAdventureService() { return adventureService;}
+    public EncounterService getEncounterService() { return encounterService;}
     public Random getRand() { return rand; }
 
     public int getGold() {
