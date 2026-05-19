@@ -29,6 +29,9 @@ public class RewardScreenController extends ScreenController {
     @FXML Button inventory3;
     @FXML Button inventory4;
     @FXML Button inventory5;
+    @FXML Button actionButton1;
+    @FXML Button actionButton2;
+    @FXML Button actionButton3;
     private ArrayList<Button> inventoryButtons = new ArrayList<>();
     private boolean inventoryShowingItems = true;
     private int selectedInventoryItem = 6;
@@ -36,11 +39,13 @@ public class RewardScreenController extends ScreenController {
     private int rewardGold;
     private Item itemToUse;
     private List<Item> rewardItems;
+    private String description;
 
-    protected RewardScreenController(State state, int rewardGold, List<Item> rewardItems) {
+    protected RewardScreenController(State state, int rewardGold, List<Item> rewardItems, String description) {
         super(state);
         this.rewardGold = rewardGold;
         this.rewardItems = rewardItems;
+        this.description = description;
     }
 
     public void initialize() {
@@ -74,14 +79,34 @@ public class RewardScreenController extends ScreenController {
                 getState().getInventory().removeObject(selectedInventoryItem);
                 deselectAll();
                 setBottomButtons();
+                actionButton1.setText("Cancel");
+                actionButton2.setText("");
+                actionButton3.setText("");
+                actionButton2.setDisable(true);
+                actionButton3.setDisable(true);
             }
         } else {
-            errorLabel.setText("Select an adventurer");
+            inventoryShowingItems = true;
+            getState().addItemToInventory(itemToUse);
+            itemToUse = null;
+            deselectAll();
+            setBottomButtons();
+            setActionButtons();
         }
+    }
+
+    @FXML void setActionButtons() {
+        actionButton1.setDisable(false);
+        actionButton2.setDisable(false);
+        actionButton3.setDisable(false);
+        actionButton1.setText("Use");
+        actionButton2.setText("Discard");
+        actionButton3.setText("Take");
     }
 
     @FXML void usePotion(int index) {
         getState().getAdventurer(index).usePotion(itemToUse);
+        setActionButtons();
         inventoryShowingItems = true;
         setBottomButtons();
         resetText();
@@ -301,7 +326,8 @@ public class RewardScreenController extends ScreenController {
     @FXML void resetText() {
         infoLabel1.setText("");
         infoLabel2.setText("");
-        infoLabel3.setText("");
+        infoLabel3.setFont(new Font(10));
+        infoLabel3.setText(description);
         infoLabel4.setText("");
         infoLabel5.setText("");
         infoLabel6.setText("");
@@ -350,6 +376,7 @@ public class RewardScreenController extends ScreenController {
         infoLabel1.setText("Max Health: " + item.maxHealth());
         infoLabel2.setText("Damage: " + item.damage());
         infoLabel3.setText("Perception: " + item.perception());
+        infoLabel3.setFont(new Font(12));
         infoLabel4.setText("Taunt: " + item.taunt());
         infoLabel5.setText("Type: " + item.type());
         infoLabel6.setText("");
@@ -377,6 +404,7 @@ public class RewardScreenController extends ScreenController {
     @FXML void onHoverAdventurer(Adventurer adventurer) {
         infoLabel1.setText("");
         infoLabel2.setText("");
+        infoLabel3.setFont(new Font(12));
         infoLabel3.setText("Current Health: " + adventurer.getCurrentHealth());
         infoLabel4.setText("Max Health: " + adventurer.getMaxHealth());
         infoLabel5.setText("Damage:  " + adventurer.getDamage());
@@ -396,7 +424,7 @@ public class RewardScreenController extends ScreenController {
     public void onEndAdventure(ActionEvent actionEvent) {
         getState().incrementExpeditionNumber();
         if (getState().getExpeditionNumber() == getState().getMaxExpeditions()) {
-            getState().startGameOverScreen(true);
+            getState().startGameOverScreen(true, false);
         } else {
             getState().onAdventureEnd();
         }

@@ -69,7 +69,7 @@ public class ChoiceReward extends Choice implements RunnableEvent{
     public void runEvent() {
         super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
         super.getState().getAdventureService().getEncounterService().addScore(score);
-        super.getState().startRewardScreen(getRewardGold(), getRewardItems());
+        super.getState().startRewardScreen(getRewardGold(), getRewardItems(), getDescription());
 
     }
 

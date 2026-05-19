@@ -55,7 +55,7 @@ public class EncounterService {
         if (currentClosest == null) {
             state.incrementExpeditionNumber();
             if (state.getExpeditionNumber() == state.getMaxExpeditions()) {
-                state.startGameOverScreen(true);
+                state.startGameOverScreen(true, false);
             } else {
                 state.onAdventureEnd();
             }

@@ -61,8 +61,8 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
-    public void launchRewardScreen(State state, int rewardGold, List<Item> rewardItems) {
-        ScreenController controller = new RewardScreenController(state, rewardGold, rewardItems);
+    public void launchRewardScreen(State state, int rewardGold, List<Item> rewardItems, String description) {
+        ScreenController controller = new RewardScreenController(state, rewardGold, rewardItems, description);
         launchScreen(controller);
     }
 
@@ -71,8 +71,8 @@ public class ScreenNavigator {
         launchScreen(controller);
     }
 
-    public void launchEndGame(State state, boolean win) {
-        ScreenController controller = new EndGameScreenController(state, win);
+    public void launchEndGame(State state, boolean win, boolean cannotAffordExpedition) {
+        ScreenController controller = new EndGameScreenController(state, win, cannotAffordExpedition);
         launchScreen(controller);
     }
 

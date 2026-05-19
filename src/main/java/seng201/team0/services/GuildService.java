@@ -226,7 +226,28 @@ public class GuildService {
         if (state.spendGold(adventurerPay)) {
             return new GuildActionResult(true, "", null);
         } else {
-            return new GuildActionResult(false, "You cannot afford to pay your adventurers", null);
+            return isPaySoftlocked();
+        }
+    }
+
+    // Checks if the player has enough gold to afford an expedition with any of their adventures, triggers a game loss
+    // if not
+    public GuildActionResult isPaySoftlocked() {
+        int lowestPay = -1;
+        for (Adventurer adventurer : guild.getReserveAdventurers()) {
+            if (lowestPay == -1 || lowestPay > adventurer.getPay()) {
+                lowestPay = adventurer.getPay();
+            }
+        }
+        for (int i = 0; i<state.getPartySize(); i++) {
+            if (lowestPay == -1 || lowestPay > state.getAdventurer(i).getPay()) {
+                lowestPay = state.getAdventurer(i).getPay();
+            }
+        }
+        if (lowestPay > state.getGold()) {
+            return new GuildActionResult(false, null, null);
+        } else {
+            return new GuildActionResult(false, "You cannot afford to pay your party adventurers", null);
         }
     }
 

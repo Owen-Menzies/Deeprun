@@ -622,10 +622,17 @@ public class GuildScreenController extends ScreenController {
         return notEquipping;
     }
 
+    // Triggers game over if there is no way to afford a new expedition, returns false if player cannot afford their
+    // current party
     public boolean canPayAdventurers() {
         GuildActionResult result = guildService.canPayAdventurers();
-        errorLabel.setText(result.errorMessage());
-        return result.success();
+        if (result.errorMessage() != null) {
+            errorLabel.setText(result.errorMessage());
+            return result.success();
+        } else {
+            getState().startGameOverScreen(false, true);
+            return false;
+        }
     }
 
     // Begins expedition if user is not currently equipping an item and can afford to pay their adventurers

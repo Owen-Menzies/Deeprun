@@ -110,7 +110,7 @@ public class FightService {
             choiceFight.runReward();
 
         } else if (numAdventurers == 0) {
-            state.startGameOverScreen(false);
+            state.startGameOverScreen(false, false);
         }
         else {
         fightScreenController.setErrorLabel("");

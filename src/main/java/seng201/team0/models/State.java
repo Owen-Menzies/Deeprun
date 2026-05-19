@@ -66,8 +66,8 @@ public class State {
         navigator.launchEndAdventure(this);
     }
 
-    public void startGameOverScreen(boolean win) {
-        navigator.launchEndGame(this, win);
+    public void startGameOverScreen(boolean win, boolean cannotAffordExpedition) {
+        navigator.launchEndGame(this, win, cannotAffordExpedition);
     }
 
     public void startFightScreen(FightService fightService){
@@ -76,7 +76,7 @@ public class State {
     public void startTextEncounter(Choice choice ){
         navigator.launchTextEncounterScreen(this,choice);
     }
-    public void startRewardScreen(int rewardGold, List<Item> rewardItems) {navigator.launchRewardScreen(this, rewardGold, rewardItems);}
+    public void startRewardScreen(int rewardGold, List<Item> rewardItems, String description) {navigator.launchRewardScreen(this, rewardGold, rewardItems, description);}
 
     public void onStartAdventureCompete(Biome biome) {
         adventureService = new AdventureService(this,biome);
