@@ -5,20 +5,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-public class ChoiceReward extends Choice implements RunnableEvent{
+/**
+ * For rewarding the player when they do something worth rewards.
+ * i.e. winning a fight or selecting certain options in an encounter.
+ * Non-deterministic
+ */
+public class ChoiceReward extends Choice {
     private final int rewardGold;
     private final int rewardGoldRandom;
     private final List<Item> rewardItems;
     private final Map<Item, Integer> rewardRandomItems;
     private final Random rand;
-    private final int score;
+    private final int points;
     public ChoiceReward(String title, int depthIncrement, List<Choice> subchoices, String description,
                         int rewardGold, int rewardGoldRandom, List<Item> rewardItems, Map<Item, Integer> rewardRandomItems,
-                        State state, int score) {
+                        State state, int points) {
         super(title, depthIncrement, subchoices, description,state);
         this.rewardGold = rewardGold;
         this.rewardGoldRandom = rewardGoldRandom;
-        this.score = score;
+        this.points = points;
         // ensure that reward items is set else set it to an empty list
         if (rewardItems == null){
             rewardItems = new ArrayList<>();
@@ -28,13 +33,22 @@ public class ChoiceReward extends Choice implements RunnableEvent{
         this.rand = state.getRand();
     }
 
+    /**
+     * Generate a random amount of gold, from a non-negative Gaussian distribution
+     * @return amount of gold generated
+     */
     public int getRewardGold() {
         // return the total amount of gold with a Gaussian distribution
         return (int) Math.abs(rand.nextGaussian()*rewardGoldRandom) + rewardGold;
     }
 
 
-
+    /**
+     * return a List of Items to be used as a reward. Items in rewardItems are guaranteed,
+     * 1 item from rewardRandomItems will be picked, and if it is the null item, it will not be
+     * added to the list
+     * @return List of Items to be added to the player's inventory
+     */
     public List<Item> getRewardItems() {
         // if there are no random rewards, return the static rewards
         if (rewardRandomItems == null || rewardRandomItems.isEmpty()){
@@ -65,10 +79,15 @@ public class ChoiceReward extends Choice implements RunnableEvent{
     }
 
     // add the score and start the reward screen
+
+    /**
+     * Change the game state by incrementing depth and adding the individual encounters points score
+     * and open the reward screen with the rewards
+     */
     @Override
     public void runEvent() {
         super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
-        super.getState().getEncounterService().addPoints(score);
+        super.getState().getEncounterService().addPoints(points);
         super.getState().startRewardScreen(getRewardGold(), getRewardItems(), getDescription());
 
     }

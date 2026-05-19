@@ -1,10 +1,12 @@
 package seng201.team0.models;
 
+/**
+ * An enum that holds possible damage types and their target area.
+ * Used for Monsters, Adventurers and Weapons.
+ */
 public enum DamageType {
-    SINGLE(1), SPLASH_3(2),SPLASH_5(3),SPLASH_ALL(5);
-    public final int targetArea;
+    SINGLE, SPLASH_3,SPLASH_5,SPLASH_ALL;
 
-    DamageType(int targetArea) {
-        this.targetArea = targetArea;
-    }
+
+
 }

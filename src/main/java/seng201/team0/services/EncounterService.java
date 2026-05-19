@@ -46,6 +46,15 @@ public class EncounterService {
         encounters.add(encounterGenerator.MordecaiTheUnmaking()); // City
         encounters.add(encounterGenerator.TheFrozenPass()); // Mountains
         encounters.add(encounterGenerator.TheScorchedVillage()); // Mountains
+        encounters.add(encounterGenerator.TheSummitCache()); // Mountains
+        encounters.add(encounterGenerator.WhatMovesInTheDark()); // Mountains
+        encounters.add(encounterGenerator.TheBreachingPoint()); // Mountains
+        encounters.add(encounterGenerator.TheBoneColossus()); // Mountains
+        encounters.add(encounterGenerator.VarathTheAncient()); // Mountains
+        encounters.add(encounterGenerator.TheBoneColossus()); // Mountains
+        encounters.add(encounterGenerator.TheTrollsBridge()); // Forrest
+        encounters.add(encounterGenerator.TheWerewolfQuarter()); // City
+
 
     }
     // select the next encounter
@@ -53,21 +62,7 @@ public class EncounterService {
 
         int depth = adventureDepth;
         depth += rand.nextInt(-4,3);
-        Encounter currentClosest = null;
-        // loop through every possible encounter
-        for (Encounter encounter : encounters){
-            // check if the encounter is in the correct biome
-            if (encounter.getBiome() == biome){
-                // make sure the encounter has not been run this adventure
-                // set the Closest to the current encounter if its more appropriate
-                if (previousEncounters.contains(encounter)){
-                } else if (currentClosest == null){
-                    currentClosest = encounter;
-                } else if (Math.abs(currentClosest.getEncounterDepth() - depth ) > Math.abs(encounter.getEncounterDepth()-depth)) {
-                    currentClosest = encounter;
-                }
-            }
-        }
+        Encounter currentClosest = getEncounter(depth);
         // end the adventure if all the encounters have been done
         if (currentClosest == null) {
             state.incrementExpeditionNumber();
@@ -79,12 +74,32 @@ public class EncounterService {
         } else{
             // run the encounter
             previousEncounters.add(currentClosest);
-            Choice choice = currentClosest.getChoice();
+            Choice choice = currentClosest.choice();
             choice.runEvent();
         }
 
 
     }
+
+    private Encounter getEncounter(int depth) {
+        Encounter currentClosest = null;
+        // loop through every possible encounter
+        for (Encounter encounter : encounters){
+            // check if the encounter is in the correct biome
+            if (encounter.biome() == biome){
+                // make sure the encounter has not been run this adventure
+                // set the Closest to the current encounter if its more appropriate
+                if (previousEncounters.contains(encounter)){
+                } else if (currentClosest == null){
+                    currentClosest = encounter;
+                } else if (Math.abs(currentClosest.encounterDepth() - depth) > Math.abs(encounter.encounterDepth()- depth)) {
+                    currentClosest = encounter;
+                }
+            }
+        }
+        return currentClosest;
+    }
+
     public void startAdventure(){
         generateNextEncounter();
     }

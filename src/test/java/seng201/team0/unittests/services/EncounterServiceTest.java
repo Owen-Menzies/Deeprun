@@ -33,15 +33,15 @@ public class EncounterServiceTest {
     @BeforeAll
     static void setupStateNavigator(){
     }
-    @BeforeEach
-    void SetupTests(){
-        encounterService = new EncounterService(state,biome);
-    }
-
-    @Test
-    void TestNextEncounter(){
-//        System.out.println("state.getNavigator() = " + state.getNavigator());
-//        state.onStartAdventureCompete(biome);
-//        adventureService.startAdventure();
-    }
+//    @BeforeEach
+//    void SetupTests(){
+//        encounterService = new EncounterService(state,biome);
+//    }
+//
+//    @Test
+//    void TestNextEncounter(){
+////        System.out.println("state.getNavigator() = " + state.getNavigator());
+////        state.onStartAdventureCompete(biome);
+////        adventureService.startAdventure();
+//    }
 }

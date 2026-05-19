@@ -4,6 +4,10 @@ import seng201.team0.services.EncounterService;
 
 import java.util.*;
 
+/**
+ * Creates different encounters.
+ * uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore and fights and rewards respectively
+ */
 public class EncounterGenerator {
     private List<Encounter> encounters;
     private Random rand;
@@ -2428,15 +2432,7 @@ public class EncounterGenerator {
                         "The seal takes him mid-sentence — he is explaining something, " +
                         "which you suspect is a habit he never managed to break — " +
                         "and the chamber seals after him with a sound like an argument " +
-                        "that has finally been resolved. " +
-                        "The plinth is dust. " +
-                        "The shards are gone. " +
-                        "The ring on your finger is just a ring now, " +
-                        "which you discover when you try to take it off and it comes off easily " +
-                        "for the first time since Sera Voss put it there. " +
-                        "You hold it for a moment and then put it in your pocket " +
-                        "because it belonged to six generations of people who carried something heavy " +
-                        "and you are not ready to leave it on the floor of a cellar.",
+                        "that has finally been resolved. ",
                 80, 60, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 45);
 
@@ -2485,15 +2481,7 @@ public class EncounterGenerator {
                         "but his argument had a significant flaw in the section about immediate vicinity " +
                         "and you decided not to engage with the rest of it. " +
                         "The ring and the shard together do what they were made to do. " +
-                        "The chamber does the rest. " +
-                        "Mordecai Vane goes into the stone with the expression of a man " +
-                        "who has just thought of a very good counterargument " +
-                        "and is extremely frustrated by the timing. " +
-                        "Later, walking back through the passage, " +
-                        "one of your party asks what he was trying to correct. " +
-                        "You think about it for a long time. " +
-                        "'I don't know,' you say. " +
-                        "'I stopped listening.'",
+                        "The chamber does the rest. ",
                 80, 40, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 40);
 
@@ -2551,7 +2539,7 @@ public class EncounterGenerator {
         subchoices.add(talkToMordecai);
 
         Choice root = new Choice("The Unmaking of Mordecai Vane", 3, subchoices, encounterDescription, state);
-        return new Encounter(Biome.CITY, 20, "", root);
+        return new Encounter(Biome.CITY, 25, "", root);
     }
 
     public Encounter TheFrozenPass() {
@@ -2573,11 +2561,7 @@ public class EncounterGenerator {
                 "He has a pickaxe across his knees and the expression of a man " +
                 "who has decided to wait for someone else to go first " +
                 "and is entirely comfortable with that decision. " +
-                "'Wyvern,' he says, without looking at you. " +
-                "'Young one. Probably a juvenile, from the breathing. " +
-                "Settled on the path about an hour ago. " +
-                "I've been here two hours. " +
-                "I have food for four days and no pressing appointments.' ";
+                "'Wyvern,' he says, without looking at you.";
 
         // ── FIND ANOTHER WAY AROUND ───────────────────────────────────────────
         ChoiceReward rewardAroundSuccess = new ChoiceReward(
@@ -2914,5 +2898,1391 @@ public class EncounterGenerator {
         Choice root = new Choice("The Scorched Village", 2, subchoices, encounterDescription, state);
         return new Encounter(Biome.MOUNTAINS, 3, "", root);
     }
+
+    public Encounter TheSummitCache() {
+
+        String encounterDescription = "The ridge road is not a road in any sense that would satisfy " +
+                "someone who had not spent time in mountains. " +
+                "It is a series of cairns connected by the idea of intention, " +
+                "ascending northeast along a spine of granite " +
+                "that the wind has been working on for longer than anyone has been counting. " +
+                "Three days of it brings you to a place where the ridge widens " +
+                "into a shelf of rock large enough to be called a plateau " +
+                "if you were being generous and a ledge if you were being accurate. " +
+                "At the back of the shelf, built into the rock face itself, " +
+                "is a structure — not a building exactly, more a negotiation between " +
+                "the existing stone and someone's determination to have walls. " +
+                "It has survived up here for long enough that the stone used to build it " +
+                "and the stone it is built against have developed a similar patina " +
+                "and are becoming difficult to tell apart. " +
+                "The door is iron, set flush, with no handle on the outside " +
+                "and a symbol above the frame that you have seen before " +
+                "on the map from the merchant's satchel: SUMMIT CACHE — DO NOT APPROACH WITHOUT SIGNAL. " +
+                "In front of the door, sitting cross-legged on the stone " +
+                "with the absolute stillness of someone who has been meditating " +
+                "or possibly frozen and you cannot immediately tell which, " +
+                "is the merchant. " +
+                "He opens his eyes when you are six feet away. " +
+                "'You took longer than I expected,' he says. " +
+                "'I've been here four days. " +
+                "I was beginning to think Brynn kept the satchel.'";
+
+        // ── TALK TO THE MERCHANT ──────────────────────────────────────────────
+        ChoiceReward rewardTalkMerchant = new ChoiceReward(
+                "The shape of it", 3, null,
+                "His name is Davin Coyle and he is not a merchant " +
+                        "in the way that Aldous Fenn is not merely a collector " +
+                        "and Sera Voss is not merely a trading family. " +
+                        "He has been coming to this cache for eleven years. " +
+                        "He did not build it — it was here when he found it, " +
+                        "along with a letter inside addressed to whoever found it next, " +
+                        "which was him, which he found unsettling at the time " +
+                        "and has found progressively less unsettling as the years have passed " +
+                        "because he has had time to adjust. " +
+                        "The cache contains records. Not treasure — records. " +
+                        "Eleven years of records that Davin has been adding to " +
+                        "and however many years of records that preceded him, " +
+                        "all of them on the same subject: " +
+                        "the dragon that has been flying this ridge for as long as anyone who left a record " +
+                        "has been leaving records. " +
+                        "His name — the dragon's name, Davin says this with the slight self-consciousness " +
+                        "of a man who is aware how it sounds — is Varath. " +
+                        "He is not a wild creature. He is not a territorial predator. " +
+                        "He is, as best as eleven years of careful observation can establish, " +
+                        "a custodian. " +
+                        "Of what, Davin says, he has spent eleven years trying to determine, " +
+                        "and the most honest answer he can give is: everything above the snowline. " +
+                        "The burning at Ashford was not aggression. " +
+                        "Something moved through the village the night before Varath arrived — " +
+                        "Davin saw it from the ridge, could not identify it, " +
+                        "lost it in the dark below the treeline. " +
+                        "Varath arrived the next morning and landed in the field " +
+                        "and Davin believes, from eleven years of watching, " +
+                        "that he was checking. " +
+                        "That the landing was an inspection, not an attack. " +
+                        "That whatever passed through Ashford in the dark " +
+                        "was what Varath was actually following. " +
+                        "Davin looks at you steadily. " +
+                        "'Something is moving in these mountains,' he says. " +
+                        "'Something that Varath is concerned about. " +
+                        "In eleven years I have never seen him concerned before.' " +
+                        "He opens the iron door with a signal device inside his coat " +
+                        "and takes you into the cache.",
+                30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
+
+        List<Choice> talkSubchoices = new ArrayList<>();
+        talkSubchoices.add(rewardTalkMerchant);
+
+        Choice talkToMerchant = new Choice(
+                "Talk to him", 1,
+                List.of(rewardTalkMerchant),
+                "He has been sitting here for four days waiting for someone. " +
+                        "He clearly has things to say. " +
+                        "You sit down on the cold stone across from him and ask.",
+                state);
+
+        // ── EXAMINE THE CACHE ─────────────────────────────────────────────────
+        ChoiceReward rewardExamineCache = new ChoiceReward(
+                "Eleven years of watching", 3, null,
+                "The interior of the cache is one room, " +
+                        "dry in the way that only very old deliberate construction stays dry, " +
+                        "with shelves on three walls holding bound journals " +
+                        "in two distinct hands — one old, one newer. " +
+                        "The older records go back further than the newer ones can date precisely, " +
+                        "written in a style that places them at least a century past. " +
+                        "The subject is consistent across all of them: " +
+                        "flight patterns, landing sites, behavioural observations, " +
+                        "a cross-referenced index of locations that receives regular attention " +
+                        "and locations that receive irregular attention " +
+                        "and locations that have received attention exactly once " +
+                        "and never again. " +
+                        "The dragon has a name in the older records. Varath. " +
+                        "The older records also contain something the newer ones don't — " +
+                        "a section titled Varath's Purpose, " +
+                        "which is written with the confidence of someone who has spent " +
+                        "considerably longer than eleven years on the question " +
+                        "and arrived at an answer they found alarming enough to record carefully. " +
+                        "The section is three pages. " +
+                        "You read all three. " +
+                        "When you finish, Davin is watching you from the door " +
+                        "with the expression of a man who read the same three pages eleven years ago " +
+                        "and has been living with them since. " +
+                        "'The short version,' he says, " +
+                        "'is that something in these mountains was put here on purpose. " +
+                        "Something old. And Varath has been making sure it stays put.' " +
+                        "He pauses. " +
+                        "'Until recently.'",
+                35, 15, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
+
+        List<Choice> examineSubchoices = new ArrayList<>();
+        examineSubchoices.add(rewardExamineCache);
+
+        Choice examineCache = new Choice(
+                "Ask to see inside the cache", 1,
+                List.of(rewardExamineCache),
+                "The door has no handle on the outside and a warning above the frame. " +
+                        "Davin has a signal device. " +
+                        "You ask him to use it.",
+                state);
+
+        // ── LOOK FOR VARATH ───────────────────────────────────────────────────
+        ChoiceReward rewardVarathSeen = new ChoiceReward(
+                "Seen from a distance", 2, null,
+                "The plateau gives a clear view to the northeast " +
+                        "where the ridge continues toward the high peaks. " +
+                        "You scan for twenty minutes before you find him — " +
+                        "not flying but perched, " +
+                        "on a prominence three peaks distant, " +
+                        "facing southwest, facing you, " +
+                        "absolutely motionless in the way that very large things can be motionless " +
+                        "when they choose to be and the wind does not trouble them. " +
+                        "He is bronze in the mountain light and considerably larger " +
+                        "than the impact marks in the snow prepared you for. " +
+                        "He watches you for a long time. " +
+                        "You watch him back. " +
+                        "After perhaps ten minutes he turns his head northeast " +
+                        "and then back to you, " +
+                        "once, deliberately, " +
+                        "and then lifts from the prominence and is gone " +
+                        "over the ridgeline before you have finished processing " +
+                        "what the gesture looked like. " +
+                        "Davin, beside you, says nothing for a moment. " +
+                        "'He's never done that,' he says eventually. " +
+                        "'In eleven years. He has never acknowledged anyone on this plateau.' " +
+                        "He looks at the ring on your finger. " +
+                        "'What is that?' he says.",
+                20, 10, null, null, state, 14);
+
+        ChoiceReward rewardVarathNotSeen = new ChoiceReward(
+                "The sky stays empty", 2, null,
+                "You watch the ridge for the better part of an hour " +
+                        "and see nothing larger than a hawk. " +
+                        "Davin tells you this is unusual. " +
+                        "In eleven years there has not been a day when Varath " +
+                        "was not visible from the plateau at least once. " +
+                        "Not once, he says, with the emphasis of a man " +
+                        "for whom eleven years of consistent data " +
+                        "makes a single absence feel like a very loud sound. " +
+                        "'He's not gone,' Davin says. " +
+                        "'He doesn't leave. This is his range — all of it, " +
+                        "every peak you can see from here, his. " +
+                        "If he's not visible he's below the ridgeline ' " +
+                        "He pauses. " +
+                        "'He's never below the ridgeline during the day. " +
+                        "Something is happening.'",
+                15, 10, null, null, state, 10);
+
+        Map<Choice, Integer> varathOutcomes = new LinkedHashMap<>();
+        varathOutcomes.put(rewardVarathSeen, 1);
+        varathOutcomes.put(rewardVarathNotSeen, 1);
+
+        Choice lookForVarath = new ChoiceRandom(
+                "Scan the peaks for the dragon", 1,
+                varathOutcomes,
+                "If Varath follows this ridge and Davin has been watching for eleven years " +
+                        "he knows where to look. " +
+                        "You shade your eyes against the mountain light and search the high prominences.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(talkToMerchant);
+        subchoices.add(examineCache);
+        subchoices.add(lookForVarath);
+
+        Choice root = new Choice("The Summit Cache", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.MOUNTAINS, 5, "", root);
+    }
+
+    public Encounter WhatMovesInTheDark() {
+
+        String encounterDescription = "Davin's records give you three locations below the ridgeline " +
+                "where Varath has shown what eleven years of observation " +
+                "have taught Davin to recognise as agitation — " +
+                "circling patterns, lower altitude than usual, " +
+                "the specific wingbeat cadence he documented as alert rather than patrol. " +
+                "The closest is a canyon two hours southwest, " +
+                "where a glacial river has spent several thousand years " +
+                "making a case for itself against the rock " +
+                "and won convincingly. " +
+                "You find the canyon without difficulty. " +
+                "You find what is in the canyon with rather more difficulty " +
+                "because what is in the canyon is doing something to the light. " +
+                "Not darkness — the sun is directly overhead and the canyon walls " +
+                "catch it and hold it the way canyon walls do. " +
+                "Something else. A quality to the air that makes depth perception " +
+                "slightly unreliable and edges slightly imprecise, " +
+                "as though the canyon is being seen through water. " +
+                "At the river's edge, half submerged, " +
+                "is a structure that was not built so much as extruded — " +
+                "black stone pushed up through the riverbed " +
+                "in columns that lean toward each other " +
+                "without quite meeting at the top, " +
+                "and between the columns something moves " +
+                "that is not water and not air and not anything " +
+                "you have an immediate word for. " +
+                "On the near bank, keeping distance from the columns " +
+                "with the specific wariness of creatures that know exactly " +
+                "what they are being wary of, " +
+                "are three figures in travelling clothes " +
+                "who are clearly not travellers. " +
+                "They have the look of people doing a job " +
+                "and the look of people who have realised the job " +
+                "is considerably larger than advertised. " +
+                "One of them sees you. " +
+                "She does not reach for a weapon. " +
+                "She reaches for a notebook.";
+
+        // ── APPROACH THE FIGURES ──────────────────────────────────────────────
+        ChoiceReward rewardApproachTalks = new ChoiceReward(
+                "Scholars, of a kind", 3, null,
+                "The one with the notebook is called Essie. " +
+                        "She introduces the other two as her colleagues " +
+                        "in a way that suggests the word colleagues " +
+                        "is doing significant work. " +
+                        "They are from an institution she names " +
+                        "with the careful neutrality of someone who has learned " +
+                        "that naming it tends to end conversations. " +
+                        "They came to the canyon three days ago following records " +
+                        "that suggested this site had been dormant for two centuries " +
+                        "and was now, as of approximately six weeks ago, not. " +
+                        "The structure in the river — she calls it a seam, " +
+                        "which is a technical term she does not fully explain " +
+                        "but which you understand to mean a place where something " +
+                        "on the other side is pressing against the boundary " +
+                        "between that side and this one. " +
+                        "The boundary is thinning. " +
+                        "Not broken — not yet — but thinning, " +
+                        "which she says with the equanimity of someone " +
+                        "who has decided that professional detachment " +
+                        "is the only available response to this information. " +
+                        "Six weeks ago, she says, is when the records changed. " +
+                        "Six weeks ago is also, she notes, looking at you " +
+                        "with an expression that has more in it than the neutral voice suggests, " +
+                        "when Varath began his altered flight patterns. " +
+                        "He knows. He has always known about the seam — " +
+                        "her institution's older records suggest he is in some sense " +
+                        "responsible for keeping it closed — " +
+                        "and something has changed in the last six weeks " +
+                        "that has him flying lower and slower over this canyon " +
+                        "than he has in any observation her institution has on file. " +
+                        "'Something on the other side is pushing,' she says. " +
+                        "'We don't know what. We don't know why now. " +
+                        "We don't know if Varath can hold it alone.' " +
+                        "She looks at the columns in the river. " +
+                        "The thing between them moves in a way that has no name. " +
+                        "'We were sent to observe,' she says. " +
+                        "'I am beginning to think observation is insufficient.'",
+                30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
+
+        List<Choice> approachSubchoices = new ArrayList<>();
+        approachSubchoices.add(rewardApproachTalks);
+
+        Choice approachFigures = new Choice(
+                "Approach the figures", 1,
+                List.of(rewardApproachTalks),
+                "They are not surprised to see you. " +
+                        "The one with the notebook is already writing something down. " +
+                        "You walk toward them with your hands visible " +
+                        "and your weapons where they are.",
+                state);
+
+        // ── EXAMINE THE STRUCTURE ─────────────────────────────────────────────
+        ChoiceReward rewardExamineSeam = new ChoiceReward(
+                "The seam examined", 2, null,
+                "Closer than is probably wise, " +
+                        "the columns resolve from extruded stone " +
+                        "into something that was never stone in the way stone usually is — " +
+                        "the grain runs wrong, vertically where it should run horizontally, " +
+                        "and the surface is not cold. " +
+                        "It is not warm either. " +
+                        "It is the temperature of a place where temperature " +
+                        "has not been asked to have an opinion. " +
+                        "Between the columns the movement is worse up close — " +
+                        "not threatening, not directed, " +
+                        "but present in the way that pressure is present, " +
+                        "the way a room feels full before you count the people in it. " +
+                        "On the nearest column, at eye level, " +
+                        "scratched into the not-stone with something sharp " +
+                        "and considerable conviction, is a date. " +
+                        "Two hundred and seven years ago. " +
+                        "Beside the date a single word in the old tongue " +
+                        "that you cannot read except that Aldous Fenn " +
+                        "would be able to and that you make a careful copy of " +
+                        "in case you find yourself talking to Aldous Fenn again. " +
+                        "Below the date and the word, " +
+                        "added much more recently — the scratching is pale, not yet weathered — " +
+                        "a second date. " +
+                        "Six weeks ago. " +
+                        "No word this time. Just the date " +
+                        "and three vertical lines that might be a tally " +
+                        "or might be something else " +
+                        "and you stand in the distorted light of the canyon " +
+                        "and look at the gap between the two dates " +
+                        "and feel the weight of two hundred years of something " +
+                        "that has been sitting very still and is now, apparently, not.",
+                25, 15, null, null, state, 14);
+
+        ChoiceReward rewardExaminePulls = new ChoiceReward(
+                "It noticed you", 0, null,"You get within four feet of the nearest column " +
+                        "before the ring on your finger goes cold. " +
+                        "Not cool — cold, the cold of the bronze disc from Ashford field, " +
+                        "the cold of the shard from the Ardenne family, " +
+                        "the specific cold of old things recognising other old things " +
+                        "across a distance that is not entirely physical. " +
+                        "The movement between the columns changes. " +
+                        "It orients. " +
+                        "You cannot see eyes but you understand that you are being looked at " +
+                        "from a direction that does not correspond to any of the cardinal points " +
+                        "you have navigational confidence in. " +
+                        "You step back. " +
+                        "The movement follows your step, tracking, " +
+                        "and then — after a moment that stretches — " +
+                        "loses interest, or decides against, " +
+                        "or makes a choice you cannot interpret, " +
+                        "and returns to its previous undirected state. " +
+                        "Essie, from the bank behind you, says: " +
+                        "'Don't do that again.' " +
+                        "'What happened?' you ask. " +
+                        "'It looked at you,' she says. " +
+                        "'They don't usually look.'",
+                20, 10, null, null, state, 12);
+
+        Map<Choice, Integer> examineOutcomes = new LinkedHashMap<>();
+        examineOutcomes.put(rewardExamineSeam, 1);
+        examineOutcomes.put(rewardExaminePulls, 1);
+
+        Choice examineStructure = new ChoiceRandom(
+                "Examine the structure", 1,
+                examineOutcomes,
+                "The columns are wrong in ways you want to understand better. " +
+                        "You move toward the river bank for a closer look. " +
+                        "Essie says something behind you that might be a warning " +
+                        "or might be a note she is dictating to herself. " +
+                        "Possibly both.",
+                state);
+
+        // ── WATCH THE RIDGELINE ───────────────────────────────────────────────
+        ChoiceReward rewardVarathComes = new ChoiceReward(
+                "He came to look at you", 0, null,
+                "You have been watching the ridgeline for twenty minutes " +
+                        "when Varath comes over it. " +
+                        "Not patrolling — descending, " +
+                        "which Davin's records establish he does not do in daylight " +
+                        "except in the three locations of observed agitation, " +
+                        "of which this is one. " +
+                        "He circles the canyon once at low altitude, " +
+                        "the wingbeat cadence Davin documented as alert, " +
+                        "and then he sees you. " +
+                        "The circle tightens. " +
+                        "He is very large at low altitude. " +
+                        "The three scholars have stopped moving entirely " +
+                        "with the practiced stillness of people who have been in this situation before " +
+                        "and have learned that stillness is the correct response. " +
+                        "You stay still. " +
+                        "Varath completes one more circle and then does something " +
+                        "that none of Davin's records document: " +
+                        "he lands. " +
+                        "Not on the canyon floor — on the ridgeline opposite, " +
+                        "at the canyon's edge, close enough that the wind off his wings " +
+                        "arrives at you two seconds after he folds them. " +
+                        "He looks at the seam. " +
+                        "He looks at the scholars. " +
+                        "He looks at you. " +
+                        "At the ring on your finger. " +
+                        "He looks at the ring for a long time. " +
+                        "Then he looks at the seam again " +
+                        "and makes a sound you feel in your back teeth " +
+                        "and lifts back over the ridgeline and is gone. " +
+                        "Essie has filled four pages of her notebook. " +
+                        "'He's never landed,' she says. " +
+                        "'In any record we have. " +
+                        "He has never landed near a person.' " +
+                        "She looks at your ring again. " +
+                        "'What is that?'",
+                30, 20, null,
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
+
+        ChoiceReward rewardVarathPatrols = new ChoiceReward(
+                "The patrol noted", 2, null,
+                "Varath crosses the canyon twice while you watch — " +
+                        "high, fast, the alert cadence Davin documented, " +
+                        "not descending, not circling, passing through " +
+                        "with the specific efficiency of something " +
+                        "that is checking many locations in a limited time. " +
+                        "On his second pass he tilts slightly — " +
+                        "not a banking turn, something else, " +
+                        "a fractional reorientation toward the canyon floor " +
+                        "that lasts less than a second " +
+                        "and in which you are reasonably certain " +
+                        "he has registered your presence, assessed it, " +
+                        "and filed it somewhere in whatever passes for memory " +
+                        "in a creature that has been flying this ridge " +
+                        "for longer than your civilisation has been writing things down. " +
+                        "Then he is over the far ridgeline and gone. " +
+                        "Essie has written two pages. " +
+                        "'He's moving faster than usual,' she says. " +
+                        "'He's covering more ground per hour than any recorded observation. " +
+                        "Something is making him hurry.'",
+                20, 10, null, null, state, 14);
+
+        Map<Choice, Integer> watchOutcomes = new LinkedHashMap<>();
+        watchOutcomes.put(rewardVarathComes, 1);
+        watchOutcomes.put(rewardVarathPatrols, 2);
+
+        Choice watchRidgeline = new ChoiceRandom(
+                "Watch the ridgeline for Varath", 1,
+                watchOutcomes,
+                "If Varath is agitated about this canyon " +
+                        "he will come back to it. " +
+                        "You find a position with clear sightlines to the ridgeline above " +
+                        "and wait.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(approachFigures);
+        subchoices.add(examineStructure);
+        subchoices.add(watchRidgeline);
+
+        Choice root = new Choice("What Moves in the Dark", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.MOUNTAINS, 10, "", root);
+    }
+
+    public Encounter TheBreachingPoint() {
+
+        String encounterDescription = "Essie's second location is a day north — " +
+                "a collapsed monastery on a shelf of rock " +
+                "that someone chose for the view and the defensibility " +
+                "and got neither when the mountain disagreed with the foundations. " +
+                "The collapse is old but the activity around it is not. " +
+                "Fresh tracks in the snow, multiple sets, " +
+                "moving with purpose toward the ruins rather than away from them. " +
+                "Inside the collapsed nave, where the roof has become the floor " +
+                "and the floor has become somewhere else, " +
+                "the same distorted quality of light as the canyon, " +
+                "but worse here — concentrated, " +
+                "the air thick with it the way air gets thick before a storm " +
+                "except the pressure is coming from the wrong direction. " +
+                "The seam here is not in water. " +
+                "It is in the altar stone, " +
+                "a crack running its full length that pulses " +
+                "with something that is almost light " +
+                "the way something almost dead is almost alive. " +
+                "Around the altar, working with the focused efficiency " +
+                "of people on a schedule, " +
+                "are six cultists and two skeletal forms " +
+                "that are not moving the way things move " +
+                "when they are moved by muscle and bone. " +
+                "They have not seen you yet. " +
+                "The altar crack widens slightly as you watch. " +
+                "Then widens again.";
+
+        // ── HIT THEM FAST ─────────────────────────────────────────────────────
+        ChoiceReward rewardHitFast = new ChoiceReward(
+                "Ritual interrupted", 0, null,
+                "Fast enough that two of them don't have time to turn around. " +
+                        "The skeletons are the priority and you make them the priority. " +
+                        "The cultists scatter when the skeletons fall — " +
+                        "most of them, anyway. " +
+                        "The two who don't scatter are the two who matter. " +
+                        "When it is over the altar crack has stopped widening. " +
+                        "It has not closed. " +
+                        "But it has stopped. " +
+                        "In the snow outside, arriving at speed from the northeast, " +
+                        "Varath clears the ridgeline and circles once and sees " +
+                        "that the situation has been handled " +
+                        "and climbs back without landing. " +
+                        "Almost without landing. " +
+                        "He drops low enough that you could have touched him " +
+                        "if you'd had a ladder " +
+                        "and something falls from his foreleg into the snow beside you. " +
+                        "A scale, bronze, the size of your palm, " +
+                        "warm even in the mountain air. " +
+                        "Deliberately dropped. " +
+                        "Essie, who arrived twelve minutes after the fight ended, " +
+                        "stares at it for a long time. " +
+                        "'In forty years of records,' she says, " +
+                        "'he has never given anything to anyone.'",
+                55, 35, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 22);
+
+        List<Creature> monstersHitFast = new ArrayList<>();
+        monstersHitFast.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersHitFast.addAll(MonsterGenerator.BANDIT.getMonster(3));
+        monstersHitFast.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
+
+        Choice hitFastFight = new ChoiceFight(
+                "Strike before they know you are there", 2, null,
+                "You have surprise and you use it immediately. " +
+                        "No discussion, no assessment, no hesitation. " +
+                        "The altar crack just widened twice.",
+                3, monstersHitFast, encounterService, rewardHitFast, state);
+
+        List<Choice> hitFastSubchoices = new ArrayList<>();
+        hitFastSubchoices.add(hitFastFight);
+
+        Choice hitThemFast = new Choice(
+                "Hit them fast", 1,
+                hitFastSubchoices,
+                "Whatever they are doing to the altar they are doing quickly. " +
+                        "You do not have time to be careful.",
+                state);
+
+        // ── ASSESS FIRST ──────────────────────────────────────────────────────
+        ChoiceReward rewardAssessGood = new ChoiceReward(
+                "Better footing, harder fight", 0, null,
+                "Three minutes of watching tells you where the dangerous ones are " +
+                        "and what the skeletons are guarding " +
+                        "and which cultists have weapons and which are just present. " +
+                        "You go in with that information and it helps. " +
+                        "It does not help as much as you hoped " +
+                        "because in the three minutes of watching " +
+                        "the altar crack widened four more times " +
+                        "and whatever is on the other side of it " +
+                        "is considerably more present in the room by the time you engage. " +
+                        "The fight is harder than the fast approach would have been " +
+                        "but you are standing at the end of it " +
+                        "and the crack has stopped moving " +
+                        "and that is the correct outcome. " +
+                        "Essie finds you in the ruins afterward. " +
+                        "She looks at the altar and writes three pages without speaking.",
+                40, 25, List.of(itemGenerator.generatePotionItem()),
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 18);
+
+        ChoiceReward rewardAssessBad = new ChoiceReward(
+                "They spotted you watching", 0, null,
+                "One of them turns at the wrong moment " +
+                        "and the shout goes up before you are ready. " +
+                        "You lose the surprise and gain a fight " +
+                        "on their terms in a room where the air " +
+                        "is getting thicker by the minute. " +
+                        "You win it. Not elegantly. " +
+                        "The crack in the altar is narrower when you finish " +
+                        "than when you started, which you choose to interpret as progress.",
+                30, 15, List.of(itemGenerator.generatePotionItem()), null, state, 14);
+
+        List<Creature> monstersAssess = new ArrayList<>();
+        monstersAssess.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersAssess.addAll(MonsterGenerator.DARK_MAGE.getMonster(1));
+        monstersAssess.addAll(MonsterGenerator.BANDIT.getMonster(3));
+        monstersAssess.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
+
+        Choice assessFight = new ChoiceFight(
+                "Go in with what you know", 1, null,
+                "Three minutes of watching, then you move. " +
+                        "The crack widens twice more while you wait. " +
+                        "You stop waiting.",
+                1, monstersAssess, encounterService, rewardAssessGood, state);
+
+        Choice assessFightBad = new ChoiceFight(
+                "Caught watching", 0, null,
+                "One of them turns. The shout goes up. " +
+                        "You go in without the advantage you were building.",
+                0, monstersAssess, encounterService, rewardAssessBad, state);
+
+        Map<Choice, Integer> assessOutcomes = new LinkedHashMap<>();
+        assessOutcomes.put(assessFight, 2);
+        assessOutcomes.put(assessFightBad, 1);
+
+        Choice assessFirst = new ChoiceRandom(
+                "Assess before engaging", 1,
+                assessOutcomes,
+                "Fast is good. Informed is better. " +
+                        "You watch for three minutes and work out the room.",
+                state);
+
+        // ── COLLAPSE THE ENTRANCE ─────────────────────────────────────────────
+        ChoiceReward rewardCollapseSuccess = new ChoiceReward(
+                "Contained", 0, null,
+                "The keystone you identified takes three strikes " +
+                        "and brings down enough of the remaining arch " +
+                        "to seal the nave entrance completely. " +
+                        "From inside: shouting, then the sounds of the fight you " +
+                        "would have been in, happening to someone else, " +
+                        "which is a strange thing to listen to. " +
+                        "Then the sounds of something else entirely, " +
+                        "something that does not shout, " +
+                        "that comes through the stone itself as vibration " +
+                        "rather than sound, " +
+                        "and then silence. " +
+                        "The crack in the altar, visible through a gap in the rubble, " +
+                        "has closed. Fully closed. " +
+                        "You don't know exactly what happened in there. " +
+                        "You make a professional decision not to find out. " +
+                        "Essie, when she arrives, spends forty minutes " +
+                        "trying to get you to go in through the gap. " +
+                        "You decline. " +
+                        "She writes six pages about the outside of the rubble instead, " +
+                        "with the focused energy of someone redirecting frustration.",
+                45, 30, null,
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
+
+        ChoiceReward rewardCollapseFail = new ChoiceReward(
+                "The wrong stone", 0, null,
+                "The wrong section comes down " +
+                        "and instead of sealing the entrance " +
+                        "you have opened a second one " +
+                        "and the cultists know exactly where you are now. " +
+                        "You fight them in the open, in the snow, " +
+                        "which is worse for everyone " +
+                        "but slightly less worse for you " +
+                        "than it is for them. " +
+                        "The altar crack closes on its own " +
+                        "sometime during the fight, " +
+                        "which you notice afterward " +
+                        "and cannot explain.",
+                30, 15, List.of(itemGenerator.generatePotionItem()), null, state, 12);
+
+        List<Creature> monstersCollapse = new ArrayList<>();
+        monstersCollapse.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersCollapse.addAll(MonsterGenerator.BANDIT.getMonster(3));
+        monstersCollapse.add(MonsterGenerator.DARK_MAGE.getMonster());
+
+        Choice collapseFight = new ChoiceFight(
+                "Wrong stone — they found you", 0, null,
+                "The wrong section gives way " +
+                        "and the cultists come through the new gap " +
+                        "before the dust settles.",
+                0, monstersCollapse, encounterService, rewardCollapseFail, state);
+
+        Map<Choice, Integer> collapseOutcomes = new LinkedHashMap<>();
+        collapseOutcomes.put(rewardCollapseSuccess, 1);
+        collapseOutcomes.put(collapseFight, 2);
+
+        Choice collapseEntrance = new ChoiceRandom(
+                "Collapse the entrance", 1,
+                collapseOutcomes,
+                "The monastery is already mostly collapsed. " +
+                        "The nave entrance is held up by one questionable arch. " +
+                        "You find the keystone and consider the odds.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(hitThemFast);
+        subchoices.add(assessFirst);
+        subchoices.add(collapseEntrance);
+
+        Choice root = new Choice("The Breaching Point", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.MOUNTAINS, 15, "", root);
+    }
+
+    public Encounter VarathTheAncient() {
+
+        String encounterDescription = "The third location in Davin's records is the highest — " +
+                "a peak that does not have a name in any map you have found " +
+                "because the people who might have named it " +
+                "did not go there and had the sense not to. " +
+                "The path up is not a path. " +
+                "It is a series of decisions, each one worse than the last, " +
+                "about which piece of near-vertical rock to trust with your weight. " +
+                "You make it to the summit in half a day " +
+                "and find that the summit is not a summit " +
+                "but a caldera, long cold, " +
+                "a bowl of black rock two hundred feet across " +
+                "with the specific stillness of a place " +
+                "where something significant has been decided before " +
+                "and is about to be decided again. " +
+                "At the centre of the caldera the seam is not a crack in stone " +
+                "or a shimmer between columns. " +
+                "It is a door. " +
+                "Vertical, freestanding, made of the same not-stone as the canyon columns, " +
+                "twelve feet tall and currently open " +
+                "in the sense that what should be the other side of it " +
+                "is not the caldera continuing. " +
+                "Through it: a colour that has no name and a pressure " +
+                "that arrives at your eyes before your brain has time to object. " +
+                "Varath is already here. " +
+                "He is not patrolling. He is not circling. " +
+                "He is standing between you and the door " +
+                "with the stillness of something that has made a decision " +
+                "and is waiting for the last piece of it to arrive. " +
+                "He looks at you. " +
+                "At the ring. " +
+                "At the scale you carry that he dropped into the snow two days ago. " +
+                "When he speaks it is not a sound that was designed " +
+                "for the equipment you are using to hear it. " +
+                "It arrives as meaning rather than language. " +
+                "'You found the seams,' he says, or means, or conveys. " +
+                "'You stopped two of them. " +
+                "I could not stop the third alone. " +
+                "I have been alone here for a very long time. " +
+                "The ring means you were sent.' " +
+                "A pause in which geological time is implied. " +
+                "'I did not expect them to send anyone. " +
+                "I had stopped expecting. " +
+                "You should know that what comes through that door " +
+                "cannot be killed in the way you are accustomed to killing things. " +
+                "It can be pushed back. " +
+                "I can close the door. " +
+                "But I cannot do both at once." +
+                "I need the door held while I close it. " +
+                "That is what the ring was made for.' " +
+                "He looks at the door. Something on the other side of it " +
+                "becomes aware of the conversation and begins to press. " +
+                "'It knows we are here,' Varath says. " +
+                "'It is coming now. " +
+                "Tell me what you choose.'";
+
+        // ── HOLD THE DOOR ─────────────────────────────────────────────────────
+        ChoiceReward rewardHoldDoor = new ChoiceReward(
+                "The door closed", 0, null,
+                "You take the ring from your finger and hold it toward the door " +
+                        "the way you held the fourth shard toward the plinth in the chamber under the city, " +
+                        "trusting that something made for a purpose knows its purpose " +
+                        "better than you know it. " +
+                        "The ring knows. " +
+                        "What comes through the door is not one thing " +
+                        "but a pressure that takes shapes at the boundary — " +
+                        "the shapes of things that have been pressing against the seam " +
+                        "from the other side for six weeks " +
+                        "and have had time to learn what the boundary expects to see. " +
+                        "You fight the shapes. " +
+                        "Behind you Varath works at the door with his whole self, " +
+                        "not just his body — something that has no name for what it is doing " +
+                        "but that makes the caldera rock hum at a frequency " +
+                        "you feel in your back teeth and your oldest memories. " +
+                        "The shapes are not solid in the way the things you have fought before are solid " +
+                        "but the ring makes the difference — " +
+                        "where you touch them with the hand that carries it " +
+                        "they fray at the edges and lose coherence " +
+                        "and what was almost a wyvern or almost a skeleton warrior " +
+                        "becomes almost nothing. " +
+                        "You hold the line. " +
+                        "It takes longer than it should and shorter than you feared. " +
+                        "The door closes. " +
+                        "Not loudly — it closes the way a very old argument resolves, " +
+                        "quietly, completely, " +
+                        "with the specific finality of something that will not need " +
+                        "to be reopened. " +
+                        "The not-stone crumbles. " +
+                        "The caldera is just a caldera. " +
+                        "Varath folds his wings and is still for a long time. " +
+                        "When he speaks again the meaning that arrives is quieter. " +
+                        "'It is done,' he says. " +
+                        "'I have been here two hundred and twelve years. " +
+                        "I did not know it would end. " +
+                        "I had stopped thinking of it as something that could end.' " +
+                        "He looks at the ring on your finger, which is warm now, and still. " +
+                        "'Keep it,' he says. " +
+                        "'It was always meant to end with someone keeping it. " +
+                        "I was just not sure anyone would come.' " +
+                        "He lifts from the caldera without ceremony. " +
+                        "You watch him go northeast, " +
+                        "high and easy in a way you have not seen in Davin's records " +
+                        "or Essie's observations, " +
+                        "flying the way something flies when it has put something down " +
+                        "that it has been carrying for a very long time.",
+                100, 80, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 3), state, 50);
+
+        List<Creature> monstersHoldDoor = new ArrayList<>();
+        monstersHoldDoor.add(MonsterGenerator.ANCIENT_DRAGON.getMonster());
+        monstersHoldDoor.addAll(MonsterGenerator.WYVERN.getMonster(2));
+        monstersHoldDoor.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(3));
+        monstersHoldDoor.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
+
+        Choice holdDoorFight = new ChoiceFight(
+                "Hold the line at the door", 3, null,
+                "You take position between the door and the caldera " +
+                        "and hold the ring toward what comes through. " +
+                        "Varath moves to the door itself. " +
+                        "Whatever comes through comes as shapes, " +
+                        "and the shapes are things you have fought before " +
+                        "but wrong, boundary-learned, almost-versions " +
+                        "of what the seam has seen you face.",
+                2, monstersHoldDoor, encounterService, rewardHoldDoor, state);
+
+        List<Choice> holdSubchoices = new ArrayList<>();
+        holdSubchoices.add(holdDoorFight);
+
+        Choice holdTheDoor = new Choice(
+                "Hold the door while Varath closes it", 1,
+                holdSubchoices,
+                "The ring was made for this. " +
+                        "Varath says so and the ring, warm on your finger, " +
+                        "does not disagree. " +
+                        "You take your position.",
+                state);
+
+        // ── FIGHT THROUGH THE DOOR ────────────────────────────────────────────
+        ChoiceReward rewardFightThrough = new ChoiceReward(
+                "The other side survived", 0, null,
+                "The other side of the door is a place " +
+                        "where the colour has no name and the ground " +
+                        "is a concept rather than a fact " +
+                        "and the things that have been pressing against the seam " +
+                        "are considerably more themselves here " +
+                        "than they were as shapes at the boundary. " +
+                        "You fight in a place where the rules " +
+                        "you have been using to navigate reality " +
+                        "are present but advisory. " +
+                        "The ring is the difference. " +
+                        "On this side of the door it does not merely help — " +
+                        "it insists, it clarifies, it makes the not-solid solid enough " +
+                        "for the purposes of hitting it. " +
+                        "You push them back. " +
+                        "All of them, whatever they are, " +
+                        "back from the boundary far enough " +
+                        "that when Varath closes the door from his side " +
+                        "there is nothing close enough to stop it closing. " +
+                        "Getting back to your side involves a moment you do not discuss afterward. " +
+                        "The caldera is cold and real and extremely welcome. " +
+                        "Varath looks at you with an expression that " +
+                        "a face not built for expressions still somehow conveys clearly: " +
+                        "he did not expect that to work. " +
+                        "'Unconventional,' he says. " +
+                        "'Effective. You are either very brave or very unclear " +
+                        "on what was on the other side of that door.' " +
+                        "A pause. " +
+                        "'Both, perhaps. Both is fine.'",
+                80, 60, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 45);
+
+        List<Creature> monstersFightThrough = new ArrayList<>();
+        monstersFightThrough.add(MonsterGenerator.ANCIENT_DRAGON.getMonster());
+        monstersFightThrough.addAll(MonsterGenerator.WYVERN.getMonster(2));
+        monstersFightThrough.addAll(MonsterGenerator.BONE_COLOSSUS.getMonster(2));
+        monstersFightThrough.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
+        monstersFightThrough.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
+
+        Choice fightThroughFight = new ChoiceFight(
+                "Fight through to the other side", 3, null,
+                "Varath said push back. " +
+                        "You interpret this liberally. " +
+                        "You go through the door.",
+                0, monstersFightThrough, encounterService, rewardFightThrough, state);
+
+        List<Choice> throughSubchoices = new ArrayList<>();
+        throughSubchoices.add(fightThroughFight);
+
+        Choice fightThrough = new Choice(
+                "Go through the door", 1,
+                throughSubchoices,
+                "Varath said he cannot hold and close at the same time. " +
+                        "You offer to hold it from the other side. " +
+                        "The pause before he responds contains multitudes.",
+                state);
+
+        // ── GIVE VARATH THE RING ──────────────────────────────────────────────
+        ChoiceReward rewardGiveRing = new ChoiceReward(
+                "The gift understood", 0, null,
+                "Varath is still for a long time after you offer it. " +
+                        "Long enough that the door pulses twice " +
+                        "and something on the other side makes a sound " +
+                        "that arrives as pressure rather than noise. " +
+                        "'It was not made for me,' he says. " +
+                        "'It was made for a reader of the old tongue " +
+                        "who could stand at a boundary and hold it. " +
+                        "I am not those things.' " +
+                        "Another pause. " +
+                        "The door pulses again. " +
+                        "'But I have been here two hundred and twelve years,' he says, " +
+                        "'and I know this boundary better than the ring does. " +
+                        "Perhaps that is sufficient.' " +
+                        "He takes it. Not with his foot — " +
+                        "he lowers his head and you place it between two scales " +
+                        "just behind his eye where it sits and then " +
+                        "where it does not sit because it is simply part of him, " +
+                        "absorbed, integrated, accepted by something that has been " +
+                        "waiting long enough to have opinions about what it needs. " +
+                        "He turns to the door. " +
+                        "What happens next is between Varath and the door " +
+                        "and you are not equipped to follow all of it " +
+                        "but the shapes that come through are fewer " +
+                        "and slower and less coherent " +
+                        "and you fight what reaches you " +
+                        "while something vast and bronze and two centuries patient " +
+                        "does what it was always going to do, " +
+                        "better now, finally, with the last piece of what it needed. " +
+                        "The door closes. " +
+                        "Varath stands in the caldera breathing " +
+                        "in a way he was not breathing before — " +
+                        "slower, deeper, the breathing of something that has set something down. " +
+                        "'Thank you,' he says. " +
+                        "Two words that arrive as meaning " +
+                        "and carry two hundred and twelve years of weight. " +
+                        "'The ring is mine now. " +
+                        "I will keep it better than I kept the door.' " +
+                        "He looks at you steadily. " +
+                        "'Come back to this mountain when you need something. " +
+                        "I will be here. " +
+                        "That, I can promise.'",
+                90, 70, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 3), state, 48);
+
+        List<Creature> monstersGiveRing = new ArrayList<>();
+        monstersGiveRing.add(MonsterGenerator.ANCIENT_DRAGON.getMonster());
+        monstersGiveRing.addAll(MonsterGenerator.WYVERN.getMonster(2));
+        monstersGiveRing.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersGiveRing.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
+        monstersGiveRing.add(MonsterGenerator.DARK_MAGE.getMonster());
+
+        Choice giveRingFight = new ChoiceFight(
+                "Fight what comes through", 2, null,
+                "While Varath works at the door with the ring " +
+                        "you fight what the door lets through in the meantime. " +
+                        "Fewer than the hold branch. " +
+                        "Not none.",
+                1, monstersGiveRing, encounterService, rewardGiveRing, state);
+
+        List<Choice> ringSubchoices = new ArrayList<>();
+        ringSubchoices.add(giveRingFight);
+
+        Choice giveVarathRing = new Choice(
+                "Give Varath the ring", 1,
+                ringSubchoices,
+                "He said the ring was made for someone who could stand at a boundary. " +
+                        "He has been standing at this boundary for two hundred and twelve years. " +
+                        "You take it from your finger and hold it out.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(holdTheDoor);
+        subchoices.add(fightThrough);
+        subchoices.add(giveVarathRing);
+
+        Choice root = new Choice("Varath the Ancient", 3, subchoices, encounterDescription, state);
+        return new Encounter(Biome.MOUNTAINS, 25, "", root);
+    }
+
+    public Encounter TheBoneColossus() {
+
+        String encounterDescription = "The village of Crestfall has a problem — something has been pulling " +
+                "the dead from the cemetery at the hill's edge, and last night it stopped " +
+                "pulling the dead and started pulling the living, " +
+                "and this morning a farmer found the source: a Bone Colossus, " +
+                "still assembling itself in the quarry two miles north, " +
+                "surrounded by the lesser dead it has been using as raw material, " +
+                "not yet complete, not yet fully aware, " +
+                "which is the best window anyone is going to get.";
+
+        // ── HIT IT NOW ────────────────────────────────────────────────────────
+        ChoiceReward rewardHitNow = new ChoiceReward(
+                "Unfinished and unfinished", 0, null,
+                "It is not complete and it fights like it knows this — " +
+                        "faster than something its size should move, " +
+                        "compensating for the gaps in its construction with aggression. " +
+                        "You take it apart before it can finish taking itself together. " +
+                        "The quarry is quiet afterward except for the wind " +
+                        "and the sound of the village beginning to understand it survived.",
+                55, 30, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
+
+        List<Creature> monstersHitNow = new ArrayList<>();
+        monstersHitNow.add(MonsterGenerator.BONE_COLOSSUS.getMonster());
+        monstersHitNow.addAll(MonsterGenerator.ZOMBIE.getMonster(3));
+        monstersHitNow.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+
+        Choice hitNowFight = new ChoiceFight(
+                "Strike immediately", 3, null,
+                "Incomplete is the best it is going to be. You go in now.",
+                3, monstersHitNow, encounterService, rewardHitNow, state);
+
+        List<Choice> hitNowSubchoices = new ArrayList<>();
+        hitNowSubchoices.add(hitNowFight);
+
+        Choice hitItNow = new Choice(
+                "Hit it while it is unfinished", 1,
+                hitNowSubchoices,
+                "Every minute in that quarry it gets harder to kill. " +
+                        "You have the window. You use it.",
+                state);
+
+        // ── COLLAPSE THE QUARRY ───────────────────────────────────────────────
+        ChoiceReward rewardCollapseSuccess = new ChoiceReward(
+                "Buried", 0, null,
+                "The upper seam comes down exactly where you needed it to. " +
+                        "The Colossus disappears under several tons of limestone " +
+                        "and the lesser dead stop moving the moment it does. " +
+                        "The village will have a new quarry problem and an old cemetery problem " +
+                        "but it will not have a Bone Colossus problem, " +
+                        "which is the one that was going to kill everyone.",
+                40, 20, null,
+                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
+
+        ChoiceReward rewardCollapseFail = new ChoiceReward(
+                "Wrong seam", 0, null,
+                "The wrong section comes down and the Colossus walks out of the dust " +
+                        "more complete than it was before, which was not the plan. " +
+                        "You fight it in the open with no high ground and no cover " +
+                        "and the distinct awareness that patience would have served you better.",
+                35, 15, List.of(itemGenerator.generatePotionItem()), null, state, 12);
+
+        List<Creature> monstersCollapse = new ArrayList<>();
+        monstersCollapse.add(MonsterGenerator.BONE_COLOSSUS.getMonster());
+        monstersCollapse.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(3));
+        monstersCollapse.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
+
+        Choice collapseFight = new ChoiceFight(
+                "Fight it in the open", 0, null,
+                "The wrong section came down and now it is out in the open and angry. " +
+                        "You fight it on bad ground with no advantage.",
+                0, monstersCollapse, encounterService, rewardCollapseFail, state);
+
+        Map<Choice, Integer> collapseOutcomes = new LinkedHashMap<>();
+        collapseOutcomes.put(rewardCollapseSuccess, 1);
+        collapseOutcomes.put(collapseFight, 2);
+
+        Choice collapseQuarry = new ChoiceRandom(
+                "Collapse the quarry walls onto it", 1,
+                collapseOutcomes,
+                "The quarry seams are old and badly maintained. " +
+                        "The right strike in the right place brings it all down. " +
+                        "Probably.",
+                state);
+
+        // ── LET IT FINISH AND FIGHT IT COMPLETE ───────────────────────────────
+        ChoiceReward rewardWaitFight = new ChoiceReward(
+                "Harder but possible", 0, null,
+                "Complete, it is the most dangerous thing you have fought in a quarry. " +
+                        "Also the only thing you have fought in a quarry. " +
+                        "You use the terrain, the levels, the machinery, " +
+                        "every piece of quarry infrastructure that a Bone Colossus is too large to ignore. " +
+                        "When it falls the impact cracks the quarry floor " +
+                        "and the lesser dead collapse with it " +
+                        "and the silence that follows is the loudest thing " +
+                        "you have heard all week.",
+                65, 40, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 24);
+
+        List<Creature> monstersWait = new ArrayList<>();
+        monstersWait.add(MonsterGenerator.BONE_COLOSSUS.getMonster());
+        monstersWait.addAll(MonsterGenerator.ZOMBIE.getMonster(3));
+        monstersWait.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
+        monstersWait.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
+
+        Choice waitFight = new ChoiceFight(
+                "Fight the completed Colossus", 1, null,
+                "Complete is harder. Complete is also cornered. " +
+                        "You let it finish and then you use the quarry against it.",
+                1, monstersWait, encounterService, rewardWaitFight, state);
+
+        List<Choice> waitSubchoices = new ArrayList<>();
+        waitSubchoices.add(waitFight);
+
+        Choice waitAndFight = new Choice(
+                "Let it complete and fight it properly", 1,
+                waitSubchoices,
+                "Incomplete things fight desperately. " +
+                        "Complete things fight predictably. " +
+                        "You wait, you watch, you learn its patterns, " +
+                        "and then you fight it on your terms.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(hitItNow);
+        subchoices.add(collapseQuarry);
+        subchoices.add(waitAndFight);
+
+        Choice root = new Choice("The Bone Colossus", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.MOUNTAINS, 15, "", root);
+    }
+
+    public Encounter TheWerewolfQuarter() {
+
+        String encounterDescription = "Three disappearances in the tanners' quarter in five days, " +
+                "all at night, all within two streets of each other, " +
+                "and this morning a city watchman found claw marks " +
+                "on a cobblestone wall twelve feet up " +
+                "that were not there at his previous patrol. " +
+                "The quarter is quiet in the way that quarters get quiet " +
+                "when the people in them have started locking their doors before sunset " +
+                "and not asking questions about the scratching sounds.";
+
+        // ── PATROL THE QUARTER AT NIGHT ───────────────────────────────────────
+        ChoiceReward rewardPatrolFinds = new ChoiceReward(
+                "Found them", 0, null,
+                "Three hours into the patrol they find you first, " +
+                        "which is the nature of hunting things that hunt better than you do. " +
+                        "Two of them, working together, coordinated in the way that suggests " +
+                        "they have been in this city long enough to learn its rooftops. " +
+                        "You fight them in the narrow street with the cobblestones " +
+                        "and the locked doors and the distinct awareness " +
+                        "that nobody behind those doors is coming to help.",
+                60, 30, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 22);
+
+        ChoiceReward rewardPatrolNothing = new ChoiceReward(
+                "A quiet night", 2, null,
+                "Nothing moves that shouldn't. " +
+                        "Dawn comes and the quarter is intact " +
+                        "and you have learned the rooftop layout " +
+                        "and found three positions that would suit something " +
+                        "that wanted to watch without being watched. " +
+                        "Fresh scratches on a drainpipe. They were here. Earlier.",
+                15, 10, null, null, state, 6);
+
+        List<Creature> monstersPatrol = new ArrayList<>();
+        monstersPatrol.addAll(MonsterGenerator.WEREWOLF.getMonster(2));
+        monstersPatrol.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+
+        Choice patrolFight = new ChoiceFight(
+                "They found you first", 0, null,
+                "Something drops from the rooftop ahead. " +
+                        "Something else drops from behind.",
+                0, monstersPatrol, encounterService, rewardPatrolFinds, state);
+
+        Map<Choice, Integer> patrolOutcomes = new LinkedHashMap<>();
+        patrolOutcomes.put(patrolFight, 2);
+        patrolOutcomes.put(rewardPatrolNothing, 1);
+
+        Choice patrolAtNight = new ChoiceRandom(
+                "Patrol the quarter at night", 1,
+                patrolOutcomes,
+                "If it hunts at night you hunt at night. " +
+                        "You split into pairs and take the streets.",
+                state);
+
+        // ── FIND THE DEN ──────────────────────────────────────────────────────
+        ChoiceReward rewardDenFound = new ChoiceReward(
+                "The den cleared", 0, null,
+                "The tannery basement has been occupied for at least a week — " +
+                        "the signs are unmistakeable to anyone who has tracked large predators. " +
+                        "They are home. " +
+                        "The fight is in close quarters with low ceilings " +
+                        "and the distinct disadvantage of having found something " +
+                        "in the place it feels safest.",
+                65, 35, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 26);
+
+        List<Creature> monstersDen = new ArrayList<>();
+        monstersDen.addAll(MonsterGenerator.WEREWOLF.getMonster(3));
+        monstersDen.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+
+        Choice denFight = new ChoiceFight(
+                "Clear the den", 2, null,
+                "Five of them in a basement built for barrels not battles. " +
+                        "You go in anyway.",
+                0, monstersDen, encounterService, rewardDenFound, state);
+
+        ChoiceReward rewardDenNotFound = new ChoiceReward(
+                "Not here", 2, null,
+                "The tannery basement holds nothing but tanning equipment " +
+                        "and the smell of a profession nobody chooses for the ambiance. " +
+                        "Wrong building. The quarter has six tanneries " +
+                        "and you have checked one.",
+                10, 5, null, null, state, 4);
+
+        Map<Choice, Integer> denOutcomes = new LinkedHashMap<>();
+        denOutcomes.put(denFight, 2);
+        denOutcomes.put(rewardDenNotFound, 1);
+
+        Choice findTheDen = new ChoiceRandom(
+                "Track them to their den", 1,
+                denOutcomes,
+                "The claw marks on the wall are highest near the old tannery on Reek Street. " +
+                        "Something large has been going over that roof repeatedly.",
+                state);
+
+        // ── TALK TO THE WATCH ─────────────────────────────────────────────────
+        ChoiceReward rewardWatchIntel = new ChoiceReward(
+                "Better picture", 2, null,
+                "The watch captain has been sitting on information " +
+                        "she did not know what to do with. " +
+                        "All three disappearances happened within an hour of the same bell. " +
+                        "All three victims were seen earlier that evening at the Broken Wheel tavern. " +
+                        "The Broken Wheel has a new barman who started six days ago " +
+                        "and the captain cannot find anyone who hired him.",
+                20, 10, null, null, state, 10);
+
+        List<Choice> watchSubchoices = new ArrayList<>();
+        watchSubchoices.add(rewardWatchIntel);
+
+        Choice talkToWatch = new Choice(
+                "Talk to the city watch", 1,
+                List.of(rewardWatchIntel),
+                "The watch has been here longer than you. " +
+                        "They have seen the marks and counted the nights " +
+                        "and said nothing publicly because saying something publicly " +
+                        "causes a different kind of problem.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(patrolAtNight);
+        subchoices.add(findTheDen);
+        subchoices.add(talkToWatch);
+
+        Choice root = new Choice("The Werewolf Quarter", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.CITY, 17, "", root);
+    }
+
+    public Encounter TheTrollsBridge() {
+
+        String encounterDescription = "The forest road crosses a ravine on a stone bridge " +
+                "that was built well enough to last centuries " +
+                "and has been managed badly enough in recent weeks " +
+                "that something large has taken up residence underneath it " +
+                "and something small and numerous has taken up residence on top of it, " +
+                "and the combination has stopped all traffic " +
+                "on the only direct route through this part of the forest " +
+                "for the past eleven days.";
+
+        // ── DEAL WITH THE GOBLINS FIRST ───────────────────────────────────────
+        ChoiceReward rewardGoblinsFirst = new ChoiceReward(
+                "One problem at a time", 0, null,
+                "The goblins scatter satisfyingly when pressed " +
+                        "except for the brute and the shaman " +
+                        "who have apparently decided that this bridge is worth dying for, " +
+                        "which is the kind of commitment you can only respect " +
+                        "right up until you don't have to anymore. " +
+                        "With the bridge clear the Troll emerges " +
+                        "to investigate the noise " +
+                        "and finds you already waiting for it, " +
+                        "which is not the ambush it was planning.",
+                55, 35, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 22);
+
+        List<Creature> monstersGoblinsFirst = new ArrayList<>();
+        monstersGoblinsFirst.addAll(MonsterGenerator.GOBLIN.getMonster(4));
+        monstersGoblinsFirst.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
+        monstersGoblinsFirst.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
+        monstersGoblinsFirst.add(MonsterGenerator.TROLL_SMASHER.getMonster());
+
+        Choice goblinsFirstFight = new ChoiceFight(
+                "Clear the bridge then face the troll", 2, null,
+                "You hit the goblins hard and fast and deal with whatever comes up from below afterward.",
+                2, monstersGoblinsFirst, encounterService, rewardGoblinsFirst, state);
+
+        List<Choice> goblinsFirstSubchoices = new ArrayList<>();
+        goblinsFirstSubchoices.add(goblinsFirstFight);
+
+        Choice dealWithGoblinsFirst = new Choice(
+                "Clear the goblins first", 1,
+                goblinsFirstSubchoices,
+                "Six goblins on the bridge and a troll underneath it. " +
+                        "You deal with what you can see before you deal with what you can't.",
+                state);
+
+        // ── DRIVE OUT THE TROLL ───────────────────────────────────────────────
+        ChoiceReward rewardTrollDriven = new ChoiceReward(
+                "The bridge reclaimed", 0, null,
+                "The Troll comes out swinging and the goblins, " +
+                        "to nobody's great surprise, immediately reconsider their position " +
+                        "and most of them leave at speed in several directions. " +
+                        "Two of them don't, which says something about either " +
+                        "their loyalty or their intelligence, " +
+                        "and you deal with those two and the Troll " +
+                        "in a fight that uses the full width of the bridge " +
+                        "and tests your relationship with the concept of falling.",
+                60, 30, List.of(itemGenerator.generateItem()),
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 22);
+
+        ChoiceReward rewardTrollWrong = new ChoiceReward(
+                "It came out the wrong side", 0, null,
+                "The Troll does not come out from under the bridge. " +
+                        "It comes out onto the bridge from the far side " +
+                        "where there is apparently a second access point " +
+                        "that your reconnaissance did not identify, " +
+                        "and now you have a troll behind you " +
+                        "and six goblins in front of you " +
+                        "and a bridge that seemed much wider before this started.",
+                30, 15, List.of(itemGenerator.generatePotionItem()), null, state, 14);
+
+        List<Creature> monstersTrollWrong = new ArrayList<>();
+        monstersTrollWrong.add(MonsterGenerator.TROLL_SMASHER.getMonster());
+        monstersTrollWrong.addAll(MonsterGenerator.GOBLIN.getMonster(3));
+        monstersTrollWrong.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
+        monstersTrollWrong.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
+
+        List<Creature> monstersTrollDriven = new ArrayList<>();
+        monstersTrollDriven.add(MonsterGenerator.TROLL_SMASHER.getMonster());
+        monstersTrollDriven.addAll(MonsterGenerator.GOBLIN.getMonster(2));
+
+        Choice trollDrivenFight = new ChoiceFight(
+                "Fight on the bridge", 1, null,
+                "The Troll is out and the remaining goblins have chosen sides. " +
+                        "You fight for the width of the bridge.",
+                1, monstersTrollDriven, encounterService, rewardTrollDriven, state);
+
+        Choice trollWrongFight = new ChoiceFight(
+                "Surrounded on the bridge", 0, null,
+                "The Troll came out the wrong side and you are now in the middle of everything.",
+                0, monstersTrollWrong, encounterService, rewardTrollWrong, state);
+
+        Map<Choice, Integer> trollOutcomes = new LinkedHashMap<>();
+        trollOutcomes.put(trollDrivenFight, 2);
+        trollOutcomes.put(trollWrongFight, 1);
+
+        Choice driveOutTroll = new ChoiceRandom(
+                "Drive the troll out first", 1,
+                trollOutcomes,
+                "Make enough noise under the bridge and the Troll comes out. " +
+                        "Where it comes out is the variable.",
+                state);
+
+        // ── NEGOTIATE WITH THE GOBLINS ────────────────────────────────────────
+        ChoiceReward rewardNegotiateWorks = new ChoiceReward(
+                "Unlikely allies", 2, null,
+                "The shaman — who turns out to be considerably more pragmatic " +
+                        "than his face paint implies — listens to your offer " +
+                        "and after a brief conference with the brute " +
+                        "that involves a great deal of pointing and at least one headbutt, " +
+                        "agrees that the troll is also their problem " +
+                        "and has been since it arrived three weeks ago. " +
+                        "The combined offensive is chaotic and loud " +
+                        "and the goblins are more useful as a distraction than as fighters " +
+                        "but a distraction is exactly what you needed.",
+                40, 20, null,
+                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
+
+        List<Creature> monstersNegotiate = new ArrayList<>();
+        monstersNegotiate.add(MonsterGenerator.TROLL_SMASHER.getMonster());
+        monstersNegotiate.addAll(MonsterGenerator.GOBLIN.getMonster(2));
+
+        ChoiceReward rewardNegotiateFails = new ChoiceReward(
+                "Talks broke down", 0, null,
+                "The shaman listens, confers, " +
+                        "and throws something at you that you choose not to identify. " +
+                        "Negotiation is over. " +
+                        "You fight all of them, " +
+                        "which was always the more likely outcome " +
+                        "and at least has the virtue of simplicity.",
+                35, 15, List.of(itemGenerator.generatePotionItem()), null, state, 14);
+
+        List<Creature> monstersNegotiateFail = new ArrayList<>();
+        monstersNegotiateFail.add(MonsterGenerator.TROLL_SMASHER.getMonster());
+        monstersNegotiateFail.addAll(MonsterGenerator.GOBLIN.getMonster(4));
+        monstersNegotiateFail.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
+        monstersNegotiateFail.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
+
+        Choice negotiateWorksFight = new ChoiceFight(
+                "Fight the troll with goblin assistance", 2, null,
+                "The goblins are not disciplined. " +
+                        "They are however numerous and loud and the troll hates them specifically.",
+                2, monstersNegotiate, encounterService, rewardNegotiateWorks, state);
+
+        Choice negotiateFailFight = new ChoiceFight(
+                "Fight everyone", 0, null,
+                "The shaman threw something. Talks are over.",
+                0, monstersNegotiateFail, encounterService, rewardNegotiateFails, state);
+
+        Map<Choice, Integer> negotiateOutcomes = new LinkedHashMap<>();
+        negotiateOutcomes.put(negotiateWorksFight, 1);
+        negotiateOutcomes.put(negotiateFailFight, 2);
+
+        Choice negotiateWithGoblins = new ChoiceRandom(
+                "Negotiate with the goblins", 1,
+                negotiateOutcomes,
+                "The goblins have been on this bridge for eleven days " +
+                        "with a troll underneath it. " +
+                        "They might be persuadable.",
+                state);
+
+        // ── ROOT ──────────────────────────────────────────────────────────────
+        List<Choice> subchoices = new ArrayList<>();
+        subchoices.add(dealWithGoblinsFirst);
+        subchoices.add(driveOutTroll);
+        subchoices.add(negotiateWithGoblins);
+
+        Choice root = new Choice("The Troll's Bridge", 2, subchoices, encounterDescription, state);
+        return new Encounter(Biome.FOREST, 15, "", root);
+    }
+
 
 }

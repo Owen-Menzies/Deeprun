@@ -1,21 +1,34 @@
 package seng201.team0.models;
 
 import seng201.team0.services.EncounterService;
-import seng201.team0.services.FightService;
-
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Random;
 
-public class ChoiceFight extends Choice implements RunnableEvent{
+/**
+ * Extends Choice to a fight.
+ * Has monsters to fight and a perception bonus to apply to monsters.
+ * Can run the reward for the fight.
+ *
+ */
+public class ChoiceFight extends Choice {
 
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;
     private final EncounterService encounterService;
     private final ChoiceReward reward;
 
-        public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
+    /**
+     *
+     * @param title of the fight
+     * @param depthIncrement increase the depth of the adventurer
+     * @param subchoices potential subChoices to run after the fight, not implemented
+     * @param description decription of fight
+     * @param perceptionMonsterBonus give the monsters a higher perception in the fight
+     * @param monsters a List of monsters to fight
+     * @param encounterService
+     * @param reward reward for winning the fight
+     * @param state
+     */
+    public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
                            int perceptionMonsterBonus, List<Creature> monsters, EncounterService encounterService, ChoiceReward reward,State state) {
 
         super(title, depthIncrement, subchoices, description,state);
@@ -29,17 +42,25 @@ public class ChoiceFight extends Choice implements RunnableEvent{
         return perceptionMonsterBonus;
     }
 
-    public List<Creature> getMonsters() {
-        return monsters;
+    @Override
+    public String getTitle() {
+        return super.getTitle();
     }
 
-
+    /**
+     * Increment the depth in the game state.
+     * Start the fight encounter
+     */
     @Override
     public void runEvent() {
         super.getState().getEncounterService().addAdventureDepth(super.getDepthIncrement());
         encounterService.startFight(monsters,this);
         // run the reward for the fight
     }
+
+    /**
+     * run the reward for the fight
+     */
     public void runReward(){
         reward.runEvent();
     }
