@@ -139,9 +139,9 @@ public class FightService {
                 int damage = weightedMonsterAttackDamage(creature);
 //                System.out.println(creature.getName() + " attacked "+ adventurers.get(target).getName() + " with health of "+ adventurers.get(target).getCurrentHealth() +" for damage " +  damage);;
                 // apply the damage and check if the target died
-                boolean dead =  adventurers.get(target).takeDamage(damage);
+                boolean dead =  adventurers.get(i).takeDamage(damage);
                 if(dead){
-                    killCreature(turnOrder.indexOf(adventurers.get(target)));
+                    killCreature(turnOrder.indexOf(adventurers.get(i)));
                 }
             }
             // increment the turn order and run the fight loop
