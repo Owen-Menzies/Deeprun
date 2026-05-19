@@ -9,6 +9,9 @@ import seng201.team0.services.GuildService;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * A class for controlling the gui of the guild screen
+ */
 public class GuildScreenController extends ScreenController {
     @FXML private Label guildNameLabel;
     @FXML private Label goldLabel;
@@ -59,6 +62,10 @@ public class GuildScreenController extends ScreenController {
         guildService = new GuildService(state, guild);
     }
 
+    /**
+     * Sets the starting state of the guild screen, which is to display guild name, gold, expedition number, max
+     * expeditions and adds topButtons and bottomButtons to their respective lists
+     */
     @FXML
     public void initialize() {
         guildNameLabel.setText(getState().getGuildName());
@@ -77,6 +84,9 @@ public class GuildScreenController extends ScreenController {
         swapToAdventurers();
     }
 
+    /**
+     * Changes the gui to reflect the market page of guild
+     */
     @FXML void swapToMarket() {
         if (allowedToChange()) {
             deselectAll();
@@ -98,6 +108,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Changes the gui to reflect the adventurer page of the guild
+     */
     @FXML void swapToAdventurers() {
         if (allowedToChange()) {
             deselectAll();
@@ -119,6 +132,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Changes the gui to reflect the items page of the guild
+     */
     @FXML void swapToItems() {
         if (allowedToChange()) {
             deselectAll();
@@ -142,6 +158,10 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Hides the inventoryScrollLeft button if the player is on the first page of storage, shows otherwise. Hides the
+     * inventoryScrollRight button if the player is on the last page of the storage, shows otherwise.
+     */
     @FXML void setInventoryScroll() {
         if (inventoryPage == 1) {
             inventoryScrollLeft.setDisable(true);
@@ -159,6 +179,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Sets the topButtons to display storage items and the bottomButtons to display inventoryItems
+     */
     @FXML void setButtonsItems() {
         for (int i = 0; i < 5; i++) {
             if (i < (guild.getStorageSize()-((inventoryPage-1)*5))) {
@@ -186,6 +209,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Sets the topButtons to display adventurers for hire and sets the bottomButtons to display the shop items
+     */
     @FXML void setButtonsMarket() {
         for (int i=0; i < 5; i++) {
             if (guild.getAvailableAdventurersSize() > i) {
@@ -213,6 +239,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Sets the topButtons to display party adventurers and sets bottomButtons to display reserve adventurers
+     */
     @FXML void setButtonsAdventurers() {
         for (int i=0; i < 5; i++) {
             if (i < getState().getPartySize()) {
@@ -238,6 +267,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Resets all info labels to be blank
+     */
     @FXML void resetText() {
         infoLabel1.setText("");
         infoLabel2.setText("");
@@ -249,6 +281,10 @@ public class GuildScreenController extends ScreenController {
         infoLabel8.setText("");
     }
 
+    /**
+     * Triggers purchaseInMarket method if the user is on the market page. Triggers swapAdventurers method if the user
+     * is on the adventurers page. Triggers swapItems method if the user is on the items page.
+     */
     @FXML void onAction1() {
         if (allowedToChange()) {
             if (Objects.equals(guildPage, "Market")) {
@@ -261,6 +297,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers purchaseInMarket method in GuildService, displays the error message if the method was unsuccessful
+     */
     @FXML void purchaseInMarket() {
         GuildActionResult result = guildService.purchaseInMarket(selectedTopIndex, selectedBottomIndex);
         errorLabel.setText(result.errorMessage());
@@ -271,6 +310,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers swapAdventurers method in GuildService, displays the error message if the method was unsuccessful
+     */
     @FXML void swapAdventurers() {
         GuildActionResult result = guildService.swapAdventurers(selectedTopIndex, selectedBottomIndex);
         errorLabel.setText(result.errorMessage());
@@ -280,6 +322,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers swapItems method in GuildService, displays the error message if the method was unsuccessful
+     */
     @FXML void swapItems() {
         GuildActionResult result = guildService.swapItems(selectedTopIndex, selectedBottomIndex, inventoryPage);
         errorLabel.setText(result.errorMessage());
@@ -289,6 +334,10 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers retireAdventurer method if the user is on the adventurers page. Triggers equipItem method if the user is on
+     * the items page.
+     */
     @FXML void onAction2() {
         if (allowedToChange()) {
             if (Objects.equals(guildPage, "Adventurers")) {
@@ -299,6 +348,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers retireAdventurer method in GuildService, displays the error message if the method was unsuccessful
+     */
     @FXML void retireAdventurer() {
         GuildActionResult result = guildService.retireAdventurer(selectedTopIndex, selectedBottomIndex);
         errorLabel.setText(result.errorMessage());
@@ -308,7 +360,10 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // Calls equipItem in guildService then triggers equip mode
+    /**
+     * Triggers purchaseInMarket method in GuildService, displays the error message if the method was unsuccessful and
+     * triggers equip mode if it was successful
+     */
     @FXML void equipItem() {
         GuildActionResult result = guildService.equipItem(selectedTopIndex, selectedBottomIndex, inventoryPage);
         errorLabel.setText(result.errorMessage());
@@ -320,12 +375,18 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Triggers unequipAdventurer method if the user is on the adventurers page.
+     */
     @FXML void onAction3() {
         if (allowedToChange() && Objects.equals(guildPage, "Adventurers")) {
             unequipAdventurer();
         }
     }
 
+    /**
+     * Triggers unequipAdventurer method in GuildService, displays the error message if the method was unsuccessful
+     */
     @FXML void unequipAdventurer() {
         GuildActionResult result = guildService.unequipAdventurer(selectedTopIndex, selectedBottomIndex);
         errorLabel.setText(result.errorMessage());
@@ -336,6 +397,10 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * Calls updateSelected with relevant information if button was previous unselected and calls deselectIndex with
+     * relevant information otherwise.
+     */
     @FXML void onTopButton1() {
         if (selectedTopIndex != 0) {
             updateSelected(true, 0);
@@ -416,7 +481,13 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // updates which button is selected, deselecting others on the same section
+    /**
+     * Updates which button is selected, deselecting others on the same section. calls equipToAdventurer if in
+     * equipping mode
+     * @param top A boolean that is true if the button is it the top section and false if the button is in the bottom
+     *            section
+     * @param index the index of the button in either topButtons or bottomButtons
+     */
     @FXML void updateSelected(boolean top, int index) {
         if (notEquipping) {
             for (int i = 0; i < 5; i++) {
@@ -437,6 +508,11 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
+    /**
+     * equips equippingItem to selected adventurer
+     * @param top a boolean of whether the selected adventurer is in the topButtons
+     * @param index the index of the selected adventurer in either topButtons or bottomButtons
+     */
     @FXML void equipToAdventurer(boolean top, int index) {
         Adventurer adventurer;
         if (top) {
@@ -451,7 +527,11 @@ public class GuildScreenController extends ScreenController {
         deselectAll();
     }
 
-    // deselects a certain button
+    /**
+     * deselects a certain button
+     * @param top true if the button is in topButtons, false if the button is in bottomButtons
+     * @param index the index of the button in topButtons or bottomButtons
+     */
     @FXML void deselectIndex(boolean top, int index) {
         if (top) {
             selectedTopIndex = 6;
@@ -462,7 +542,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // deselects all buttons
+    /**
+     * Deselects every button
+     */
     @FXML void deselectAll() {
         selectedTopIndex = 6;
         selectedBottomIndex = 6;
@@ -474,7 +556,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // Scrolls through items in storage to the left
+    /**
+     * Scrolls through storage on items page to the left
+     */
     @FXML void onInventoryLeft() {
         inventoryPage = inventoryPage - 1;
         setInventoryScroll();
@@ -482,7 +566,9 @@ public class GuildScreenController extends ScreenController {
         deselectAll();
     }
 
-    // Scrolls through items in storage to the right
+    /**
+     * Scrolls through storage on items page to the right
+     */
     @FXML void onInventoryRight() {
         inventoryPage = inventoryPage + 1;
         setInventoryScroll();
@@ -490,7 +576,9 @@ public class GuildScreenController extends ScreenController {
         deselectAll();
     }
 
-    // Calls onHover with relevant information about the button being hovered on.
+    /**
+     * Calls onHover with relevant information about the button being hovered on
+     */
     @FXML void onTopHover1() { onHover(true, 0); }
     @FXML void onTopHover2() { onHover(true, 1); }
     @FXML void onTopHover3() { onHover(true, 2); }
@@ -502,7 +590,11 @@ public class GuildScreenController extends ScreenController {
     @FXML void onBottomHover4() { onHover(false, 3); }
     @FXML void onBottomHover5() { onHover(false, 4); }
 
-    // Calls one of the other onHover functions depending on what guildPage is and what button is being hovered
+    /**
+     * Calls one of the other onHover functions depending on what guildPage is and what button is being hovered
+     * @param top a boolean that is true if the button is in topButtons and false if the button is in bottomButtons
+     * @param i the index of the button in topButtons or bottomButtons
+     */
     public void onHover(boolean top, int i) {
         resetText();
         if (guildPage.equals("Adventurers")) {
@@ -527,7 +619,10 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // Formats information labels for displaying information about items in storage and inventory
+    /**
+     * Formats information labels for displaying information about items in storage and inventory
+     * @param item the item at the button that is being hovered
+     */
     @FXML void onHoverItems(Item item) {
         onHoverMarketItems(item);
         infoLabel8.setText("");
@@ -550,7 +645,10 @@ public class GuildScreenController extends ScreenController {
 
     }
 
-    // Formats information labels for displaying information about adventurers in party and reserves
+    /**
+     * Formats information labels for displaying information about adventurers in party and reserves
+     * @param adventurer the adventurer at the button that is being hovered
+     */
     @FXML void onHoverAdventurers(Adventurer adventurer) {
         infoLabel1.setText("Max Health: " + adventurer.getMaxHealth());
         infoLabel2.setText("Damage: " + adventurer.getDamage());
@@ -562,7 +660,10 @@ public class GuildScreenController extends ScreenController {
         infoLabel8.setText("Weapon: " + guildService.itemToString(adventurer.getWeapon()));
     }
 
-    // Formats information labels for displaying information about adventurers in the market
+    /**
+     * Formats information labels for displaying information about adventurers in the market
+     * @param adventurer the adventurer at the button that is being hovered
+     */
     @FXML void onHoverMarketAdventurers(Adventurer adventurer) {
         infoLabel1.setText("");
         infoLabel2.setText("Max Health: " + adventurer.getMaxHealth());
@@ -574,7 +675,10 @@ public class GuildScreenController extends ScreenController {
         infoLabel8.setText("");
     }
 
-    // Formats information labels for displaying information about items in the market
+    /**
+     * Formats information labels for displaying information about items in the market
+     * @param item the item at the button that is being hovered
+     */
     @FXML void onHoverMarketItems(Item item) {
         infoLabel1.setText("");
         infoLabel2.setText("Max Health: " + item.maxHealth());
@@ -614,7 +718,11 @@ public class GuildScreenController extends ScreenController {
 
     }
 
-    // Checks if the user is currently in the process of equipping an item to an adventurer
+    /**
+     * Checks if the user is currently in the process of equipping an item to an adventurer and returns an error message
+     * if they are
+     * @return true if the user is in equipping mode, false otherwise
+     */
     public boolean allowedToChange() {
         if (!notEquipping) {
             errorLabel.setText("Select an adventurer to equip the item to");
@@ -622,8 +730,11 @@ public class GuildScreenController extends ScreenController {
         return notEquipping;
     }
 
-    // Triggers game over if there is no way to afford a new expedition, returns false if player cannot afford their
-    // current party
+    /**
+     * Triggers game over if there is no way to afford a new expedition
+     * @return returns true if the player has enough gold to afford an expedition with the current party, and false if
+     * they cannot
+     */
     public boolean canPayAdventurers() {
         GuildActionResult result = guildService.canPayAdventurers();
         if (result.errorMessage() != null) {
@@ -635,7 +746,9 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // Begins expedition if user is not currently equipping an item and can afford to pay their adventurers
+    /**
+     * Begins expedition if user is not currently equipping an item and can afford to pay their adventurers
+     */
     @FXML void onBeginExpedition() {
         if (allowedToChange() && canPayAdventurers()) {
             getState().onAdventureBegin();
