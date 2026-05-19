@@ -6,7 +6,7 @@ import java.util.List;
  * A Choice that can be made by the player in an encounter.
  * This choice displays text and subchoices for the user to pick from
  */
-public class Choice implements RunnableEvent {
+public class Choice  {
     private final String description;
     private final String title;
     private final State state;
@@ -56,7 +56,7 @@ public class Choice implements RunnableEvent {
      * starts the UI to display the text of this choice and possible subchoices
      *
      */
-    @Override
+
     public void runEvent() {
         state.getEncounterService().addAdventureDepth(depthIncrement);
         state.startTextEncounter(this);

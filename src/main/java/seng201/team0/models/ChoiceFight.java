@@ -9,7 +9,7 @@ import java.util.List;
  * Can run the reward for the fight.
  *
  */
-public class ChoiceFight extends Choice implements RunnableEvent{
+public class ChoiceFight extends Choice {
 
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;

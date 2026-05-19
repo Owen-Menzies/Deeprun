@@ -7,7 +7,7 @@ import java.util.Random;
  * For when a choice is picked that has a random outcome,
  * ie sneaking up on goblins might work or the goblins might be alerted.
  */
-public class ChoiceRandom extends Choice implements RunnableEvent{
+public class ChoiceRandom extends Choice {
     private final Random rand;
     private final Map<Choice,Integer> subchoices;
     public ChoiceRandom(String title, int depthIncrement, Map<Choice,Integer> subchoices, String description, State state) {

@@ -3,6 +3,11 @@ package seng201.team0.models;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Storable class to store Objects,
+ * Can add, remove, get and swap Objects into and out of the data
+ * Has a max size defined by the Constructor
+ */
 public class Storable {
     private final List<Object> objects = new ArrayList<>();
     private final int maxSize;
@@ -64,6 +69,12 @@ public class Storable {
         return objects.get(index);
     }
 
+    /**
+     * Swap an Object in storage, returns the Object that is currently in storage
+     * @param index index of desired Object to swap
+     * @param object Object desired to store
+     * @return Object in the desired index
+     */
     public Object swapObject(int index, Object object){
         withinRange(index,0,objects.size()-1);
         Object currentObject = getObject(index);

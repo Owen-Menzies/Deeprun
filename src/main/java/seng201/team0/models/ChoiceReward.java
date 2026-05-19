@@ -10,7 +10,7 @@ import java.util.Random;
  * i.e. winning a fight or selecting certain options in an encounter.
  * Non-deterministic
  */
-public class ChoiceReward extends Choice implements RunnableEvent{
+public class ChoiceReward extends Choice {
     private final int rewardGold;
     private final int rewardGoldRandom;
     private final List<Item> rewardItems;

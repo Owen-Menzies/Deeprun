@@ -6,7 +6,7 @@ import java.util.*;
 
 /**
  * Creates different encounters.
- * uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore
+ * uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore and fights and rewards respectively
  */
 public class EncounterGenerator {
     private List<Encounter> encounters;
