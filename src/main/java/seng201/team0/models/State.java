@@ -24,7 +24,10 @@ public class State {
     private final int MAX_PARTY_SIZE = 5;
     private final int MAX_INVENTORY_SIZE = 5;
 
-    // Instantiating state in the game
+    /**
+     * Instantiates state, launches the setup screen, and creates party, inventory and guild
+     * @param navigator the navigator used to launch all the screens in the game
+     */
     public State(ScreenNavigator navigator) {
         this.navigator = navigator;
         navigator.launchSetupScreen(this);
@@ -34,7 +37,9 @@ public class State {
         inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
     }
 
-    // for testing so that you can create a State and thus a party without launching the screen
+    /**
+     * Alternate ways of instantiating state for testing so that you can create a State without launching the screen
+     */
     public State(Storable party){
         this.party = party;
     }
@@ -47,47 +52,91 @@ public class State {
         this.rand = new Random();
     }
 
+    /**
+     * Saves player input on first setup screen and launches the second
+     * @param name the name of the players guild
+     * @param numExpeditions the amount of expeditions the player has chosen to play
+     */
     public void onSetupComplete(String name, int numExpeditions) {
         setGuildName(name);
         setMaxExpeditions(numExpeditions);
         navigator.launchSetupContinuedScreen(this);
     }
 
+    /**
+     * Sets the players gold based on selected difficulty and launches the guild screen
+     */
     public void onSetupContinuedComplete() {
         setGold(difficulty.startingGold);
         startGuildScreen();
     }
 
+    /**
+     * Launches the guild screen
+     */
     public void startGuildScreen() {
         navigator.launchGuildScreen(this);
     }
 
+    /**
+     * Heals the entire party and launches the start adventure screen
+     */
     public void onAdventureBegin() {
         navigator.launchStartAdventure(this);
         healEntirePartyFull();
     }
 
+    /**
+     * Launches the end of adventure screen
+     */
     public void onAdventureEnd() {
         navigator.launchEndAdventure(this);
     }
 
+    /**
+     * Launches the game over screen with information about why the game is over
+     * @param win A boolean that is true if the player won the game and false if they lost
+     * @param cannotAffordExpedition a boolean that is true if the game ended because the player could not afford to pay
+     *                               any of their adventurers for the next expedition
+     */
     public void startGameOverScreen(boolean win, boolean cannotAffordExpedition) {
         navigator.launchEndGame(this, win, cannotAffordExpedition);
     }
 
+    /**
+     * Launches the fight screen
+     * @param fightService the service class used for fight logic
+     */
     public void startFightScreen(FightService fightService){
         navigator.launchFightScreen(this,fightService);
     }
+
+    /**
+     * Launches the text encounter screen
+     * @param choice A Choice containing all the relevant information to run the text encounter
+     */
     public void startTextEncounter(Choice choice ){
         navigator.launchTextEncounterScreen(this,choice);
     }
+
+    /**
+     * Launches the reward screen
+     * @param rewardGold the amount of gold gained in the event or fight
+     * @param rewardItems the items gained in the event or fight
+     * @param description the flavour text describing what happened after the event or fight
+     */
     public void startRewardScreen(int rewardGold, List<Item> rewardItems, String description) {navigator.launchRewardScreen(this, rewardGold, rewardItems, description);}
 
+    /**
+     * Creates an adventure service based on biome and starts the adventure
+     * @param biome the players selected biome
+     */
     public void onStartAdventureCompete(Biome biome) {
         encounterService = new EncounterService(this,biome);
         encounterService.startAdventure();
     }
 
+    //Possibly delete?
     private void adventureService() {
     }
 
@@ -140,6 +189,9 @@ public class State {
         return party;
     }
 
+    /**
+     * Checks if any of the adventurers in party have 0 or less health, removes them from party if so
+     */
     public void checkDeaths(){
         int count = 0;
         int totalPartySize = getPartySize();
@@ -150,11 +202,12 @@ public class State {
                 count -= 1;
             }
             count += 1;
-
-
         }
     }
 
+    /**
+     * Sets entire party's current health to their max health
+     */
     public void healEntirePartyFull(){
         for (Object adventurer : party.getAllObjects()){
             Adventurer tempAdventurer = (Adventurer) adventurer;
@@ -162,7 +215,11 @@ public class State {
         }
     }
 
-    //Returns true and adds adventurer to party if size of party is not at capacity, false otherwise.
+    /**
+     * adds an adventurer to party if there is space
+     * @param adventurer the adventurer to be added
+     * @return true if there is space for the adventurer, false otherwise
+     */
     public boolean addAdventurerToParty(Adventurer adventurer) {
         try {
             getParty().addObject(adventurer);
@@ -172,7 +229,11 @@ public class State {
         }
     }
 
-    //Returns true and removes adventurer from party if there is one at the index, false otherwise
+    /**
+     * Removes the adventurer at index if there is more than 1 adventurer in party
+     * @param index the index of the adventurer to be removed
+     * @return true if there is more than 1 adventurer in the party, false otherwise
+     */
     public boolean removeAdventurerFromParty(int index) {
         if (getPartySize() != 1) {
             getParty().removeObject(index);
@@ -182,7 +243,12 @@ public class State {
         }
     }
 
-    //Returns true and swaps adventurers if valid index, returns false otherwise
+    /**
+     * Swaps the adventurer at index with the supplied adventurer
+     * @param index the index of the adventurer to be swapped
+     * @param adventurer the adventurer to replace the swapped adventurer
+     * @return the adventurer at index
+     */
     public boolean swapAdventurers(int index, Adventurer adventurer) {
         try {
             getParty().swapObject(index, adventurer);
@@ -192,10 +258,20 @@ public class State {
         }
     }
 
+    /**
+     * Gets the adventurer at the supplied index
+     * @param index the index of the desired adventurer
+     * @return the adventurer at index
+     */
     public Adventurer getAdventurer(int index) {
         return (Adventurer) party.getObject(index);
     }
 
+    /**
+     * Removes gold if the player has more than or equal to the price
+     * @param price the price of the purchase
+     * @return true if gold is greater or equal to the price, false otherwise
+     */
     public boolean spendGold(int price) {
         if (gold >= price) {
             gold -= price;
@@ -208,6 +284,10 @@ public class State {
         this.gold += gold;
     }
 
+    /**
+     * Generates a random item
+     * @return a random item
+     */
     public Item generateItem() {
         ItemGenerator generator = new ItemGenerator(rand);
         return generator.generateItem();
@@ -249,6 +329,11 @@ public class State {
 
     public int getInventorySize() {return inventory.getSize();}
 
+    /**
+     * Adds item to inventory if there is space
+     * @param item the item to be added
+     * @return true if there is space, else otherwise
+     */
     public boolean addItemToInventory(Item item) {
         try  {
             getInventory().addObject(item);

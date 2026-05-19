@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-
+/**
+ * A model for handling all the information held inside the guild, like storage items, reserve adventurers, shop items,
+ * and adventurers for hire
+ */
 public class Guild {
     static final int MAX_RESERVE_SIZE = 5;
     private State state;
@@ -12,54 +15,36 @@ public class Guild {
     private ArrayList<Item> storageItems =  new ArrayList<>();
     private ArrayList<Adventurer> availableAdventurers;
     private ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
-    private Map<ItemRarity, Double> rarityChances = new HashMap<>();
 
     public Guild(State state) {
-        rarityChances.put(ItemRarity.COMMON, 0.5);
-        rarityChances.put(ItemRarity.UNCOMMON, 0.3);
-        rarityChances.put(ItemRarity.RARE, 0.15);
-        rarityChances.put(ItemRarity.LEGENDARY, 0.05);
         this.state = state;
     }
 
-    public ArrayList<Item> getShopItems() {
-        return shopItems;
-    }
+    public ArrayList<Item> getShopItems() { return shopItems; }
 
-    public ArrayList<Item> getStorageItems() {
-        return storageItems;
-    }
+    public ArrayList<Item> getStorageItems() { return storageItems; }
 
     public int getStorageSize() { return storageItems.size(); }
 
     public Item getStorageItem(int index) { return storageItems.get(index); }
 
-    public ArrayList<Adventurer> getAvailableAdventurers() {
-        return availableAdventurers;
-    }
+    public ArrayList<Adventurer> getAvailableAdventurers() { return availableAdventurers; }
 
     public Adventurer getAvailableAdventurer(int i) { return availableAdventurers.get(i); }
 
     public Item getShopItem(int i) { return shopItems.get(i); }
 
-    public ArrayList<Adventurer> getReserveAdventurers() {
-        return reserveAdventurers;
-    }
+    public ArrayList<Adventurer> getReserveAdventurers() { return reserveAdventurers; }
 
-    public Map<ItemRarity, Double> getRarityChances() {
-        return rarityChances;
-    }
+    public int getReserveSize() { return reserveAdventurers.size(); }
 
-    public int getReserveSize() {
-        return reserveAdventurers.size();
-    }
-
-    public int getShopItemsSize() {
-        return shopItems.size();
-    }
+    public int getShopItemsSize() { return shopItems.size(); }
 
     public int getAvailableAdventurersSize() {return availableAdventurers.size();}
 
+    /**
+     * Randomly generates 5 items to be sold in the market
+     */
     public void refreshItems() {
         shopItems = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
@@ -67,6 +52,9 @@ public class Guild {
         }
     }
 
+    /**
+     * Randomly generates 5 adventurers to be hired in the market
+     */
     public void refreshAdventurers() {
         availableAdventurers = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
@@ -74,31 +62,57 @@ public class Guild {
         }
     }
 
+    /**
+     * generates the items and adventurers in the shop
+     */
     public void initializeMarket() {
         refreshItems();
         refreshAdventurers();
     }
 
-    public Adventurer getReserveAdventurer(int i) throws IndexOutOfBoundsException {
+    /**
+     * gets the adventurer at index in reserves
+     * @param index the index of the desired adventurer
+     * @return the adventurer at index
+     * @throws IndexOutOfBoundsException if index is larger than the size of reserves
+     */
+    public Adventurer getReserveAdventurer(int index) throws IndexOutOfBoundsException {
         try {
-            return reserveAdventurers.get(i);
+            return reserveAdventurers.get(index);
         }  catch (IndexOutOfBoundsException e) {
             throw new IndexOutOfBoundsException();
         }
     }
 
-    public Adventurer swapAdventurer(int i, Adventurer adventurer) {
-        Adventurer temp = getReserveAdventurer(i);
-        reserveAdventurers.set(i, adventurer);
+    /**
+     * replaces the adventurer in storage at index with the supplied adventurer
+     * @param index the index of the item that is being replaced
+     * @param adventurer the adventurer that is replacing the adventurer in reserves
+     * @return the adventurer that was replaced
+     */
+    public Adventurer swapAdventurer(int index, Adventurer adventurer) {
+        Adventurer temp = getReserveAdventurer(index);
+        reserveAdventurers.set(index, adventurer);
         return temp;
     }
 
-    public Item swapItem(int i, Item item) {
-        Item temp = getStorageItem(i);
-        storageItems.set(i, item);
+    /**
+     * replaces the item in storage at index with the supplied item
+     * @param index the index of the item that is being replaced
+     * @param item the item that is replacing the item in storage
+     * @return the item that was replaced
+     */
+    public Item swapItem(int index, Item item) {
+        Item temp = getStorageItem(index);
+        storageItems.set(index, item);
         return temp;
     }
 
+    /**
+     * Purchases the supplied adventurer
+     * @param adventurer the adventurer to be purchased
+     * @return false if players gold is less than the price or the party and reserves are full, true otherwise
+     */
     public boolean purchaseAdventurer(Adventurer adventurer) {
         int price = adventurer.getCost();
         if (state.getGold() < price) {
@@ -114,6 +128,11 @@ public class Guild {
         return true;
     }
 
+    /**
+     * Purchases the supplied item
+     * @param item the item to be purchased
+     * @return false if players gold is less than the price, true otherwise
+     */
     public boolean purchaseItem(Item item) {
         int price = item.cost();
         if (state.spendGold(price)) {
@@ -125,6 +144,11 @@ public class Guild {
         } else { return false; }
     }
 
+    /**
+     * Adds supplied adventurer to reserves if there is space
+     * @param adventurer the adventurer to be added
+     * @return returns false if there is no space for the adventurer, true otherwise
+     */
     public boolean addToReserves(Adventurer adventurer) {
         if (getReserveSize() < MAX_RESERVE_SIZE) {
             reserveAdventurers.add(adventurer);
@@ -134,10 +158,18 @@ public class Guild {
         }
     }
 
+    /**
+     * adds supplied item to storage
+     * @param item the item to be added to storage
+     */
     public void addItemToStorage(Item item) {
         storageItems.add(item);
     }
 
+    /**
+     * removes the adventurer at index from reserve adventurer
+     * @param index the index of the adventurer to remove
+     */
     public void fireReserveAdventurer(int index) {
         reserveAdventurers.remove(index);
     }
