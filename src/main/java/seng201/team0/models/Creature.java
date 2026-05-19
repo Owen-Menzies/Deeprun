@@ -1,4 +1,9 @@
 package seng201.team0.models;
+
+/**
+ * Class of Creatures, includes monsters and Adventurers,
+ * Creatures can participate in combat.
+ */
 public class Creature {
     private int maxHealth;
     private int currentHealth;
@@ -104,6 +109,11 @@ public class Creature {
         this.maxHealth += maxHealth;
     }
 
+    /**
+     * Decrease the max health of a creature, and the current health if it would be above the new max health
+     * @param maxHealth amount to increase
+     * @throws IllegalArgumentException if it would make the new max health <= 0
+     */
     public void subtractMaxHealth(int maxHealth) throws IllegalArgumentException {
         if (this.maxHealth - maxHealth <= 0) {
             throw new IllegalArgumentException("This delta of maxHealth would make maxHealth = 0 or negative");
@@ -118,6 +128,11 @@ public class Creature {
         this.damageType = damageType;
     }
 
+    /**
+     * Damage a creature by an amount, and check if its now dead
+     * @param dealt amount of damage to deal
+     * @return true if creature is now dead, else false
+     */
     public boolean takeDamage(int dealt){
         if (currentHealth <= dealt){
             currentHealth = 0;
@@ -127,6 +142,10 @@ public class Creature {
         return false;
     }
 
+    /**
+     * Heal the Creature the given damage, up to their max health
+     * @param heal int amount to heal
+     */
     public void healDamage(int heal){
         currentHealth += heal;
         if (currentHealth > maxHealth){

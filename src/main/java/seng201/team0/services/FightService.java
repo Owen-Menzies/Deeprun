@@ -38,6 +38,7 @@ public class FightService {
             count += 1;
             creature.setName(creature.getName() + count);
             this.monsters.add(creature);
+            creature.addPerception(choiceFight.getPerceptionMonsterBonus());
         }
         ArrayList<Creature> tempTurnOrder = new ArrayList<>(monsters);
         // cast List<Object> to List<Adventurer> add to positionsOfAdventurers and add to turn order for shuffling
@@ -242,6 +243,10 @@ public class FightService {
 
     public void setTurnOrderPosition(int turnOrderPosition) {
         this.turnOrderPosition = turnOrderPosition;
+    }
+
+    public String getTitle(){
+        return choiceFight.getTitle();
     }
 }
 

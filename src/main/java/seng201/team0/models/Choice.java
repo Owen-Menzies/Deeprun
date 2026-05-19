@@ -1,17 +1,28 @@
 package seng201.team0.models;
 
-import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A Choice that can be made by the player in an encounter.
+ * This choice displays text and subchoices for the user to pick from
+ */
 public class Choice implements RunnableEvent {
-    private String description;
-    private String title;
-    private State state;
+    private final String description;
+    private final String title;
+    private final State state;
 
 
-    private int depthIncrement;
-    private List<Choice> subchoices;
+    private final int depthIncrement;
+    private final List<Choice> subchoices;
 
+    /**
+     *
+     * @param title of the encounter
+     * @param depthIncrement increase the adventure depth by this
+     * @param subchoices possible choices that can be made from this choice to form a decision tree
+     * @param description description of the choice
+     * @param state state manager
+     */
     public Choice(String title, int depthIncrement, List<Choice> subchoices, String description,State state) {
         this.title = title;
         this.depthIncrement = depthIncrement;
@@ -40,6 +51,11 @@ public class Choice implements RunnableEvent {
         return state;
     }
 
+    /**
+     * Changes the game state by increasing the depth of the adventure for choosing this choice
+     * starts the UI to display the text of this choice and possible subchoices
+     *
+     */
     @Override
     public void runEvent() {
         state.getEncounterService().addAdventureDepth(depthIncrement);
