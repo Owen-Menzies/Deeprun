@@ -33,12 +33,22 @@ public class EncounterService {
         encounters.add(encounterGenerator.TheWoundedHunter()); // Forrest
         encounters.add(encounterGenerator.SpiderSilkAndWarnings()); // Forrest
         encounters.add(encounterGenerator.TheThornwoodHeart()); // Forrest
+        encounters.add(encounterGenerator.ArachnisTheBossEncounter()); // Forrest
+        encounters.add(encounterGenerator.TwinMatriarchs()); // Forrest
+        encounters.add(encounterGenerator.TheBurningLibrary()); // City
+        encounters.add(encounterGenerator.TheCollectorsManor()); // City
+        encounters.add(encounterGenerator.TheNorthernVault()); // City
+        encounters.add(encounterGenerator.TheCarryingFamily()); // City
+        encounters.add(encounterGenerator.MordecaiTheUnmaking()); // City
+        encounters.add(encounterGenerator.TheFrozenPass()); // Mountains
+        encounters.add(encounterGenerator.TheScorchedVillage()); // Mountains
+
     }
 
     public void generateNextEncounter() {
 
         int depth = adventureService.getAdventureDepth();
-        depth += rand.nextInt(-10,11);
+        depth += rand.nextInt(-4,3);
         Encounter currentClosest = null;
 
         for (Encounter encounter : encounters){
