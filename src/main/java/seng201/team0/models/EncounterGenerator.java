@@ -1963,14 +1963,7 @@ public class EncounterGenerator {
                 "She stops walking and she does not start again. " +
                 "'That door,' she says very quietly, 'has not been opened in sixty years. " +
                 "I had to oil the hinges myself when I took the responsibility. " +
-                "I oiled them so that I would hear if it was ever opened.' " +
-                "From below comes no sound at all. " +
-                "From below comes a cold that has no business being this far underground in this season. " +
-                "On the floor at the top of the stairs, placed deliberately, " +
-                "is a single black iron shard the size of a thumb. " +
-                "Not taken. Left. " +
-                "Sera Voss looks at it for a long time. " +
-                "'He left one,' she says. 'Why would he leave one.'";
+                "I oiled them so that I would hear if it was ever opened.' ";
 
         // ── GO DOWN INTO THE VAULT ─────────────────────────────────────────────
         ChoiceReward rewardVaultCleared = new ChoiceReward(
@@ -3127,18 +3120,7 @@ public class EncounterGenerator {
                 "without quite meeting at the top, " +
                 "and between the columns something moves " +
                 "that is not water and not air and not anything " +
-                "you have an immediate word for. " +
-                "On the near bank, keeping distance from the columns " +
-                "with the specific wariness of creatures that know exactly " +
-                "what they are being wary of, " +
-                "are three figures in travelling clothes " +
-                "who are clearly not travellers. " +
-                "They have the look of people doing a job " +
-                "and the look of people who have realised the job " +
-                "is considerably larger than advertised. " +
-                "One of them sees you. " +
-                "She does not reach for a weapon. " +
-                "She reaches for a notebook.";
+                "you have an immediate word for. ";
 
         // ── APPROACH THE FIGURES ──────────────────────────────────────────────
         ChoiceReward rewardApproachTalks = new ChoiceReward(
@@ -3166,20 +3148,7 @@ public class EncounterGenerator {
                         "Six weeks ago, she says, is when the records changed. " +
                         "Six weeks ago is also, she notes, looking at you " +
                         "with an expression that has more in it than the neutral voice suggests, " +
-                        "when Varath began his altered flight patterns. " +
-                        "He knows. He has always known about the seam — " +
-                        "her institution's older records suggest he is in some sense " +
-                        "responsible for keeping it closed — " +
-                        "and something has changed in the last six weeks " +
-                        "that has him flying lower and slower over this canyon " +
-                        "than he has in any observation her institution has on file. " +
-                        "'Something on the other side is pushing,' she says. " +
-                        "'We don't know what. We don't know why now. " +
-                        "We don't know if Varath can hold it alone.' " +
-                        "She looks at the columns in the river. " +
-                        "The thing between them moves in a way that has no name. " +
-                        "'We were sent to observe,' she says. " +
-                        "'I am beginning to think observation is insufficient.'",
+                        "when Varath began his altered flight patterns. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
 
         List<Choice> approachSubchoices = new ArrayList<>();
@@ -3220,14 +3189,7 @@ public class EncounterGenerator {
                         "Below the date and the word, " +
                         "added much more recently — the scratching is pale, not yet weathered — " +
                         "a second date. " +
-                        "Six weeks ago. " +
-                        "No word this time. Just the date " +
-                        "and three vertical lines that might be a tally " +
-                        "or might be something else " +
-                        "and you stand in the distorted light of the canyon " +
-                        "and look at the gap between the two dates " +
-                        "and feel the weight of two hundred years of something " +
-                        "that has been sitting very still and is now, apparently, not.",
+                        "Six weeks ago. ",
                 25, 15, null, null, state, 14);
 
         ChoiceReward rewardExaminePulls = new ChoiceReward(
@@ -3296,17 +3258,7 @@ public class EncounterGenerator {
                         "He looks at the seam. " +
                         "He looks at the scholars. " +
                         "He looks at you. " +
-                        "At the ring on your finger. " +
-                        "He looks at the ring for a long time. " +
-                        "Then he looks at the seam again " +
-                        "and makes a sound you feel in your back teeth " +
-                        "and lifts back over the ridgeline and is gone. " +
-                        "Essie has filled four pages of her notebook. " +
-                        "'He's never landed,' she says. " +
-                        "'In any record we have. " +
-                        "He has never landed near a person.' " +
-                        "She looks at your ring again. " +
-                        "'What is that?'",
+                        "At the ring on your finger.",
                 30, 20, null,
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
 

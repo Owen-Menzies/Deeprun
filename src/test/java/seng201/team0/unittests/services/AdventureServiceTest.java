@@ -1,42 +1,36 @@
 package seng201.team0.unittests.services;
-
-import javafx.stage.Stage;
-import org.junit.jupiter.api.BeforeAll;
-import seng201.team0.gui.ScreenNavigator;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import seng201.team0.models.*;
 import seng201.team0.services.AdventureService;
-
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class AdventureServiceTest {
     private static State state;
     private final Biome biome = Biome.FOREST;
     private AdventureService adventureService;
-    //
-    static class FakeNavigator extends ScreenNavigator {
 
-        public FakeNavigator(Stage stage) {
-            super(stage);
-        }
-
-        public void launchTextEncounterScreen(State state, Choice choice){
-
-        }
+    @BeforeEach
+    void SetupTests(){
+        state = new State();
+        adventureService = new AdventureService(state,biome);
     }
 
-    @BeforeAll
-    static void setupStateNavigator(){
+    @Test
+    void TestCreateAllEncounters(){
+        adventureService.createAllEncounters();
     }
-//    @BeforeEach
-//    void SetupTests(){
-//        encounterService = new EncounterService(state,biome);
-//    }
-//
-//    @Test
-//    void TestNextEncounter(){
-////        System.out.println("state.getNavigator() = " + state.getNavigator());
-////        state.onStartAdventureCompete(biome);
-////        adventureService.startAdventure();
-//    }
+    @Test
+
+    void TestGenerateNextEncounter(){
+        assertEquals("Silk on the Road",adventureService.generateNextEncounter().getTitle());
+    }
+    @Test
+    void TestPoints(){
+        adventureService.addPoints(10);
+        state.setDifficulty(Difficulty.NORMAL);
+        assertEquals(15,adventureService.getPoints());
+        state.setDifficulty(Difficulty.HARD);
+        assertEquals(20,adventureService.getPoints());
+    }
 }

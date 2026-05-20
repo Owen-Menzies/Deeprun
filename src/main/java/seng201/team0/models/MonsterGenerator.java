@@ -41,7 +41,7 @@ public enum MonsterGenerator {
     SPIDER_BROODMOTHER(39, 6, 12, "Broodmother", "", DamageType.SPLASH_3),
 
     // ── BOSSES ────────────────────────────────────────────────────────────
-    ANCIENT_DRAGON(157, 20, 20, "Ancient Dragon", "", DamageType.SPLASH_3),
+    ANCIENT_DRAGON(157, 20, 20, "Ancient Dragon", "", DamageType.SPLASH_5),
     MORDECAI_THE_WICKED(108, 19, 28, "Mordecai the Wicked", "", DamageType.SPLASH_5),
     ARACHNIS_THE_VAST(137, 16, 24, "Arachnis the Vast", "", DamageType.SPLASH_5);
 

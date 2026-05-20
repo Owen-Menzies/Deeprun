@@ -140,12 +140,13 @@ public class AdventureService {
      * @return points accumulated by the adventure * (Difficulty multiplier + 2*(Difficulty multiplier -1))
      */
     public int getPoints() {
-        return (int) (points * ((state.getDifficulty().multiplier-1)*2+state.getDifficulty().multiplier));
+        return (int) (points * ((state.getDifficulty().multiplier-1)*2+1));
     }
     // add points to the current encounter's total
     public void addPoints(int points){
         this.points += points;
     }
+
     public void addAdventureDepth(int depth){
         adventureDepth += depth;
     }
