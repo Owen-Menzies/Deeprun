@@ -4,7 +4,7 @@ import java.util.List;
 
 /**
  * A Choice that can be made by the player in an encounter.
- * This choice displays text and subchoices for the user to pick from
+ * This choice displays text and subchoices for the user to pick from.
  */
 public class Choice  {
     private final String description;
@@ -17,7 +17,7 @@ public class Choice  {
 
     /**
      * Base class for other Choice types, and the implementation of text choices that just
-     * displays text and several options to the player
+     * displays text and several options to the player.
      * @param title of the encounter
      * @param depthIncrement increase the adventure depth by this
      * @param subchoices possible choices that can be made from this choice to form a decision tree
@@ -54,7 +54,7 @@ public class Choice  {
 
     /**
      * Changes the game state by increasing the depth of the adventure for choosing this choice
-     * starts the UI to display the text of this choice and possible subchoices
+     * starts the UI to display the text of this choice and possible subchoices.
      *
      */
 

@@ -12,7 +12,7 @@ import java.util.Random;
 /**
  * FightService contains all the logic needed for a fight, targeting, damaging, killing and storing both monsters
  * and adventurers. It does this by the runFight() which runs monster's turns and highlights the
- * active adventurer when it is the player's turn
+ * active adventurer when it is the player's turn.
  */
 public class FightService {
     private final List<Creature> turnOrder = new ArrayList<>();
@@ -30,7 +30,7 @@ public class FightService {
     /**
      * Sets up the fight:
      * creates turn order, which is the order of which different Adventurers and Monsters will take turns in
-     * creates adventurer and monster lists for easier targeting and damaging
+     * creates adventurer and monster lists for easier targeting and damaging.
      * @param state the current state of the game
      * @param choiceFight the fight information to be processed into a fight
      */
@@ -86,7 +86,7 @@ public class FightService {
 
     /**
      * Generate the target of a monsters attack using a weighted random choice,
-     * weighted by an Adventurers taunt. High taunt means more likely to be attacked by the monster linearly
+     * weighted by an Adventurers taunt. High taunt means more likely to be attacked by the monster linearly.
      * @return a specified target in the Adventurers list to be attacked by a monster
      */
     private int weightedTarget(){

@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * A class for controlling and containing the game state
+ * A class for controlling and containing the game state.
  */
 public class State {
     private int gold;
@@ -28,7 +28,7 @@ public class State {
     private final int MAX_INVENTORY_SIZE = 5;
 
     /**
-     * Instantiates state, launches the setup screen, and creates party, inventory and guild
+     * Instantiates state, launches the setup screen, and creates party, inventory and guild.
      * @param navigator the navigator used to launch all the screens in the game
      */
     public State(ScreenNavigator navigator) {
@@ -41,7 +41,7 @@ public class State {
     }
 
     /**
-     * Alternate ways of instantiating state for testing so that you can create a State without launching the screen
+     * Alternate ways of instantiating state for testing so that you can create a State without launching the screen.
      */
     public State(Storable party){
         this.party = party;
@@ -56,7 +56,7 @@ public class State {
     }
 
     /**
-     * Saves player input on first setup screen and launches the second
+     * Saves player input on first setup screen and launches the second.
      * @param name the name of the players guild
      * @param numExpeditions the amount of expeditions the player has chosen to play
      */
@@ -67,7 +67,7 @@ public class State {
     }
 
     /**
-     * Sets the players gold based on selected difficulty and launches the guild screen
+     * Sets the players gold based on selected difficulty and launches the guild screen.
      */
     public void onSetupContinuedComplete() {
         setGold(difficulty.startingGold);
@@ -75,14 +75,14 @@ public class State {
     }
 
     /**
-     * Launches the guild screen
+     * Launches the guild screen.
      */
     public void startGuildScreen() {
         navigator.launchGuildScreen(this);
     }
 
     /**
-     * Heals the entire party and launches the start adventure screen
+     * Heals the entire party and launches the start adventure screen.
      */
     public void onAdventureBegin() {
         navigator.launchStartAdventure(this);
@@ -90,14 +90,14 @@ public class State {
     }
 
     /**
-     * Launches the end of adventure screen
+     * Launches the end of adventure screen.
      */
     public void onAdventureEnd() {
         navigator.launchEndAdventure(this);
     }
 
     /**
-     * Launches the game over screen with information about why the game is over
+     * Launches the game over screen with information about why the game is over.
      * @param win A boolean that is true if the player won the game and false if they lost
      * @param cannotAffordExpedition a boolean that is true if the game ended because the player could not afford to pay
      *                               any of their adventurers for the next expedition
@@ -107,7 +107,7 @@ public class State {
     }
 
     /**
-     * Launches the fight screen
+     * Launches the fight screen.
      * @param fightService the service class used for fight logic
      */
     public void startFightScreen(FightService fightService){
@@ -123,7 +123,7 @@ public class State {
         startFightScreen(fightService);
     }
     /**
-     * Launches the text encounter screen
+     * Launches the text encounter screen.
      * @param choice A Choice containing all the relevant information to run the text encounter
      */
     public void startTextEncounter(Choice choice ){
@@ -131,7 +131,7 @@ public class State {
     }
 
     /**
-     * Launches the reward screen
+     * Launches the reward screen.
      * @param rewardGold the amount of gold gained in the event or fight
      * @param rewardItems the items gained in the event or fight
      * @param description the flavour text describing what happened after the event or fight
@@ -139,13 +139,17 @@ public class State {
     public void startRewardScreen(int rewardGold, List<Item> rewardItems, String description) {navigator.launchRewardScreen(this, rewardGold, rewardItems, description);}
 
     /**
-     * Creates an adventure service based on biome and starts the adventure
+     * Creates an adventure service based on biome and starts the adventure.
      * @param biome the players selected biome
      */
     public void onStartAdventureCompete(Biome biome) {
         adventureService = new AdventureService(this,biome);
         generateNextEncounter();
     }
+
+    /**
+     * Generates the next encounter in an adventure.
+     */
     public void generateNextEncounter(){
         Choice choice = adventureService.generateNextEncounter();
         choice.runEvent();
@@ -201,7 +205,7 @@ public class State {
     }
 
     /**
-     * Checks if any of the adventurers in party have 0 or less health, removes them from party if so
+     * Checks if any of the adventurers in party have 0 or less health, removes them from party if so.
      */
     public void checkDeaths(){
         int count = 0;
@@ -217,7 +221,7 @@ public class State {
     }
 
     /**
-     * Sets entire party's current health to their max health
+     * Sets entire party's current health to their max health.
      */
     public void healEntirePartyFull(){
         for (Object adventurer : party.getAllObjects()){
@@ -227,7 +231,7 @@ public class State {
     }
 
     /**
-     * adds an adventurer to party if there is space
+     * adds an adventurer to party if there is space.
      * @param adventurer the adventurer to be added
      * @return true if there is space for the adventurer, false otherwise
      */
@@ -241,7 +245,7 @@ public class State {
     }
 
     /**
-     * Removes the adventurer at index if there is more than 1 adventurer in party
+     * Removes the adventurer at index if there is more than 1 adventurer in party.
      * @param index the index of the adventurer to be removed
      * @return true if there is more than 1 adventurer in the party, false otherwise
      */
@@ -255,7 +259,7 @@ public class State {
     }
 
     /**
-     * Swaps the adventurer at index with the supplied adventurer
+     * Swaps the adventurer at index with the supplied adventurer.
      * @param index the index of the adventurer to be swapped
      * @param adventurer the adventurer to replace the swapped adventurer
      * @return the adventurer at index
@@ -270,7 +274,7 @@ public class State {
     }
 
     /**
-     * Gets the adventurer at the supplied index
+     * Gets the adventurer at the supplied index.
      * @param index the index of the desired adventurer
      * @return the adventurer at index
      */
@@ -279,7 +283,7 @@ public class State {
     }
 
     /**
-     * Removes gold if the player has more than or equal to the price
+     * Removes gold if the player has more than or equal to the price.
      * @param price the price of the purchase
      * @return true if gold is greater or equal to the price, false otherwise
      */
@@ -296,7 +300,7 @@ public class State {
     }
 
     /**
-     * Generates a random item
+     * Generates a random item.
      * @return a random item
      */
     public Item generateItem() {
@@ -341,7 +345,7 @@ public class State {
     public int getInventorySize() {return inventory.getSize();}
 
     /**
-     * Adds item to inventory if there is space
+     * Adds item to inventory if there is space.
      * @param item the item to be added
      * @return true if there is space, else otherwise
      */

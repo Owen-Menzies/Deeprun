@@ -3,6 +3,9 @@ package seng201.team0.models;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * A class for generating random Item objects.
+ */
 public class ItemGenerator {
     private static final int MAXHEALTHRANGE = 10;
     private static final int DAMAGERANGE = 10;
@@ -50,11 +53,18 @@ public class ItemGenerator {
             "Boots", "Cloak", "Mail", "Plate", "Bracers"
     );
 
+    /**
+     * Instantiates ItemGenerator.
+     * @param rand the seeded Random used in the game
+     */
     public ItemGenerator(Random rand) {
         this.rand = rand;
     }
 
-    // Randomizes item type then returns an item of that type
+    /**
+     * Generates an Item of a random type.
+     * @return an Item of a random type
+     */
     public Item generateItem() {
         int num = rand.nextInt(4);
         switch (num) {
@@ -67,7 +77,10 @@ public class ItemGenerator {
         return generatePotionItem();
     }
 
-    // Returns a random item rarity
+    /**
+     * Generates a random ItemRarity.
+     * @return a random ItemRarity
+     */
     public ItemRarity getRarity() {
         int num =  rand.nextInt(1, 100);
         if (num < COMMONCHANCE) {
@@ -81,7 +94,11 @@ public class ItemGenerator {
         }
     }
 
-    // Returns a cost based on rarity, higher rarity = higher cost
+    /**
+     * Generates a random purchase cost based on rarity/
+     * @param rarity the Item's rarity
+     * @return an int for the Item's cost
+     */
     public int generateCost(ItemRarity rarity) {
         int cost = rand.nextInt(1,COSTRANGE);
         switch (rarity) {
@@ -93,7 +110,11 @@ public class ItemGenerator {
         return cost;
     }
 
-    // Returns maxHealth getting better with rarity
+    /**
+     * Generates a random maxHealth stat based on rarity.
+     * @param rarity the Item's rarity
+     * @return an int for the Item's maxHealth stat
+     */
     public int generateMaxHealth(ItemRarity rarity) {
         int maxHealth = rand.nextInt(MAXHEALTHRANGE);
         switch (rarity) {
@@ -105,7 +126,11 @@ public class ItemGenerator {
         return maxHealth;
     }
 
-    // Returns damage getting better with rarity
+    /**
+     * Generates a random damage stat based on rarity.
+     * @param rarity the Item's rarity
+     * @return an int for the Item's damage stat
+     */
     public int generateDamage(ItemRarity rarity) {
         int damage = rand.nextInt(DAMAGERANGE);
         switch (rarity) {
@@ -117,7 +142,11 @@ public class ItemGenerator {
         return damage;
     }
 
-    // Generates a damage type for weapons. Common weapons can only be single target.
+    /**
+     * Generates a random DamageType based on rarity. Common weapons can only be single target
+     * @param rarity the Item's rarity
+     * @return a random DamageType for the Item
+     */
     public DamageType generateDamageType(ItemRarity rarity) {
         if (rarity == ItemRarity.COMMON) {
             return DamageType.SINGLE;
@@ -134,7 +163,14 @@ public class ItemGenerator {
         }
     }
 
-    // Generates a random name based on rarity and item type
+    //
+
+    /**
+     * Generates a random name based on rarity and item type.
+     * @param rarity the ItemRarity of the item
+     * @param type the ItemType of the item
+     * @return a name describing the item
+     */
     public String generateName(ItemRarity rarity, ItemType type) {
         StringBuilder sb = new StringBuilder();
         switch (rarity) {
@@ -153,7 +189,10 @@ public class ItemGenerator {
         return sb.append(suffix).toString();
     }
 
-    // Generates a random item of armour type
+    /**
+     * Generates a random item of armour type.
+     * @return an Item of ItemType ARMOUR
+     */
     public Item generateArmourItem() {
         ItemRarity rarity = getRarity();
         int maxHealth = generateMaxHealth(rarity);
@@ -165,7 +204,10 @@ public class ItemGenerator {
         return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ARMOUR, null, rarity, name);
     }
 
-    // Generates a random item of enchantment type
+    /**
+     * Generates a random item of enchantment type.
+     * @return an Item of ItemType ENCHANTMENT
+     */
     public Item generateEnchantmentItem() {
         ItemRarity rarity = getRarity();
         int maxHealth = generateMaxHealth(rarity);
@@ -177,7 +219,10 @@ public class ItemGenerator {
         return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ENCHANTMENT, null, rarity, name);
     }
 
-    // Generates a random item of weapon type
+    /**
+     * Generates a random item of weapon type.
+     * @return an Item of ItemType WEAPON
+     */
     public Item generateWeaponItem() {
         ItemRarity rarity = getRarity();
         int maxHealth = 0;
@@ -190,7 +235,10 @@ public class ItemGenerator {
         return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.WEAPON, damageType, rarity, name);
     }
 
-    // generates a random potion item
+    /**
+     * Generates a random item of potion type.
+     * @return an Item of ItemType POTION
+     */
     public Item generatePotionItem() {
         int potionType = rand.nextInt(3);
         int maxHealth = 0;
@@ -206,6 +254,11 @@ public class ItemGenerator {
         }
         return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,null, ItemRarity.COMMON,name);
     }
+
+    /**
+     * Generates a null item.
+     * @return an Item with -1 for all stats and null for all descriptors
+     */
     public Item generateNullItem(){
         return new Item(-1,-1,-1,-1,-1,-1,null,null,null,null);
 

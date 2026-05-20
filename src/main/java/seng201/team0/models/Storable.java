@@ -12,12 +12,22 @@ public class Storable {
     private final List<Object> objects = new ArrayList<>();
     private final int maxSize;
 
+    /**
+     * Instantiates Storable.
+     * @param maxSize the maximum number of objects Storable can contain
+     */
     public Storable(int maxSize) {
         this.maxSize = maxSize;
 
     }
 
-    // check if index is within a range of start to end
+    /**
+     * Checks if index is within a range of start to end inclusive.
+     * @param index the desired index
+     * @param start the lower bound
+     * @param end the upper bound
+     * @throws IndexOutOfBoundsException if index in not contained between start and end
+     */
     private void withinRange(int index, int start, int end) throws IndexOutOfBoundsException{
         // checks if the index is between the start and end values inclusive
         // also checks if end > -1 which is common if size - 1 is -1
@@ -26,6 +36,12 @@ public class Storable {
         }
     }
     // overload for more common 0 to end case
+
+    /**
+     * Overloading for 0 to maxSize of Storable.
+     * @param index the desired index
+     * @throws IndexOutOfBoundsException
+     */
     private void withinRange(int index) throws IndexOutOfBoundsException{
 //        checks if the index is between 0 and maxSize - 1 (4) inclusive
         if (index < 0 || index >= maxSize){
@@ -37,12 +53,23 @@ public class Storable {
         return objects.size();
     }
 
+    /**
+     * Adds object to specific index, replacing what was there previously.
+     * @param object the object to be added to Storable
+     * @param index the index to add object to
+     */
     public void addObject(Object object, int index) {
         withinRange(index,0,objects.size()-1);
         objects.set(index,object);
     }
 
     //  Overloading
+
+    /**
+     * Adds object to end of Storable.
+     * @param object the object to be added
+     * @throws IndexOutOfBoundsException if Storable is at it's maxSize
+     */
     public void addObject(Object object) throws IndexOutOfBoundsException{
 
         if (objects.size() == maxSize) {
@@ -52,6 +79,12 @@ public class Storable {
 
     }
 
+    /**
+     * Removes the object at index.
+     * @param index the index of the object to remove
+     * @return the object removed
+     * @throws IndexOutOfBoundsException if index is out of range of Storable
+     */
     public Object removeObject(int index) throws IndexOutOfBoundsException{
         withinRange(index,0,objects.size()-1);
         return objects.remove(index);
@@ -63,7 +96,6 @@ public class Storable {
         return objects;
     }
 
-    // overloading
     public Object getObject(int index) throws IndexOutOfBoundsException{
         withinRange(index);
         return objects.get(index);

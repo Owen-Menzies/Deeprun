@@ -3,6 +3,6 @@ package seng201.team0.models;
 // Just a label as item and adventurer have zero similar fields
 
 /**
- * An object that can be stored with Storable
+ * An object that can be stored with Storable.
  */
 public interface Object {}

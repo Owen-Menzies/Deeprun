@@ -2,6 +2,9 @@ package seng201.team0.models;
 
 import java.util.Random;
 
+/**
+ * A utility class used to generate names for Adventurers.
+ */
 public class NameGenerator {
     static final String[] ADVENTURERNAMES = {
             "Aelar", "Tharion", "Lyraen", "Kaelith", "Draeven",
@@ -28,11 +31,19 @@ public class NameGenerator {
     private Random rand;
     private int adventurerNameSize;
 
+    /**
+     * Instantiates NameGenerator.
+     * @param rand the Random object of the game
+     */
     public NameGenerator(Random rand) {
         this.rand = rand;
         adventurerNameSize = ADVENTURERNAMES.length;
     }
 
+    /**
+     * Generates a name from ADVENTURERNAMES.
+     * @return a String of a name for an Adventurer
+     */
     public String generateAdventurerName(){
         int index = rand.nextInt(adventurerNameSize);
         return ADVENTURERNAMES[index];

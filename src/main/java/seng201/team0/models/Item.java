@@ -1,7 +1,7 @@
 package seng201.team0.models;
 
 /**
- * A record storing the buffs an item gives an adventurer
+ * A record storing the buffs an item gives an adventurer.
  * @param damage the amount the item increases the adventurers damage by
  * @param maxHealth the amount the item increases the adventurers maxHealth by
  * @param currentHealth the amount the item restores the adventurers currentHealth by

@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * Enum of all monsters.
- * Monsters are creatures that can fight Adventurers
+ * Monsters are creatures that can fight Adventurers.
  */
 public enum MonsterGenerator {
     // ── COMMONS ───────────────────────────────────────────────────────────

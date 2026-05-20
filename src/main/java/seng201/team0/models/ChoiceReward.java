@@ -8,7 +8,7 @@ import java.util.Random;
 /**
  * For rewarding the player when they do something worth rewards.
  * i.e. winning a fight or selecting certain options in an encounter.
- * Non-deterministic
+ * Non-deterministic.
  */
 public class ChoiceReward extends Choice {
     private final int rewardGold;
@@ -19,7 +19,7 @@ public class ChoiceReward extends Choice {
     private final int points;
 
     /**
-     * Creates a ChoiceReward object that, when executed through runEvent, starts the RewardScreen to reward the player
+     * Creates a ChoiceReward object that, when executed through runEvent, starts the RewardScreen to reward the player.
      * @param title title displayed
      * @param depthIncrement Change the game state by increasing the depth of the encounterService
      * @param subchoices A List of subchoices for potential future subsequent choices
@@ -50,7 +50,7 @@ public class ChoiceReward extends Choice {
     }
 
     /**
-     * Generate a random amount of gold, from a non-negative Gaussian distribution
+     * Generate a random amount of gold, from a non-negative Gaussian distribution.
      * @return amount of gold generated
      */
     public int getRewardGold() {
@@ -62,7 +62,7 @@ public class ChoiceReward extends Choice {
     /**
      * return a List of Items to be used as a reward. Items in rewardItems are guaranteed,
      * 1 item from rewardRandomItems will be picked, and if it is the null item, it will not be
-     * added to the list
+     * added to the list.
      * @return List of Items to be added to the player's inventory
      */
     public List<Item> getRewardItems() {
@@ -98,7 +98,7 @@ public class ChoiceReward extends Choice {
 
     /**
      * Change the game state by incrementing depth and adding the individual encounters points score
-     * and open the reward screen with the rewards
+     * and open the reward screen with the rewards.
      */
     @Override
     public void runEvent() {

@@ -110,7 +110,7 @@ public class Creature {
     }
 
     /**
-     * Decrease the max health of a creature, and the current health if it would be above the new max health
+     * Decrease the max health of a creature, and the current health if it would be above the new max health.
      * @param maxHealth amount to increase
      * @throws IllegalArgumentException if it would make the new max health less than or equal to 0
      */
@@ -129,7 +129,7 @@ public class Creature {
     }
 
     /**
-     * Damage a creature by an amount, and check if its now dead
+     * Damage a creature by an amount, and check if its now dead.
      * @param dealt amount of damage to deal
      * @return true if creature is now dead, else false
      */
@@ -143,7 +143,7 @@ public class Creature {
     }
 
     /**
-     * Heal the Creature the given damage, up to their max health
+     * Heal the Creature the given damage, up to their max health.
      * @param heal int amount to heal
      */
     public void healDamage(int heal){

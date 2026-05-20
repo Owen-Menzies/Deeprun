@@ -64,7 +64,7 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * removes the stats of the item from the adventurer
+     * removes the stats of the item from the adventurer.
      * @param item item to remove stats of
      */
     public void decreaseStats(Item item){
@@ -75,7 +75,7 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * Adds the stats of the item to the adventurer
+     * Adds the stats of the item to the adventurer.
      * @param item item to add stats of
      */
     public void increaseStats(Item item){
@@ -87,8 +87,8 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * adds taunt to the adventurer
-     * @param taunt int
+     * adds taunt to the adventurer.
+     * @param taunt integer to be added to adventurer taunt value
      */
     public void addTaunt(int taunt) {
         isValid(taunt);
@@ -96,8 +96,8 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * removes taunt from the adventurer
-     * @param taunt int
+     * removes taunt from the adventurer.
+     * @param taunt integer to be removed to adventurer taunt value
      */
     public void subtractTaunt(int taunt){
         isValid(this.taunt,taunt);
@@ -105,8 +105,8 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * check that the item is not null
-     * @param item Item
+     * check that the item is not null.
+     * @param item Item to be checked if null
      * @throws NullPointerException if item is not null
      */
     private void isNull(Item item) throws NullPointerException{
@@ -117,8 +117,8 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * Checks that the item is null, if it is throw NullPointerException
-     * @param item Item
+     * Checks that the item is null, if it is throw NullPointerException.
+     * @param item Item to be checked if not null
      * @throws NullPointerException if item is null
      */
     private void isNotNull(Item item) throws NullPointerException{
@@ -129,54 +129,54 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * Get the enchantment
-     * @return Item
+     * Get the enchantment.
+     * @return Adventurers enchantment
      */
     public Item getEnchantment() {
         return enchantment;
     }
 
     /**
-     * Get the armour
-     * @return Item
+     * Get the armour.
+     * @return Adventurers armour
      */
     public Item getArmour() {
         return armour;
     }
 
     /**
-     * get the weapon
-     * @return Item
+     * Get the weapon.
+     * @return Adventurers weapon
      */
     public Item getWeapon(){
         
         return weapon;
     }
 
-    /** get the pay
-     *
-     * @return int
+    /**
+     * Get the pay.
+     * @return int of adventurers pay
      */
     public int getPay() {
         return pay;
     }
 
-    /** increase the pay
-     *
-     * @param change int
+    /**
+     * Increase the pay.
+     * @param change int of amount to change Adventurers pay by
      */
     public void changePay(int change) {
         this.pay = pay + change;
     }
 
-    /** get the cost
-     *
-     * @return int
+    /**
+     * Get the cost.
+     * @return int of Adventurers hiring cost
      */
     public int getCost() { return cost; }
 
-    /** remove the enchantment Item
-     *
+    /**
+     * Remove the enchantment Item.
      */
     public void removeEnchantment(){
         isNotNull(enchantment);
@@ -184,8 +184,8 @@ public class Adventurer extends Creature implements Object {
         enchantment = null;
     }
 
-    /** remove the Armour Item
-     *
+    /**
+     * Remove the Armour Item.
      */
     public void removeArmour(){
         isNotNull(armour);
@@ -193,8 +193,8 @@ public class Adventurer extends Creature implements Object {
         armour = null;
     }
 
-    /** remove the weapon Item
-     *
+    /**
+     * Remove the weapon Item.
      */
     public void removeWeapon(){
         isNotNull(weapon);
@@ -203,8 +203,8 @@ public class Adventurer extends Creature implements Object {
         setDamageType(DamageType.SINGLE);
     }
 
-    /** Set the enchantment Item
-     *
+    /**
+     * Set the enchantment Item.
      * @param enchantment sets the enchantment item to this
      * @throws IllegalArgumentException if the item is not an enchantment
      */
@@ -218,8 +218,8 @@ public class Adventurer extends Creature implements Object {
         increaseStats(enchantment);
     }
 
-    /** Set the Armour Item
-     *
+    /**
+     * Set the Armour Item.
      * @param armour sets the Armour item to this
      * @throws IllegalArgumentException if the item is not an Armour
      */
@@ -233,8 +233,8 @@ public class Adventurer extends Creature implements Object {
         increaseStats(armour);
     }
 
-    /** Set the weapon Item
-     *
+    /**
+     * Set the weapon Item.
      * @param weapon sets the weapon to this
      * @throws IllegalArgumentException if the item is not a weapon
      */
@@ -249,7 +249,8 @@ public class Adventurer extends Creature implements Object {
         increaseStats(weapon);
     }
 
-    /** swaps the enchantment Item
+    /**
+     * Swaps the enchantment Item.
      * @param enchantment sets the enchantment to this
      * @return currentItem that the adventurer has
      * @throws IllegalArgumentException if either current enchantment or future enchantment is null
@@ -268,10 +269,10 @@ public class Adventurer extends Creature implements Object {
         return currentItem;
     }
 
-    /** swaps the weapon Item
-     *
+    /**
+     * Swaps the weapon Item.
      * @param weapon weapon to equip
-     * @return weapon to return
+     * @return Adventurers original equipped weapon
      * @throws IllegalArgumentException if either current weapon or future weapon is null
      */
     public Item swapWeapon(Item weapon) throws IllegalArgumentException{
@@ -287,10 +288,10 @@ public class Adventurer extends Creature implements Object {
         setDamageType(weapon.damageType());
         return currentItem;
     }
-    /** swaps the armour Item
-     *
+    /**
+     * Swaps the armour Item.
      * @param armour armour to equip
-     * @return armour to return
+     * @return Adventurers original equipped armour
      * @throws IllegalArgumentException if either current armour or future armour is null
      */
     public Item swapArmour(Item armour) throws IllegalArgumentException{
@@ -306,8 +307,8 @@ public class Adventurer extends Creature implements Object {
         return currentItem;
     }
 
-    /** use a potion on the adventurer
-     *
+    /**
+     * Use a potion on the adventurer.
      * @param potion Item to use on the adventurer
      * @throws IllegalArgumentException if the potion passed in is not of ItemType.POTION
      */
@@ -320,8 +321,8 @@ public class Adventurer extends Creature implements Object {
     }
 
     /**
-     * get the taunt of an adventurer
-     * @return taunt
+     * get the taunt of an adventurer.
+     * @return adventurers taunt
      */
     public int getTaunt() {
         return Math.max(taunt, 0);

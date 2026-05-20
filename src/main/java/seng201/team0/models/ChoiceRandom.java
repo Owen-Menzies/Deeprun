@@ -17,7 +17,7 @@ public class ChoiceRandom extends Choice {
     }
 
     /**
-     * pick a random choice from the Map subchoices by weight and run the choice
+     * pick a random choice from the Map subchoices by weight and run the choice.
      */
     @Override
     public void runEvent() {

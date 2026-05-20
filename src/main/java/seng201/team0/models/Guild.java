@@ -6,7 +6,7 @@ import java.util.Map;
 
 /**
  * A model for handling all the information held inside the guild, like storage items, reserve adventurers, shop items,
- * and adventurers for hire
+ * and adventurers for hire.
  */
 public class Guild {
     static final int MAX_RESERVE_SIZE = 5;
@@ -43,7 +43,7 @@ public class Guild {
     public int getAvailableAdventurersSize() {return availableAdventurers.size();}
 
     /**
-     * Randomly generates 5 items to be sold in the market
+     * Randomly generates 5 items to be sold in the market.
      */
     public void refreshItems() {
         shopItems = new ArrayList<>();
@@ -53,7 +53,7 @@ public class Guild {
     }
 
     /**
-     * Randomly generates 5 adventurers to be hired in the market
+     * Randomly generates 5 adventurers to be hired in the market.
      */
     public void refreshAdventurers() {
         availableAdventurers = new ArrayList<>();
@@ -63,7 +63,7 @@ public class Guild {
     }
 
     /**
-     * generates the items and adventurers in the shop
+     * generates the items and adventurers in the shop.
      */
     public void initializeMarket() {
         refreshItems();
@@ -71,7 +71,7 @@ public class Guild {
     }
 
     /**
-     * gets the adventurer at index in reserves
+     * gets the adventurer at index in reserves.
      * @param index the index of the desired adventurer
      * @return the adventurer at index
      * @throws IndexOutOfBoundsException if index is larger than the size of reserves
@@ -85,7 +85,7 @@ public class Guild {
     }
 
     /**
-     * replaces the adventurer in storage at index with the supplied adventurer
+     * replaces the adventurer in storage at index with the supplied adventurer.
      * @param index the index of the item that is being replaced
      * @param adventurer the adventurer that is replacing the adventurer in reserves
      * @return the adventurer that was replaced
@@ -97,7 +97,7 @@ public class Guild {
     }
 
     /**
-     * replaces the item in storage at index with the supplied item
+     * replaces the item in storage at index with the supplied item.
      * @param index the index of the item that is being replaced
      * @param item the item that is replacing the item in storage
      * @return the item that was replaced
@@ -109,7 +109,7 @@ public class Guild {
     }
 
     /**
-     * Purchases the supplied adventurer
+     * Purchases the supplied adventurer.
      * @param adventurer the adventurer to be purchased
      * @return false if players gold is less than the price or the party and reserves are full, true otherwise
      */
@@ -129,7 +129,7 @@ public class Guild {
     }
 
     /**
-     * Purchases the supplied item
+     * Purchases the supplied item.
      * @param item the item to be purchased
      * @return false if players gold is less than the price, true otherwise
      */
@@ -145,7 +145,7 @@ public class Guild {
     }
 
     /**
-     * Adds supplied adventurer to reserves if there is space
+     * Adds supplied adventurer to reserves if there is space.
      * @param adventurer the adventurer to be added
      * @return returns false if there is no space for the adventurer, true otherwise
      */
@@ -159,7 +159,7 @@ public class Guild {
     }
 
     /**
-     * adds supplied item to storage
+     * adds supplied item to storage.
      * @param item the item to be added to storage
      */
     public void addItemToStorage(Item item) {
@@ -167,7 +167,7 @@ public class Guild {
     }
 
     /**
-     * removes the adventurer at index from reserve adventurer
+     * removes the adventurer at index from reserve adventurer.
      * @param index the index of the adventurer to remove
      */
     public void fireReserveAdventurer(int index) {

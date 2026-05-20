@@ -6,7 +6,7 @@ import java.util.*;
 
 /**
  * Creates different encounters.
- * uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore and fights and rewards respectively
+ * Uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore and fights and rewards respectively.
  */
 public class EncounterGenerator {
     private List<Encounter> encounters;
@@ -17,7 +17,7 @@ public class EncounterGenerator {
 
     /**
      *
-     * @param adventureService encounterService for Choice, ChoiceFight, ChoiceRandom and ChoiceReward to use
+     * @param adventureService encounterService for Choice, ChoiceFight, ChoiceRandom and ChoiceReward to use.
      * @param state state for Choice, ChoiceFight, ChoiceRandom and ChoiceReward to use
      */
     public EncounterGenerator(AdventureService adventureService, State state) {

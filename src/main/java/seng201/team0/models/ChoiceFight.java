@@ -18,7 +18,7 @@ public class ChoiceFight extends Choice {
 
     /**
      * A choice that starts a fight between the player and their Adventurers from the party,
-     * and the Monsters in this FightChoice
+     * and the Monsters in this FightChoice.
      * @param title of the fight
      * @param depthIncrement increase the depth of the adventurer
      * @param subchoices potential subChoices to run after the fight, not implemented
@@ -50,7 +50,7 @@ public class ChoiceFight extends Choice {
 
     /**
      * Increment the depth in the game state.
-     * Start the fight encounter
+     * Start the fight encounter.
      */
     @Override
     public void runEvent() {
@@ -60,7 +60,7 @@ public class ChoiceFight extends Choice {
     }
 
     /**
-     * run the reward for the fight
+     * run the reward for the fight.
      */
     public void runReward(){
         reward.runEvent();
