@@ -25,8 +25,13 @@ public class TextEncounterController extends ScreenController{
     @FXML
     public Button Option3Button;
     private List<Button> optionButtons;
-
     private Choice choice;
+
+    /**
+     * Instantiates the TextEncounterController.
+     * @param state the current State of the game
+     * @param choice a Choice describing the text encounter to be displayed
+     */
     protected TextEncounterController(State state, Choice choice) {
         super(state);
         this.choice = choice;
@@ -67,16 +72,18 @@ public class TextEncounterController extends ScreenController{
         return "Encounter";
     }
 
-    public void onOption1Pressed(ActionEvent actionEvent) {
+    @FXML
+    public void onOption1Pressed() {
         choice.getSubchoices().getFirst().runEvent();
     }
 
-    public void onOption2Pressed(ActionEvent actionEvent) {
+    @FXML
+    public void onOption2Pressed() {
         choice.getSubchoices().get(1).runEvent();
-
     }
 
-    public void onOption3Pressed(ActionEvent actionEvent) {
+    @FXML
+    public void onOption3Pressed() {
         choice.getSubchoices().getLast().runEvent();
 
     }

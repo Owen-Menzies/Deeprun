@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * A class for controlling the gui of the reward screen
+ * A class for controlling the gui of the reward screen.
  */
 public class RewardScreenController extends ScreenController {
     @FXML Label infoLabel1;
@@ -44,7 +44,7 @@ public class RewardScreenController extends ScreenController {
     private String description;
 
     /**
-     * Instantiates the RewardScreenController
+     * Instantiates the RewardScreenController.
      * @param state the state of the game
      * @param rewardGold the amount of gold gained from the previous fight or event
      * @param rewardItems the items gained from the previous fight or event
@@ -58,7 +58,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Initializes the gui to display current gold, rewardGold, and to display inventory and reward items
+     * Instantiates the gui to display current gold, rewardGold, and to display inventory and reward items.
      */
     public void initialize() {
         inventoryButtons.add(inventory1);
@@ -76,7 +76,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Triggers the next encounter
+     * Triggers the next encounter.
      */
     @FXML void onContinue() {
         getState().generateNextEncounter();
@@ -84,7 +84,7 @@ public class RewardScreenController extends ScreenController {
 
     /**
      * Triggers equipping mode and displays relevant gui if not in equipping mode. Exits equipping mode if already in it
-     * and resets gui
+     * and resets gui.
      */
     @FXML void onUse() {
         if (inventoryShowingItems) {
@@ -115,7 +115,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Sets action buttons to their default state
+     * Sets action buttons to their default state.
      */
     @FXML void setActionButtons() {
         actionButton1.setDisable(false);
@@ -127,7 +127,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Uses and removes potion on party adventurer at index
+     * Uses and removes potion on party adventurer at index.
      * @param index the index of the party adventurer
      */
     @FXML void usePotion(int index) {
@@ -142,7 +142,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Discards the selected items
+     * Discards the selected items.
      */
     @FXML void onDiscard() {
         if (inventoryShowingItems) {
@@ -160,7 +160,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Moves item reward into inventory if there is space
+     * Moves item reward into inventory if there is space.
      */
     @FXML void onTake() {
         if (inventoryShowingItems) {
@@ -192,7 +192,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Sets bottom buttons to display inventory items
+     * Sets bottom buttons to display inventory items.
      */
     @FXML void setBottomButtons() {
         if (inventoryShowingItems) {
@@ -225,7 +225,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Sets top buttons to display item rewards
+     * Sets top buttons to display item rewards.
      */
     @FXML void setItemRewardButtons() {
         if (rewardItems.size() == 2) {
@@ -250,7 +250,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Calls updateRewardSelected if previously unselected and deselectReward if previously selected
+     * Calls updateRewardSelected if previously unselected and deselectReward if previously selected.
      */
     @FXML void onItemReward1() {
         if (inventoryShowingItems) {
@@ -276,7 +276,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Calls updateInventorySelected if previously unselected and deselectInventoryIndex if previously selected
+     * Calls updateInventorySelected if previously unselected and deselectInventoryIndex if previously selected.
      */
     @FXML void onInventory1() {
         if (inventoryShowingItems) {
@@ -335,7 +335,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Updates selectedInventroyItem to index, deselecting all other buttons
+     * Updates selectedInventroyItem to index, deselecting all other buttons.
      * @param index the index of the selected inventory button
      */
     @FXML void updateInventorySelected(int index) {
@@ -347,7 +347,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Updates selectedRewardItem to index, deselecting all other buttons
+     * Updates selectedRewardItem to index, deselecting all other buttons.
      * @param index the index of the selected reward button
      */
     @FXML void updateRewardSelected(int index) {
@@ -358,7 +358,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * deselects inventory button at index
+     * deselects inventory button at index.
      * @param index the index of the inventory button
      */
     @FXML void deselectInventoryIndex(int index) {
@@ -367,7 +367,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * deselects all reward buttons
+     * deselects all reward buttons.
      */
     @FXML void deselectReward() {
         selectedRewardItem = 3;
@@ -376,7 +376,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * deselects all inventory button
+     * deselects all inventory button.
      */
     @FXML void deselectAll() {
         for (int i = 0; i < 5; i++) {
@@ -385,7 +385,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * resets all informational labels to display the flavour text description
+     * resets all informational labels to display the flavour text description.
      */
     @FXML void resetText() {
         infoLabel1.setText("");
@@ -399,7 +399,7 @@ public class RewardScreenController extends ScreenController {
 
     /**
      * Calls onHover with relevant inventory item if not in equipping mode and calls onHoverAdventurer with relevant
-     * item if in equipping mode
+     * item if in equipping mode.
      */
     @FXML void onInventoryHover1() {
         if (inventoryShowingItems) {
@@ -438,13 +438,13 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Call onHover with relevant reward item
+     * Call onHover with relevant reward item.
      */
     @FXML void onRewardHover1() {onHover(rewardItems.get(0));}
     @FXML void onRewardHover2() {onHover(rewardItems.get(1));}
 
     /**
-     * Displays information about the supplied item on info labels
+     * Displays information about the supplied item on info labels.
      * @param item the item being displayed
      */
     @FXML void onHover(Item item) {
@@ -477,7 +477,7 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Displays information about the supplied adventurer on info labels
+     * Displays information about the supplied adventurer on info labels.
      * @param adventurer the adventurer being displayed
      */
     @FXML void onHoverAdventurer(Adventurer adventurer) {
@@ -502,7 +502,7 @@ public class RewardScreenController extends ScreenController {
 
     /**
      * Launches game over screen in a win state if finishing the expedition puts the player at the maximum expedition.
-     * Otherwise, launches guild screen
+     * Otherwise, launches guild screen.
      */
     @FXML
     public void onEndAdventure() {

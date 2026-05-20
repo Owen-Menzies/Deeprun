@@ -13,6 +13,9 @@ import seng201.team0.services.FightService;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * A class used for launching individual screens and holding the window that the game takes place in.
+ */
 public class ScreenNavigator {
 
     private final Stage stage;
@@ -20,6 +23,10 @@ public class ScreenNavigator {
     private final BorderPane rootPane;
 
 
+    /**
+     * Instantiates the ScreenNavigator.
+     * @param stage The window the game takes place in
+     */
     public ScreenNavigator(Stage stage) {
         this.stage = stage;
 
@@ -32,7 +39,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the first setup screen
+     * Launches the first setup screen.
      * @param state the current state of the game
      */
     public void launchSetupScreen(State state) {
@@ -41,7 +48,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the second setup screen
+     * Launches the second setup screen.
      * @param state the current state of the game
      */
     public void launchSetupContinuedScreen(State state) {
@@ -50,7 +57,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the guild screen
+     * Launches the guild screen.
      * @param state the current state of the game
      */
     public void launchGuildScreen(State state) {
@@ -59,7 +66,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the text encounter screen
+     * Launches the text encounter screen.
      * @param state the current state of the game
      * @param choice a Choice that contains all the relevant information for an event or fight
      */
@@ -69,7 +76,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the start adventure screen
+     * Launches the start adventure screen.
      * @param state the current state of the game
      */
     public void launchStartAdventure(State state) {
@@ -78,7 +85,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the fight screen
+     * Launches the fight screen.
      * @param state the current state of the game
      * @param fightService a service that handles all of the logic for the fight
      */
@@ -90,7 +97,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the reward screen
+     * Launches the reward screen.
      * @param state the current state of the game
      * @param rewardGold the gold obtained from the fight or event
      * @param rewardItems the items obtained from the fight or event
@@ -102,7 +109,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the end of adventure screen
+     * Launches the end of adventure screen.
      * @param state the current state of the game
      */
     public void launchEndAdventure(State state) {
@@ -111,7 +118,7 @@ public class ScreenNavigator {
     }
 
     /**
-     * Launches the end of game screen
+     * Launches the end of game screen.
      * @param state the current state of the game
      * @param win true if player won game, false if they lost
      * @param cannotAffordExpedition true if the player lost by not being able to afford the next adventure, false

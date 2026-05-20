@@ -8,6 +8,9 @@ import seng201.team0.models.State;
 
 import java.util.ArrayList;
 
+/**
+ * A controller for the gui on the second setup screen.
+ */
 public class SetupContinuedScreenController extends ScreenController {
     @FXML
     private Button easyButton;
@@ -43,12 +46,16 @@ public class SetupContinuedScreenController extends ScreenController {
     private ArrayList<Adventurer> adventurerOptions = new ArrayList<>();
     private ArrayList<Adventurer> selectedAdventurers = new ArrayList<>();
 
+    /**
+     * Instantiates the SetupContinuedScreenController.
+     * @param state the current state of the game
+     */
     protected SetupContinuedScreenController(State state) {
         super(state);
     }
 
     /**
-     * Initializes the buttons to display a list of possible adventurers to choose from
+     * Initializes the buttons to display a list of possible adventurers to choose from.
      */
     @FXML
     public void initialize() {
@@ -65,7 +72,7 @@ public class SetupContinuedScreenController extends ScreenController {
 
     /**
      * Adds the selected adventurers to the players party if they have selected a difficulty and three adventurers, then
-     * launches the guild screen
+     * launches the guild screen.
      */
     @FXML
     public void onSetupConfirmed() {
@@ -79,7 +86,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Sets game difficulty to easy, selects the easy button, and deselects all other buttons
+     * Sets game difficulty to easy, selects the easy button, and deselects all other buttons.
      */
     @FXML
     public void easySelected() {
@@ -90,7 +97,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Sets game difficulty to normal, selects the normal button, and deselects all other buttons
+     * Sets game difficulty to normal, selects the normal button, and deselects all other buttons.
      */
     @FXML
     public void normalSelected() {
@@ -101,7 +108,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Sets game difficulty to hard, selects the hard button, and deselects all other buttons
+     * Sets game difficulty to hard, selects the hard button, and deselects all other buttons.
      */
     @FXML
     public void hardSelected() {
@@ -112,7 +119,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Calls changeStateLabels with the adventurer displayed at the button hovered over
+     * Calls changeStateLabels with the adventurer displayed at the button hovered over.
      */
     @FXML
     public void onHover1() {
@@ -140,7 +147,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Selects the adventurer at index and adds them to selectedAdventurers
+     * Selects the adventurer at index and adds them to selectedAdventurers.
      * @param index the adventurer being selected
      */
     @FXML
@@ -149,7 +156,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Removes the adventurer at index from selectedAdventurers
+     * Removes the adventurer at index from selectedAdventurers.
      * @param index the adventurer being deselected
      */
     public void unselectAdventurer(int index) {
@@ -158,7 +165,7 @@ public class SetupContinuedScreenController extends ScreenController {
 
     /**
      * Calls unselectAdventurer at the relevant index if button is already selected, calls selectAdventurer if the button
-     * is not already selected and there are not already three selected adventurers
+     * is not already selected and there are not already three selected adventurers.
      */
     @FXML
     public void onAdventurerButton1Clicked() {
@@ -222,7 +229,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Changes the labels to display the stats of the adventurer being hovered
+     * Changes the labels to display the stats of the adventurer being hovered.
      * @param adventurer the adventurer being hovered
      */
     @FXML
@@ -235,7 +242,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Checks whether the player has selected three adventurers, and displays an error message if not
+     * Checks whether the player has selected three adventurers, and displays an error message if not.
      * @return true if the player has selected three adventurers, false otherwise
      */
     public boolean threeSelected() {
@@ -247,7 +254,7 @@ public class SetupContinuedScreenController extends ScreenController {
     }
 
     /**
-     * Checks whether the player has selected a difficulty, and displays an error message if not
+     * Checks whether the player has selected a difficulty, and displays an error message if not.
      * @return true if the player has selected a difficulty, false otherwise
      */
     public boolean difficultySelected() {

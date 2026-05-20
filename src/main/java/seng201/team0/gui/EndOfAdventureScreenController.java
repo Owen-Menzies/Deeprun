@@ -11,7 +11,7 @@ import seng201.team0.services.GuildService;
 import java.util.ArrayList;
 
 /**
- * A class for controlling the gui of the end of adventure screen
+ * A class for controlling the gui of the end of adventure screen.
  */
 public class EndOfAdventureScreenController extends ScreenController {
 
@@ -42,15 +42,15 @@ public class EndOfAdventureScreenController extends ScreenController {
 
 
     /**
-     * Instantiates the EndOfAdventureScreenController
-     * @param state the state of the game
+     * Instantiates the EndOfAdventureScreenController.
+     * @param state the state of the game.
      */
     protected EndOfAdventureScreenController(State state) {
         super(state);
     }
 
     /**
-     * Initializes gui to display current expedition, max expeditions, gold, points, score, party, and inventory
+     * Initializes gui to display current expedition, max expeditions, gold, points, score, party, and inventory.
      */
     @FXML
     public void initialize() {
@@ -75,7 +75,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Sets the buttons to display party and inventory
+     * Sets the buttons to display party and inventory.
      */
     public void setButtons() {
         for (int i = 0; i < 5; i++) {
@@ -102,7 +102,7 @@ public class EndOfAdventureScreenController extends ScreenController {
 
     /**
      * Randomises whether or not the player recieves an after adventure event or either a random adventurer retiring, a
-     * random adventurers stat decrease, and a random adventurers stat increasing
+     * random adventurers stat decrease, and a random adventurers stat increasing.
      */
     public void afterAdventureEvent() {
         int chance = getState().getRand().nextInt(100);
@@ -121,7 +121,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Selects a random stat to decrease from supplied adventurer and displays a relevant message
+     * Selects a random stat to decrease from supplied adventurer and displays a relevant message.
      * @param adventurer the adventurer that is having their stats decreased
      */
     public void decreaseRandomStat(Adventurer adventurer) {
@@ -159,7 +159,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Selects a random stat to increase from supplied adventurer and displays a relevant message
+     * Selects a random stat to increase from supplied adventurer and displays a relevant message.
      * @param adventurer the adventurer that is having their stats increased
      */
     public void increaseRandomStat(Adventurer adventurer) {
@@ -191,7 +191,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Calls onHoverInventory with the item at the index of the hovered button
+     * Calls onHoverInventory with the item at the index of the hovered button.
      */
     @FXML void onHoverInventory1() {onHoverInventory(getState().getInventoryItem(0));}
     @FXML void onHoverInventory2() {onHoverInventory(getState().getInventoryItem(1));}
@@ -200,7 +200,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     @FXML void onHoverInventory5() {onHoverInventory(getState().getInventoryItem(4));}
 
     /**
-     * Changes gui to display information about the item
+     * Changes gui to display information about the item.
      * @param item the item being displayed
      */
     public void onHoverInventory(Item item) {
@@ -232,7 +232,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Calls onHoverParty with the adventurer at the index of the hovered button
+     * Calls onHoverParty with the adventurer at the index of the hovered button.
      */
     @FXML void onHoverParty1() {onHoverParty(getState().getAdventurer(0));}
     @FXML void onHoverParty2() {onHoverParty(getState().getAdventurer(1));}
@@ -241,7 +241,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     @FXML void onHoverParty5() {onHoverParty(getState().getAdventurer(4));}
 
     /**
-     * Changes gui to display information about the supplied adventurer
+     * Changes gui to display information about the supplied adventurer.
      * @param adventurer the adventurer being displayed
      */
     public void onHoverParty(Adventurer adventurer) {
@@ -254,7 +254,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Resets the gui to blank
+     * Resets the gui to blank.
      */
     @FXML void resetText() {
         infoLabel1.setText("");
@@ -266,7 +266,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Launches guild screen
+     * Launches guild screen.
      */
     @FXML void onContinue() {
         getState().startGuildScreen();

@@ -69,6 +69,11 @@ public class FightScreenController extends ScreenController{
     private List<Button> turnOrderButtons;
 
 
+    /**
+     * Initializes the FightScreenController.
+     * @param state current state of the game
+     * @param fightService the FightService that controls the logic of fights
+     */
     protected FightScreenController(State state, FightService fightService) {
         super(state);
         this.state = state;
@@ -79,7 +84,7 @@ public class FightScreenController extends ScreenController{
     /**
      * Disables the buttons of unused Adventurer and Monster slots, and sets the titles of the rest.
      * Sets up a TurnOrderButtons list for easier indexing from FightService.
-     * Then starts the main combat loop in FightService
+     * Then starts the main combat loop in FightService.
      */
     @FXML
     public void initialize() {
@@ -145,22 +150,22 @@ public class FightScreenController extends ScreenController{
         turnOrderButtons.get(index).setStyle("-fx-background-color: #880000");
     }
 
-    public void onAdventurer0Clicked(ActionEvent actionEvent) { }
-    public void onAdventurer1Clicked(ActionEvent actionEvent) { }
-    public void onAdventurer2Clicked(ActionEvent actionEvent) { }
-    public void onAdventurer3Clicked(ActionEvent actionEvent) { }
-    public void onAdventurer4Clicked(ActionEvent actionEvent) { }
+    @FXML public void onAdventurer0Clicked() { }
+    @FXML public void onAdventurer1Clicked() { }
+    @FXML public void onAdventurer2Clicked() { }
+    @FXML public void onAdventurer3Clicked() { }
+    @FXML public void onAdventurer4Clicked() { }
 
-    public void onMonster0Clicked(ActionEvent actionEvent) { selectedMonster = 0; onMonsterButtonClicked();}
-    public void onMonster1Clicked(ActionEvent actionEvent) { selectedMonster = 1; onMonsterButtonClicked();}
-    public void onMonster2Clicked(ActionEvent actionEvent) { selectedMonster = 2; onMonsterButtonClicked();}
-    public void onMonster3Clicked(ActionEvent actionEvent) { selectedMonster = 3; onMonsterButtonClicked();}
-    public void onMonster4Clicked(ActionEvent actionEvent) { selectedMonster = 4; onMonsterButtonClicked();}
-    public void onMonster5Clicked(ActionEvent actionEvent) { selectedMonster = 5; onMonsterButtonClicked();}
-    public void onMonster6Clicked(ActionEvent actionEvent) { selectedMonster = 6; onMonsterButtonClicked();}
-    public void onMonster7Clicked(ActionEvent actionEvent) { selectedMonster = 7; onMonsterButtonClicked();}
-    public void onMonster8Clicked(ActionEvent actionEvent) { selectedMonster = 8; onMonsterButtonClicked();}
-    public void onMonster9Clicked(ActionEvent actionEvent) { selectedMonster = 9; onMonsterButtonClicked();}
+    @FXML public void onMonster0Clicked() { selectedMonster = 0; onMonsterButtonClicked();}
+    @FXML public void onMonster1Clicked() { selectedMonster = 1; onMonsterButtonClicked();}
+    @FXML public void onMonster2Clicked() { selectedMonster = 2; onMonsterButtonClicked();}
+    @FXML public void onMonster3Clicked() { selectedMonster = 3; onMonsterButtonClicked();}
+    @FXML public void onMonster4Clicked() { selectedMonster = 4; onMonsterButtonClicked();}
+    @FXML public void onMonster5Clicked() { selectedMonster = 5; onMonsterButtonClicked();}
+    @FXML  public void onMonster6Clicked() { selectedMonster = 6; onMonsterButtonClicked();}
+    @FXML public void onMonster7Clicked() { selectedMonster = 7; onMonsterButtonClicked();}
+    @FXML public void onMonster8Clicked() { selectedMonster = 8; onMonsterButtonClicked();}
+    @FXML public void onMonster9Clicked() { selectedMonster = 9; onMonsterButtonClicked();}
 
     /**
      * Creates and displays String consisting of a list of Creatures and their current healths

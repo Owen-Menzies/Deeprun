@@ -18,7 +18,7 @@ public class StartAdventureScreenController extends ScreenController {
     private Biome selectedBiome = null;
 
     /**
-     * Calls state.onStartAdventureCompete(Biome) once complete which starts an adventure in the specified biome
+     * Calls state.onStartAdventureCompete(Biome) once complete which starts an adventure in the specified biome.
      * @param state the game state
      */
     protected StartAdventureScreenController(State state) {
@@ -26,7 +26,7 @@ public class StartAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Checks if the biome is selected, then starts an adventure in the specified biome
+     * Checks if the biome is selected, then starts an adventure in the specified biome.
      */
     @FXML
     public void StartAdventure() {
@@ -37,7 +37,7 @@ public class StartAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Set the selected biome to FOREST and display this to the user
+     * Set the selected biome to FOREST and display this to the user.
      */
     @FXML
     public void onForestClicked() {
@@ -48,7 +48,7 @@ public class StartAdventureScreenController extends ScreenController {
     }
 
     /**
-     * Set the selected biome to MOUNTAINS and display this to the user
+     * Set the selected biome to MOUNTAINS and display this to the user.
      */
     @FXML
     public void onMountainsClicked() {
@@ -58,7 +58,7 @@ public class StartAdventureScreenController extends ScreenController {
         cityButton.setDisable(false);
     }
     /**
-     * Set the selected biome to CITY and display this to the user
+     * Set the selected biome to CITY and display this to the user.
      */
     @FXML
     public void onCityClicked() {

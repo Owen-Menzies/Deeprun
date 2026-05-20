@@ -5,7 +5,7 @@ import javafx.scene.control.Label;
 import seng201.team0.models.State;
 
 /**
- * A class for controlling the gui of the game over screen
+ * A class for controlling the gui of the game over screen.
  */
 public class EndGameScreenController extends ScreenController {
     @FXML Label winLabel;
@@ -17,7 +17,7 @@ public class EndGameScreenController extends ScreenController {
     private boolean cannotAffordExpedition;
 
     /**
-     * Instantiates EndGameScreenController
+     * Instantiates EndGameScreenController.
      * @param state the current state of the game
      * @param win a boolean for whether the player won or not
      * @param cannotAffordExpedition a boolean for whether the player couldn't afford another adventure
@@ -29,7 +29,7 @@ public class EndGameScreenController extends ScreenController {
     }
 
     /**
-     * Sets gui based on whether the player won or lost or whether they couldn't afford another adventure
+     * Sets gui based on whether the player won or lost or whether they couldn't afford another adventure.
      */
     @FXML void initialize() {
         if (win) {
@@ -47,7 +47,7 @@ public class EndGameScreenController extends ScreenController {
     }
 
     /**
-     * Creates a new state with the old navigator in order to start a new game
+     * Creates a new state with the old navigator in order to start a new game.
      */
     @FXML void onPlayAgain() {
         new State(getState().getNavigator());
