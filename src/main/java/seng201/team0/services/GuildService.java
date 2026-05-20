@@ -7,8 +7,8 @@ import seng201.team0.models.*;
  * A service class for handling all guild management.
  */
 public class GuildService {
-    private State state;
-    private Guild guild;
+    private final State state;
+    private final Guild guild;
 
 
     public GuildService(State state, Guild guild) {

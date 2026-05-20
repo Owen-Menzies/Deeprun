@@ -1,8 +1,6 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * A model for handling all the information held inside the guild, like storage items, reserve adventurers, shop items,
@@ -10,25 +8,21 @@ import java.util.Map;
  */
 public class Guild {
     static final int MAX_RESERVE_SIZE = 5;
-    private State state;
+    private final State state;
     private ArrayList<Item> shopItems;
-    private ArrayList<Item> storageItems =  new ArrayList<>();
+    private final ArrayList<Item> storageItems =  new ArrayList<>();
     private ArrayList<Adventurer> availableAdventurers;
-    private ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
+    private final ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
 
     public Guild(State state) {
         this.state = state;
     }
-
-    public ArrayList<Item> getShopItems() { return shopItems; }
 
     public ArrayList<Item> getStorageItems() { return storageItems; }
 
     public int getStorageSize() { return storageItems.size(); }
 
     public Item getStorageItem(int index) { return storageItems.get(index); }
-
-    public ArrayList<Adventurer> getAvailableAdventurers() { return availableAdventurers; }
 
     public Adventurer getAvailableAdventurer(int i) { return availableAdventurers.get(i); }
 

@@ -18,7 +18,7 @@ public class FightService {
     private final List<Creature> turnOrder = new ArrayList<>();
     private final State state;
 
-    private List<Creature> monsters;
+    private final List<Creature> monsters;
     private final List<Adventurer> adventurers = new ArrayList<>();
     private int numMonsters;
     private int numAdventurers;
@@ -56,7 +56,7 @@ public class FightService {
         // cast List<Object> to List<Adventurer> add to positionsOfAdventurers and add to turn order for shuffling
         for (Object object : state.getParty().getAllObjects()) {
             adventurers.add((Adventurer) object);
-            tempTurnOrder.add((Creature) adventurers.getLast());
+            tempTurnOrder.add(adventurers.getLast());
         }
         int totalPerception = 0;
         for(Creature creature : tempTurnOrder){
@@ -66,7 +66,7 @@ public class FightService {
         // generate a random ordering of adventurers and monsters weighted by perception
         while (!tempTurnOrder.isEmpty()) {
             // select the next adventurer/monster
-            int nextItemIndex = rand.nextInt(totalPerception) - tempTurnOrder.getFirst().getPerception();;
+            int nextItemIndex = rand.nextInt(totalPerception) - tempTurnOrder.getFirst().getPerception();
             int i = 0;
             while (nextItemIndex > 0) {
                 i += 1;
@@ -89,7 +89,7 @@ public class FightService {
      * weighted by an Adventurers taunt. High taunt means more likely to be attacked by the monster linearly.
      * @return a specified target in the Adventurers list to be attacked by a monster
      */
-    private int weightedTarget(){
+    public int weightedTarget(){
         List<Adventurer> tempAdventurers = new ArrayList<>();
         // ensure that only alive adventurer's taunt are added to the total
         int totalTaunt = 0;
@@ -111,7 +111,7 @@ public class FightService {
 
     }
     // get the monster damage affected by the difficulty
-    private int weightedMonsterAttackDamage(Creature creature){
+    public int weightedMonsterAttackDamage(Creature creature){
         double maxRoll = (double) creature.getDamage() /3;
         maxRoll *= (int) state.getDifficulty().multiplier;
         return rand.nextInt((int) (maxRoll+1)) + creature.getDamage();
@@ -188,7 +188,7 @@ public class FightService {
      * @param target the specified target of an attack, the centre of where the splash spreads from if appropriate
      * @return a list of valid targets. Targets are alive and within the range of the attack
      */
-    private List<Integer> getValidTargets(int target) {
+    public List<Integer> getValidTargets(int target) {
         List<Integer> tempTargetList = switch (turnOrder.get(turnOrderPosition).getDamageType()) {
             case SINGLE -> List.of(target);
             case SPLASH_3 -> switch (target) {
@@ -243,6 +243,7 @@ public class FightService {
      * @param target the target of the attack
      *
      */
+
     public void playerAttack(int target){
         Creature creature = turnOrder.get(turnOrderPosition);
 

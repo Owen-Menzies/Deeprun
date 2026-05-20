@@ -23,15 +23,15 @@ public class Storable {
 
     /**
      * Checks if index is within a range of start to end inclusive.
+     *
      * @param index the desired index
-     * @param start the lower bound
-     * @param end the upper bound
+     * @param end   the upper bound
      * @throws IndexOutOfBoundsException if index in not contained between start and end
      */
-    private void withinRange(int index, int start, int end) throws IndexOutOfBoundsException{
+    private void withinRange(int index, int end) throws IndexOutOfBoundsException{
         // checks if the index is between the start and end values inclusive
         // also checks if end > -1 which is common if size - 1 is -1
-        if (index < start || index > end){
+        if (index < 0 || index > end){
             throw new IndexOutOfBoundsException();
         }
     }
@@ -40,7 +40,7 @@ public class Storable {
     /**
      * Overloading for 0 to maxSize of Storable.
      * @param index the desired index
-     * @throws IndexOutOfBoundsException
+     * @throws IndexOutOfBoundsException if index is out of range
      */
     private void withinRange(int index) throws IndexOutOfBoundsException{
 //        checks if the index is between 0 and maxSize - 1 (4) inclusive
@@ -59,7 +59,7 @@ public class Storable {
      * @param index the index to add object to
      */
     public void addObject(Object object, int index) {
-        withinRange(index,0,objects.size()-1);
+        withinRange(index, objects.size()-1);
         objects.set(index,object);
     }
 
@@ -86,7 +86,7 @@ public class Storable {
      * @throws IndexOutOfBoundsException if index is out of range of Storable
      */
     public Object removeObject(int index) throws IndexOutOfBoundsException{
-        withinRange(index,0,objects.size()-1);
+        withinRange(index, objects.size()-1);
         return objects.remove(index);
 
     }
@@ -108,15 +108,12 @@ public class Storable {
      * @return Object in the desired index
      */
     public Object swapObject(int index, Object object){
-        withinRange(index,0,objects.size()-1);
+        withinRange(index, objects.size()-1);
         Object currentObject = getObject(index);
         addObject(object,index);
         return currentObject;
     }
 
-    public int getMaxSize() {
-        return maxSize;
-    }
     public List<Object> getAllObjects(){
         return objects;
     }

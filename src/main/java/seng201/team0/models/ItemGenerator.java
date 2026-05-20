@@ -22,8 +22,8 @@ public class ItemGenerator {
     private static final int SPLASH3THRESHOLD = 75;
     private static final int SPLASH5THRESHOLD = 85;
     private static final int SPLASHALLTHRESHOLD = 95;
-    private Random rand;
-    private List<String> itemSuffixes = List.of(
+    private final Random rand;
+    private final List<String> itemSuffixes = List.of(
             "Accuracy","Ash","Balance","Blades","Blood","Bones","Cinders","Clarity","Dawn","Decay",
             "Destiny","Dreams","Dusk","Echoes","Embers","Faith","Fangs","Fire","Flames","Focus",
             "Fortitude","Fortune","Frost","Fury","Giants","Glory","Gold","Grace","Harmony","Honor",
@@ -44,11 +44,11 @@ public class ItemGenerator {
             "the Wolf","the Phoenix","the Storm","the Moon","the Sun","the East","the West",
             "the South","the Forgotten","the Damned","the Blind","the Wise","the First","the Last"
     );
-    List<String> weapons = List.of(
+    final List<String> weapons = List.of(
             "Sword", "Axe", "Dagger", "Spear", "Mace",
             "Bow", "Crossbow", "Halberd", "Warhammer", "Flail"
     );
-    List<String> armour = List.of(
+    final List<String> armour = List.of(
             "Helmet", "Shield", "Chestplate", "Gauntlets", "Greaves",
             "Boots", "Cloak", "Mail", "Plate", "Bracers"
     );
@@ -67,14 +67,15 @@ public class ItemGenerator {
      */
     public Item generateItem() {
         int num = rand.nextInt(4);
-        switch (num) {
-            case 0: return generateArmourItem();
-            case 1: return generatePotionItem();
-            case 2: return generateWeaponItem();
-            case 3: return generateEnchantmentItem();
-        }
-        // never possible to run but here for java
-        return generatePotionItem();
+        return switch (num) {
+            case 0 -> generateArmourItem();
+            case 1 -> generatePotionItem();
+            case 2 -> generateWeaponItem();
+            case 3 -> generateEnchantmentItem();
+            default ->
+                // never possible to run but here for java
+                    generatePotionItem();
+        };
     }
 
     /**
@@ -245,13 +246,21 @@ public class ItemGenerator {
         int damage = 0;
         int currentHealth = 0;
         int cost = generateCost(ItemRarity.LEGENDARY)/2;
-        String name = "";
-        DamageType damageType = null;
-        switch (potionType) {
-            case 0: currentHealth = HEALINGPOTION;name="Potion of Healing";break;
-            case 1: maxHealth = MAXHEALTHPOTION;name="Potion of Max Health";break;
-            case 2: damage = DAMAGEPOTION;name="Potion of Damage";break;
-        }
+        String name = switch (potionType) {
+            case 0 -> {
+                currentHealth = HEALINGPOTION;
+                yield "Potion of Healing";
+            }
+            case 1 -> {
+                maxHealth = MAXHEALTHPOTION;
+                yield "Potion of Max Health";
+            }
+            case 2 -> {
+                damage = DAMAGEPOTION;
+                yield "Potion of Damage";
+            }
+            default -> "";
+        };
         return new Item(damage,maxHealth,currentHealth,0,0,cost,ItemType.POTION,null, ItemRarity.COMMON,name);
     }
 

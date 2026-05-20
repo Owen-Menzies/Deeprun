@@ -34,14 +34,14 @@ public class RewardScreenController extends ScreenController {
     @FXML Button actionButton1;
     @FXML Button actionButton2;
     @FXML Button actionButton3;
-    private ArrayList<Button> inventoryButtons = new ArrayList<>();
+    private final ArrayList<Button> inventoryButtons = new ArrayList<>();
     private boolean inventoryShowingItems = true;
     private int selectedInventoryItem = 6;
     private int selectedRewardItem = 3;
-    private int rewardGold;
+    private final int rewardGold;
     private Item itemToUse;
-    private List<Item> rewardItems;
-    private String description;
+    private final List<Item> rewardItems;
+    private final String description;
 
     /**
      * Instantiates the RewardScreenController.
@@ -170,7 +170,7 @@ public class RewardScreenController extends ScreenController {
                 errorLabel.setText("Inventory is full");
             } else {
                 if (selectedRewardItem == 0) {
-                    getState().addItemToInventory(rewardItems.get(0));
+                    getState().addItemToInventory(rewardItems.getFirst());
                     itemReward1.setText("");
                     itemReward1.setDisable(true);
                     itemReward1.setOpacity(0.5);
@@ -238,7 +238,7 @@ public class RewardScreenController extends ScreenController {
             itemReward2.setOpacity(0.5);
         }
         if (!rewardItems.isEmpty()) {
-            itemReward1.setText(rewardItems.get(0).name());
+            itemReward1.setText(rewardItems.getFirst().name());
             itemReward1.setDisable(false);
             itemReward1.setOpacity(1);
         } else {
@@ -440,7 +440,7 @@ public class RewardScreenController extends ScreenController {
     /**
      * Call onHover with relevant reward item.
      */
-    @FXML void onRewardHover1() {onHover(rewardItems.get(0));}
+    @FXML void onRewardHover1() {onHover(rewardItems.getFirst());}
     @FXML void onRewardHover2() {onHover(rewardItems.get(1));}
 
     /**

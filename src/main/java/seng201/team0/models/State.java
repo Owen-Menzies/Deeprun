@@ -51,8 +51,8 @@ public class State {
         guild = new Guild(this);
         inventory = new Storable(MAX_INVENTORY_SIZE);
     }
-    public State(boolean a ) {
-        this.rand = new Random();
+    public State(Random rand ) {
+        this.rand = rand;
     }
 
     /**
@@ -332,9 +332,6 @@ public class State {
         return navigator;
     }
 
-    public void setNavigator(ScreenNavigator navigator) {
-        this.navigator = navigator;
-    }
 
     public Storable getInventory() {
         return inventory;

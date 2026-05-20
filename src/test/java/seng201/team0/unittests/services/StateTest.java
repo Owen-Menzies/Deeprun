@@ -7,8 +7,6 @@ import seng201.team0.models.DamageType;
 import seng201.team0.models.State;
 import seng201.team0.models.Storable;
 
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -24,16 +22,15 @@ class StateTest {
     int pay = 1 ;
     int cost = 1;
     String name = "John";
-    String imagePath = "";
     DamageType damageType = DamageType.SINGLE;
 
 
-    Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
-    Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
-    Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
-    Adventurer a4 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
-    Adventurer a5 = new Adventurer(maxHealth,damage,perception,taunt,name,imagePath,damageType,pay,cost);
-    Adventurer a6 = new Adventurer(maxHealth,damage,perception,taunt,"Steve",imagePath,damageType,pay,cost);
+    Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
+    Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
+    Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
+    Adventurer a4 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
+    Adventurer a5 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
+    Adventurer a6 = new Adventurer(maxHealth,damage,perception,taunt,"Steve", damageType,pay,cost);
 
     /**
      * Setup before each test, we create two objects, one an actual

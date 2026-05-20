@@ -1,18 +1,15 @@
 package seng201.team0.unittests.services;
-
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MonsterGeneratorTest {
-    private final State state = new State(true);
     private List<Creature> monster = new ArrayList<>();
 
 

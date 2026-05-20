@@ -21,7 +21,6 @@ public class Adventurer extends Creature implements Object {
     private Item weapon;
     private int pay;
     private final int cost;
-    private String name;
     private int taunt;
 
     /**
@@ -31,13 +30,12 @@ public class Adventurer extends Creature implements Object {
      * @param perception int
      * @param taunt int
      * @param name String
-     * @param imagePath String
      * @param damageType DamageType enum
      * @param pay int
      * @param cost int
      */
-    public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, String imagePath, DamageType damageType, int pay,int cost) {
-        super(maxHealth, damage, perception, name, imagePath, damageType);
+    public Adventurer(int maxHealth, int damage, int perception, int taunt, String name, DamageType damageType, int pay, int cost) {
+        super(maxHealth, damage, perception, name, damageType);
         this.pay = pay;
         this.taunt = taunt;
         this.cost = cost;
@@ -60,7 +58,7 @@ public class Adventurer extends Creature implements Object {
         this.pay = pay;
         this.cost = cost;
         NameGenerator nameGenerator = new NameGenerator(rand);
-        super(maxHealth, damage, perception, nameGenerator.generateAdventurerName(),"", DamageType.SINGLE);
+        super(maxHealth, damage, perception, nameGenerator.generateAdventurerName(), DamageType.SINGLE);
     }
 
     /**

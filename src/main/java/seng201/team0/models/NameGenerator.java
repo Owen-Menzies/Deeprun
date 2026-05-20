@@ -28,8 +28,8 @@ public class NameGenerator {
             "Luthien", "Varik", "Nyelle", "Damaris", "Toriel",
             "Zevara", "Calen", "Isryn", "Valkor", "Elric"
     };
-    private Random rand;
-    private int adventurerNameSize;
+    private final Random rand;
+    private final int adventurerNameSize;
 
     /**
      * Instantiates NameGenerator.

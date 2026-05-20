@@ -87,13 +87,12 @@ public class ScreenNavigator {
     /**
      * Launches the fight screen.
      * @param state the current state of the game
-     * @param fightService a service that handles all of the logic for the fight
+     * @param fightService a service that handles all the logic for the fight
      */
     public void launchFightScreen(State state, FightService fightService){
         FightScreenController fightScreenController = new FightScreenController(state,fightService);
         fightService.setFightScreenController(fightScreenController);
-        ScreenController controller = fightScreenController;
-        launchScreen(controller);
+        launchScreen(fightScreenController);
     }
 
     /**

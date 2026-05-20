@@ -1,6 +1,5 @@
 package seng201.team0.gui;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -65,7 +64,7 @@ public class FightScreenController extends ScreenController{
     private final FightService fightService;
     private List<Button> adventurerButtons;
     private List<Button> monsterButtons;
-    private State state;
+    private final State state;
     private List<Button> turnOrderButtons;
 
 
@@ -74,7 +73,7 @@ public class FightScreenController extends ScreenController{
      * @param state current state of the game
      * @param fightService the FightService that controls the logic of fights
      */
-    protected FightScreenController(State state, FightService fightService) {
+    public FightScreenController(State state, FightService fightService) {
         super(state);
         this.state = state;
         this.fightService = fightService;
@@ -132,9 +131,6 @@ public class FightScreenController extends ScreenController{
         errorLabel.setText(message);
     }
 
-    public void setTitle(String message){
-        titleLabel.setText(message);
-    }
 
     public void onMonsterButtonClicked(){
         fightService.playerAttack(selectedMonster);
@@ -149,12 +145,6 @@ public class FightScreenController extends ScreenController{
         turnOrderButtons.get(index).setOpacity(0.5);
         turnOrderButtons.get(index).setStyle("-fx-background-color: #880000");
     }
-
-    @FXML public void onAdventurer0Clicked() { }
-    @FXML public void onAdventurer1Clicked() { }
-    @FXML public void onAdventurer2Clicked() { }
-    @FXML public void onAdventurer3Clicked() { }
-    @FXML public void onAdventurer4Clicked() { }
 
     @FXML public void onMonster0Clicked() { selectedMonster = 0; onMonsterButtonClicked();}
     @FXML public void onMonster1Clicked() { selectedMonster = 1; onMonsterButtonClicked();}

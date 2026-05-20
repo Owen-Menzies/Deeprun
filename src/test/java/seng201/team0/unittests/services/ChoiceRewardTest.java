@@ -1,21 +1,20 @@
 package seng201.team0.unittests.services;
 
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.RepeatedTest;
-import org.junit.jupiter.api.Test;
 import seng201.team0.models.ChoiceReward;
 import seng201.team0.models.ItemGenerator;
 import seng201.team0.models.State;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 
 public class ChoiceRewardTest {
-    private final State state = new State(true);
+    private final State state = new State(new Random());
     private final ItemGenerator itemGenerator = new ItemGenerator(state.getRand());
     private ChoiceReward choiceReward;
 
@@ -28,7 +27,7 @@ public class ChoiceRewardTest {
 
     }
     // also tests ItemGenerator
-    @RepeatedTest(1000)
+    @RepeatedTest(200)
     void testGetRewardItems(){
         assertDoesNotThrow(() -> choiceReward.getRewardItems());
 

@@ -11,7 +11,7 @@ import java.util.*;
  */
 public class AdventureService {
     private final List<Encounter> encounters = new ArrayList<>();
-    private final Set<Encounter> previousEncounters = new HashSet<Encounter>();
+    private final Set<Encounter> previousEncounters = new HashSet<>();
     private final State state;
     private final Random rand;
     private int points = 0;
@@ -31,7 +31,7 @@ public class AdventureService {
     public AdventureService(State state, Biome biome) {
         this.state = state;
         this.rand = state.getRand();
-        this.encounterGenerator =  new EncounterGenerator(this,state);
+        this.encounterGenerator =  new EncounterGenerator(state);
         this.biome = biome;
         createAllEncounters();
 

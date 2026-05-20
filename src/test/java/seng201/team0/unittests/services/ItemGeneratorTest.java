@@ -8,6 +8,7 @@ import seng201.team0.models.ItemGenerator;
 import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class ItemGeneratorTest {
     ItemGenerator itemGenerator = new ItemGenerator(new Random());
@@ -18,7 +19,7 @@ public class ItemGeneratorTest {
     }
     @Test
     void TestNullItem(){
-        assertEquals(null,itemGenerator.generateNullItem().name());
+        assertNull(itemGenerator.generateNullItem().name());
 
     }
 }

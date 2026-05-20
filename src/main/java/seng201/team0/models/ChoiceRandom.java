@@ -10,10 +10,10 @@ import java.util.Random;
 public class ChoiceRandom extends Choice {
     private final Random rand;
     private final Map<Choice,Integer> subchoices;
-    public ChoiceRandom(String title, int depthIncrement, Map<Choice,Integer> subchoices, String description, State state) {
+    public ChoiceRandom(String title, int depthIncrement, Map<Choice,Integer> subchoices, State state) {
         this.rand = state.getRand();
         this.subchoices = subchoices;
-        super(title, depthIncrement, null, description, state);
+        super(title, depthIncrement, null, null, state);
     }
 
     /**

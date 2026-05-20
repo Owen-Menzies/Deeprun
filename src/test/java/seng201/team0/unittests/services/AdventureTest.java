@@ -11,7 +11,7 @@ public class AdventureTest {
 
     @BeforeEach
     public void setUp() {
-        adventurer = new Adventurer(10,10,10,10,"Test Adventurer","", DamageType.SINGLE,10,10);
+        adventurer = new Adventurer(10,10,10,10,"Test Adventurer", DamageType.SINGLE,10,10);
     }
 
 

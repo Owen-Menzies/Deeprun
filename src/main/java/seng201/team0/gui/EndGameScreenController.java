@@ -13,8 +13,8 @@ public class EndGameScreenController extends ScreenController {
     @FXML Label goldLabel;
     @FXML Label scoreLabel;
     @FXML Label softlockLabel;
-    private boolean win;
-    private boolean cannotAffordExpedition;
+    private final boolean win;
+    private final boolean cannotAffordExpedition;
 
     /**
      * Instantiates EndGameScreenController.

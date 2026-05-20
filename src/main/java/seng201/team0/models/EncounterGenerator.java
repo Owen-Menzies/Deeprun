@@ -1,7 +1,4 @@
 package seng201.team0.models;
-
-import seng201.team0.services.AdventureService;
-
 import java.util.*;
 
 /**
@@ -9,21 +6,17 @@ import java.util.*;
  * Uses Choice,ChoiceFight,ChoiceRandom,ChoiceReward to make lore and fights and rewards respectively.
  */
 public class EncounterGenerator {
-    private List<Encounter> encounters;
-    private Random rand;
-    private AdventureService adventureService;
-    private State state;
-    private ItemGenerator itemGenerator;
+    private final State state;
+    private final ItemGenerator itemGenerator;
 
     /**
      *
-     * @param adventureService encounterService for Choice, ChoiceFight, ChoiceRandom and ChoiceReward to use.
      * @param state state for Choice, ChoiceFight, ChoiceRandom and ChoiceReward to use
      */
-    public EncounterGenerator(AdventureService adventureService, State state) {
-        this.adventureService = adventureService;
+    public EncounterGenerator(State state) {
+
         this.state = state;
-        this.rand = state.getRand();
+        Random rand = state.getRand();
         this.itemGenerator = new ItemGenerator(rand);
 
     }
@@ -36,13 +29,11 @@ public class EncounterGenerator {
         ChoiceReward rewardFightGoblins = new ChoiceReward(null,0,null,null
                 ,10,10,List.of(itemGenerator.generatePotionItem()),null,state,20);
 
-        List<Creature> monsters = new ArrayList<>();
-        monsters.addAll(MonsterGenerator.GOBLIN.getMonster(4));
+        List<Creature> monsters = new ArrayList<>(MonsterGenerator.GOBLIN.getMonster(4));
         monsters.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
 
 
-        Choice fightGoblins = new ChoiceFight("Battle the goblins",5,null,
-                null,0,monsters, adventureService,rewardFightGoblins,state);
+        Choice fightGoblins = new ChoiceFight("Battle the goblins",5,0,monsters,rewardFightGoblins,state);
 
         Choice payToll = new ChoiceReward("Walk away",2,null,
                 "You find a piece of gold in the dirt of the path",1,0,null,null,state,2);
@@ -67,14 +58,11 @@ public class EncounterGenerator {
                         "\"You saved everything I own,\" he breathes, pressing a purse into your hands and rummaging through his wares.",
                 50, 30, List.of(itemGenerator.generateItem()), null, state, 15);
 
-        List<Creature> monstersFight = new ArrayList<>();
-        monstersFight.addAll(MonsterGenerator.BANDIT.getMonster(3));
+        List<Creature> monstersFight = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(3));
         monstersFight.add(MonsterGenerator.BANDIT_ARCHER.getMonster());
 
         Choice intervene = new ChoiceFight(
-                "Intervene directly", 3, null,
-                "You draw your weapons and charge the bandits. The merchant scrambles behind his overturned cart as you engage.",
-                2, monstersFight, adventureService, rewardFight, state);
+                "Intervene directly", 3, 2, monstersFight, rewardFight, state);
 
         // ── NEGOTIATE ────────────────────────────────────────────────────────
         ChoiceReward rewardNegotiateSuccess = new ChoiceReward(
@@ -89,25 +77,20 @@ public class EncounterGenerator {
                         "The merchant offers what he can — he's still shaken but grateful.",
                 30, 20, List.of(itemGenerator.generatePotionItem()), null, state, 10);
 
-        List<Creature> monstersNegotiate = new ArrayList<>();
-        monstersNegotiate.addAll(MonsterGenerator.BANDIT.getMonster(2));
+        List<Creature> monstersNegotiate = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(2));
         monstersNegotiate.add(MonsterGenerator.BANDIT_ARCHER.getMonster());
 
         Choice negotiateFight = new ChoiceFight(
-                "The bandits refuse", 2, null,
-                "The leader spits at your offer. \"Pay up or step aside.\" He signals his crew and they turn on you instead.",
-                4, monstersNegotiate, adventureService, rewardNegotiateFail, state);
+                "The bandits refuse", 2,
+
+                4, monstersNegotiate, rewardNegotiateFail, state);
 
         Map<Choice, Integer> negotiateOutcomes = new LinkedHashMap<>();
         negotiateOutcomes.put(rewardNegotiateSuccess, 2);
         negotiateOutcomes.put(negotiateFight, 1);
 
         Choice negotiate = new ChoiceRandom(
-                "Attempt to negotiate", 1,
-                negotiateOutcomes,
-                "You step forward with hands raised, offering the bandit leader a small sum to walk away. " +
-                        "He pauses, weighing his options.",
-                state);
+                "Attempt to negotiate", 1, negotiateOutcomes, state);
 
         // ── DISTRACTION ───────────────────────────────────────────────────────
         ChoiceReward rewardDistractionSuccess = new ChoiceReward(
@@ -128,10 +111,8 @@ public class EncounterGenerator {
         monstersDistraction.addAll(MonsterGenerator.BANDIT_ARCHER.getMonster(2));
 
         Choice distractionFight = new ChoiceFight(
-                "The distraction backfires", 2, null,
-                "One of the bandits doesn't fall for it and spots your party immediately. " +
-                        "The leader rounds on you. \"Clever. Kill them.\"",
-                0, monstersDistraction, adventureService, rewardDistractionFail, state);
+                "The distraction backfires", 2,
+                0, monstersDistraction, rewardDistractionFail, state);
 
         Map<Choice, Integer> distractionOutcomes = new LinkedHashMap<>();
         distractionOutcomes.put(rewardDistractionSuccess, 2);
@@ -140,8 +121,6 @@ public class EncounterGenerator {
         Choice distraction = new ChoiceRandom(
                 "Create a distraction", 1,
                 distractionOutcomes,
-                "You slip around the corner and cause a loud commotion — toppling a stack of crates and " +
-                        "shouting about city guards. The bandits hesitate.",
                 state);
 
         // ── ROOT (max 3 subchoices) ───────────────────────────────────────────
@@ -174,14 +153,12 @@ public class EncounterGenerator {
                         "through a haze of spilled ale and broken furniture, pocketing what you can on the way.",
                 20, 15, List.of(itemGenerator.generatePotionItem()), null, state, 8);
 
-        List<Creature> monstersSneakFail = new ArrayList<>();
-        monstersSneakFail.addAll(MonsterGenerator.BANDIT.getMonster(2));
+        List<Creature> monstersSneakFail = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(2));
         monstersSneakFail.add(MonsterGenerator.BANDIT_ARCHER.getMonster());
 
         Choice sneakFight = new ChoiceFight(
-                "You are spotted", 0, null,
-                "A floorboard gives way with a crack. The figures stir, reach for weapons, and charge.",
-                0, monstersSneakFail, adventureService, rewardSneakFail, state);
+                "You are spotted", 0,
+                0, monstersSneakFail, rewardSneakFail, state);
 
         Map<Choice, Integer> sneakOutcomes = new LinkedHashMap<>();
         sneakOutcomes.put(rewardSneakSuccess, 2);
@@ -190,8 +167,6 @@ public class EncounterGenerator {
         Choice sneak = new ChoiceRandom(
                 "Sneak inside", 1,
                 sneakOutcomes,
-                "You ease the door open inch by inch and creep into the gloom, stepping around the worst " +
-                        "of the creaking floorboards.",
                 state);
 
         // ── KICK THE DOOR IN ──────────────────────────────────────────────────
@@ -202,15 +177,12 @@ public class EncounterGenerator {
                         "You search the bar at your leisure and find the owner's lockbox still behind the counter.",
                 45, 35, List.of(itemGenerator.generateItem()), null, state, 12);
 
-        List<Creature> monstersKick = new ArrayList<>();
-        monstersKick.addAll(MonsterGenerator.BANDIT.getMonster(3));
+        List<Creature> monstersKick = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(3));
         monstersKick.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
 
         Choice kickDoorFight = new ChoiceFight(
-                "They don't scare easily", 0, null,
-                "Rather than flee, the occupants overturn tables for cover and reach for their weapons. " +
-                        "Apparently this lot has nowhere left to run.",
-                0, monstersKick, adventureService, rewardKickDoor, state);
+                "They don't scare easily", 0,
+                0, monstersKick, rewardKickDoor, state);
 
         Map<Choice, Integer> kickOutcomes = new LinkedHashMap<>();
         kickOutcomes.put(rewardKickDoor, 1);
@@ -219,8 +191,6 @@ public class EncounterGenerator {
         Choice kickDoor = new ChoiceRandom(
                 "Kick the door in", 2,
                 kickOutcomes,
-                "Subtlety is overrated. You put your boot through the door and announce your presence at full volume. " +
-                        "There's a crash of chairs from inside.",
                 state);
 
         // ── FIND THE OWNER ────────────────────────────────────────────────────
@@ -236,10 +206,8 @@ public class EncounterGenerator {
         monstersOwner.addAll(MonsterGenerator.BANDIT_ARCHER.getMonster(2));
 
         Choice ownerFight = new ChoiceFight(
-                "Clear the tavern", 2, null,
-                "Key in hand, you head back and open the door properly. The squatters inside are not pleased " +
-                        "to see new management has arrived.",
-                1, monstersOwner, adventureService, rewardOwnerFound, state);
+                "Clear the tavern", 2,
+                1, monstersOwner, rewardOwnerFound, state);
 
         List<Choice> ownerSubchoices = new ArrayList<>();
         ownerSubchoices.add(ownerFight);
@@ -296,15 +264,12 @@ public class EncounterGenerator {
                 null,
                 state, 10);
 
-        List<Creature> monstersHandline = new ArrayList<>();
-        monstersHandline.addAll(MonsterGenerator.HARPY.getMonster(2));
+        List<Creature> monstersHandline = new ArrayList<>(MonsterGenerator.HARPY.getMonster(2));
         monstersHandline.add(MonsterGenerator.WYVERN.getMonster());
 
         Choice handlineFight = new ChoiceFight(
-                "The line snaps — and the wyverns dive", 3, null,
-                "A pin tears free mid-crossing. The chaos draws the circling wyverns straight at you. " +
-                        "You haul yourself to a ledge and meet them there.",
-                0, monstersHandline, adventureService, rewardHandlineFightReward, state);
+                "The line snaps — and the wyverns dive", 3,
+                0, monstersHandline, rewardHandlineFightReward, state);
 
         Map<Choice, Integer> handlineOutcomes = new LinkedHashMap<>();
         handlineOutcomes.put(rewardHandlineSuccess, 2);
@@ -313,8 +278,6 @@ public class EncounterGenerator {
         Choice crossHandline = new ChoiceRandom(
                 "Cross on the handline", 1,
                 handlineOutcomes,
-                "You grip the iron cable and begin to haul yourself across hand over hand. " +
-                        "The wind picks up. The cable groans.",
                 state);
 
         // ══════════════════════════════════════════════════════════════════
@@ -341,14 +304,11 @@ public class EncounterGenerator {
                 null,
                 state, 14);
 
-        List<Creature> monstersGorge = new ArrayList<>();
-        monstersGorge.addAll(MonsterGenerator.DIRE_WOLF.getMonster(3));
+        List<Creature> monstersGorge = new ArrayList<>(MonsterGenerator.DIRE_WOLF.getMonster(3));
 
         Choice gorgeFight = new ChoiceFight(
-                "Dire wolves in the ravine", 3, null,
-                "You round a boulder and stumble into a wolf den. Three dire wolves rise, " +
-                        "hackles up, blocking the only way forward.",
-                1, monstersGorge, adventureService, rewardGorgeWolves, state);
+                "Dire wolves in the ravine", 3,
+                1, monstersGorge, rewardGorgeWolves, state);
 
         Map<Choice, Integer> gorgeOutcomes = new LinkedHashMap<>();
         gorgeOutcomes.put(rewardGorgeLoot, 1);
@@ -357,8 +317,6 @@ public class EncounterGenerator {
         Choice descendGorge = new ChoiceRandom(
                 "Descend into the gorge", 2,
                 gorgeOutcomes,
-                "You pick your way down the crumbling ledge path into the roaring dark of the gorge. " +
-                        "The river is loud here. Something lives down here.",
                 state);
 
         // ══════════════════════════════════════════════════════════════════
@@ -375,14 +333,11 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1),
                 state, 16);
 
-        List<Creature> monstersBridge = new ArrayList<>();
-        monstersBridge.addAll(MonsterGenerator.HARPY.getMonster(3));
+        List<Creature> monstersBridge = new ArrayList<>(MonsterGenerator.HARPY.getMonster(3));
 
         Choice bridgeFight = new ChoiceFight(
-                "Harpies attack during construction", 4, null,
-                "The hammering draws a nesting flock of harpies from the cliff face above. " +
-                        "They descend in a screaming mass before the bridge is fully set.",
-                2, monstersBridge, adventureService, rewardBridgeFightReward, state);
+                "Harpies attack during construction", 4,
+                2, monstersBridge, rewardBridgeFightReward, state);
 
         // 3b) Bridge collapses under first person — everyone must find another way
         ChoiceReward rewardBridgeCollapse = new ChoiceReward(
@@ -401,8 +356,6 @@ public class EncounterGenerator {
         Choice rebuildBridge = new ChoiceRandom(
                 "Attempt to rebuild the bridge", 2,
                 bridgeOutcomes,
-                "You scavenge timber from a collapsed lean-to nearby and begin lashing together " +
-                        "a rough replacement. It takes time — and the noise carries.",
                 state);
 
         // ══════════════════════════════════════════════════════════════════
@@ -447,9 +400,8 @@ public class EncounterGenerator {
                 50, 20, List.of(itemGenerator.generatePotionItem()), null, state, 12);
 
         Choice watchmanFight = new ChoiceFight(
-                "Head inside together", 2, null,
-                "The watchman grabs his halberd with more confidence than you expected and follows you through the gate.",
-                1, monstersWatchman, adventureService, rewardWatchmanHelps, state);
+                "Head inside together", 2,
+                1, monstersWatchman, rewardWatchmanHelps, state);
 
         List<Choice> watchmanSubchoices = new ArrayList<>();
         watchmanSubchoices.add(rewardWatchmanCoward);
@@ -482,9 +434,8 @@ public class EncounterGenerator {
         monstersQuiet.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
 
         Choice quietFight = new ChoiceFight(
-                "They close in", 0, null,
-                "A twig snaps underfoot. The shapes turn in unison and begin moving toward you with grim purpose.",
-                0, monstersQuiet, adventureService, rewardQuietFail, state);
+                "They close in", 0,
+                0, monstersQuiet, rewardQuietFail, state);
 
         Map<Choice, Integer> quietOutcomes = new LinkedHashMap<>();
         quietOutcomes.put(rewardQuietSuccess, 1);
@@ -493,8 +444,6 @@ public class EncounterGenerator {
         Choice goInQuietly = new ChoiceRandom(
                 "Slip inside quietly", 1,
                 quietOutcomes,
-                "You ease the gate open and move low between the headstones, keeping to the shadows. " +
-                        "The shapes haven't noticed you yet.",
                 state);
 
         // ── LOOK FOR ANOTHER WAY IN ───────────────────────────────────────────
@@ -513,10 +462,8 @@ public class EncounterGenerator {
         monstersWall.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
 
         Choice wallFight = new ChoiceFight(
-                "Drop in from above", 2, null,
-                "You haul yourselves over the wall and drop into the graveyard behind the undead. " +
-                        "Surprise is entirely on your side.",
-                3, monstersWall, adventureService, rewardWallSuccess, state);
+                "Drop in from above", 2,
+                3, monstersWall, rewardWallSuccess, state);
 
         List<Choice> wallSubchoices = new ArrayList<>();
         wallSubchoices.add(wallFight);
@@ -563,15 +510,11 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1),
                 state, 22);
 
-        List<Creature> monstersGolem = new ArrayList<>();
-        monstersGolem.addAll(MonsterGenerator.GOLEM.getMonster(2));
+        List<Creature> monstersGolem = new ArrayList<>(MonsterGenerator.GOLEM.getMonster(2));
 
         Choice fightGolem = new ChoiceFight(
-                "Force the vault — wake the guardian", 5, null,
-                "The grinding grows louder as you chisel at the vault door. " +
-                        "A shape fills the tunnel behind you: a golem of compacted ore and " +
-                        "iron bolts, its eyes glowing dull orange. It does not speak. It charges.",
-                0, monstersGolem, adventureService, rewardVaultReward, state);
+                "Force the vault — wake the guardian", 5,
+                0, monstersGolem, rewardVaultReward, state);
 
         // 1b) Upper gallery — find a survivor and escort them out
         ChoiceReward rewardSurvivorEscort = new ChoiceReward(
@@ -584,16 +527,12 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1),
                 state, 14);
 
-        List<Creature> monstersSurvivorPath = new ArrayList<>();
-        monstersSurvivorPath.addAll(MonsterGenerator.CAVE_BAT.getMonster(8));
+        List<Creature> monstersSurvivorPath = new ArrayList<>(MonsterGenerator.CAVE_BAT.getMonster(8));
         monstersSurvivorPath.add(MonsterGenerator.SPIDER_BROODMOTHER.getMonster());
 
         Choice escortSurvivor = new ChoiceFight(
-                "Clear the gallery — escort the survivor", 4, null,
-                "A faint voice echoes from the upper gallery. A miner, trapped for two days, " +
-                        "too injured to fight through the infestation blocking the exit tunnel. " +
-                        "You find the source of it: a broodmother and her bats, nesting in the only way out.",
-                1, monstersSurvivorPath, adventureService, rewardSurvivorEscort, state);
+                "Clear the gallery — escort the survivor", 4,
+                1, monstersSurvivorPath, rewardSurvivorEscort, state);
 
         List<Choice> mineSubchoices = new ArrayList<>();
         mineSubchoices.add(fightGolem);
@@ -630,14 +569,11 @@ public class EncounterGenerator {
                 null,
                 state, 10);
 
-        List<Creature> monstersShed = new ArrayList<>();
-        monstersShed.addAll(MonsterGenerator.PLAGUE_RAT.getMonster(3));
+        List<Creature> monstersShed = new ArrayList<>(MonsterGenerator.PLAGUE_RAT.getMonster(3));
 
         Choice shedFight = new ChoiceFight(
-                "Pry open the equipment shed", 2, null,
-                "The shed door bursts open and a tide of plague rats boils out, " +
-                        "driven mad by days of confinement. They're on you before you can step back.",
-                0, monstersShed, adventureService, rewardShedFightReward, state);
+                "Pry open the equipment shed", 2,
+                0, monstersShed, rewardShedFightReward, state);
 
         // 2c) Cook-fire — still warm, search the surrounding area
         ChoiceReward rewardCookfire = new ChoiceReward(
@@ -687,15 +623,11 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1),
                 state, 18);
 
-        List<Creature> monstersObserve = new ArrayList<>();
-        monstersObserve.addAll(MonsterGenerator.GOLEM.getMonster(2));
+        List<Creature> monstersObserve = new ArrayList<>(MonsterGenerator.GOLEM.getMonster(2));
 
         Choice observeFight = new ChoiceFight(
-                "It notices you — fight", 4, null,
-                "The moment you reach for the ingots the golem's head swivels. " +
-                        "Its orange eyes fix on you. Its fist raises. " +
-                        "Apparently the Consortium's instructions included 'protect stock at all costs'.",
-                2, monstersObserve, adventureService, rewardObserveFightReward, state);
+                "It notices you — fight", 4,
+                2, monstersObserve, rewardObserveFightReward, state);
 
         Map<Choice, Integer> observeOutcomes = new LinkedHashMap<>();
         observeOutcomes.put(rewardObserveGolem, 1);
@@ -704,9 +636,6 @@ public class EncounterGenerator {
         Choice investigateGrinding = new ChoiceRandom(
                 "Investigate the grinding sound", 2,
                 observeOutcomes,
-                "You ease down the main rail toward the noise. The tunnel opens into a " +
-                        "vaulted sorting chamber — and there it is: a company golem, still operating, " +
-                        "sorting ore by rote. It hasn't stopped in decades. It doesn't seem to see you. Yet.",
                 state);
 
         // ══════════════════════════════════════════════════════════════════
@@ -754,8 +683,6 @@ public class EncounterGenerator {
         Choice buyDocuments = new ChoiceRandom(
                 "Purchase documents", 2,
                 buyOutcomes,
-                "You knock twice, wait, knock once. The door opens a crack. A pale eye regards you. " +
-                        "You name your price and slide forty gold under the gap. The door opens fully.",
                 state);
 
         // ── ROB HIM ───────────────────────────────────────────────────────────
@@ -773,15 +700,12 @@ public class EncounterGenerator {
                         "and rather embarrassed.",
                 15, 10, null, null, state, 4);
 
-        List<Creature> monstersRob = new ArrayList<>();
-        monstersRob.addAll(MonsterGenerator.BANDIT.getMonster(2));
+        List<Creature> monstersRob = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(2));
         monstersRob.add(MonsterGenerator.BANDIT_ARCHER.getMonster());
 
         Choice robFight = new ChoiceFight(
-                "Guards drop from the ceiling", 0, null,
-                "A hidden lever triggers somewhere behind the counter. A grate swings open in the ceiling " +
-                        "and three hired thugs drop into the room between you and the door.",
-                0, monstersRob, adventureService, rewardRobFail, state);
+                "Guards drop from the ceiling", 0,
+                0, monstersRob, rewardRobFail, state);
 
         Map<Choice, Integer> robOutcomes = new LinkedHashMap<>();
         robOutcomes.put(rewardRobSuccess, 1);
@@ -790,8 +714,6 @@ public class EncounterGenerator {
         Choice robHim = new ChoiceRandom(
                 "Rob the forger", 2,
                 robOutcomes,
-                "You let him open the door fully before pushing inside, blade first. " +
-                        "Aldric backs against the counter with practiced calm. A man in his trade has been here before.",
                 state);
 
         // ── TIP OFF THE CITY GUARD ────────────────────────────────────────────
@@ -802,8 +724,7 @@ public class EncounterGenerator {
                         "An envelope arrives at your lodgings by midday — informant's fee, no questions asked.",
                 60, 30, List.of(itemGenerator.generatePotionItem()), null, state, 10);
 
-        List<Creature> monstersTipoff = new ArrayList<>();
-        monstersTipoff.addAll(MonsterGenerator.BANDIT.getMonster(2));
+        List<Creature> monstersTipoff = new ArrayList<>(MonsterGenerator.BANDIT.getMonster(2));
         monstersTipoff.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
 
         ChoiceReward rewardTipoffAmbush = new ChoiceReward(
@@ -813,10 +734,8 @@ public class EncounterGenerator {
                 40, 20, List.of(itemGenerator.generatePotionItem()), null, state, 10);
 
         Choice tipoffFight = new ChoiceFight(
-                "Aldric's men intercept you", 1, null,
-                "Halfway to the guard post a whistle sounds from a rooftop above. " +
-                        "Three figures drop into the lane ahead of you. Aldric has friends watching his street.",
-                2, monstersTipoff, adventureService, rewardTipoffAmbush, state);
+                "Aldric's men intercept you", 1,
+                2, monstersTipoff, rewardTipoffAmbush, state);
 
         Map<Choice, Integer> tipoffOutcomes = new LinkedHashMap<>();
         tipoffOutcomes.put(rewardTipoffClean, 1);
@@ -825,8 +744,6 @@ public class EncounterGenerator {
         Choice tipOff = new ChoiceRandom(
                 "Tip off the city guard", 2,
                 tipoffOutcomes,
-                "A forger this well known is worth something to the right people. " +
-                        "You turn from the door and head toward the guard post two streets north.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -872,7 +789,6 @@ public class EncounterGenerator {
         Choice callGreeting = new ChoiceRandom(
                 "Call out a greeting", 1,
                 greetingOutcomes,
-                "You stop at the treeline and announce yourself politely. The muttering inside pauses.",
                 state);
 
         // ── SEARCH THE AREA ───────────────────────────────────────────────────
@@ -883,8 +799,7 @@ public class EncounterGenerator {
                         "You leave the garden alone. The satchel comes with you.",
                 25, 20, List.of(itemGenerator.generateItem()), null, state, 9);
 
-        List<Creature> monstersSearch = new ArrayList<>();
-        monstersSearch.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+        List<Creature> monstersSearch = new ArrayList<>(MonsterGenerator.DIRE_WOLF.getMonster(2));
         monstersSearch.add(MonsterGenerator.CAVE_BAT.getMonster());
 
         ChoiceReward rewardSearchFail = new ChoiceReward(
@@ -894,10 +809,8 @@ public class EncounterGenerator {
                 10, 10, null, null, state, 5);
 
         Choice searchFight = new ChoiceFight(
-                "Something moves in the undergrowth", 0, null,
-                "The bushes around the hut erupt. A pair of wolves, large and clearly territorial, " +
-                        "come out of the treeline at speed. The crow on the roof watches with interest.",
-                1, monstersSearch, adventureService, rewardSearchFail, state);
+                "Something moves in the undergrowth", 0,
+                1, monstersSearch, rewardSearchFail, state);
 
         Map<Choice, Integer> searchOutcomes = new LinkedHashMap<>();
         searchOutcomes.put(rewardSearchCache, 1);
@@ -906,8 +819,6 @@ public class EncounterGenerator {
         Choice searchArea = new ChoiceRandom(
                 "Search the area", 1,
                 searchOutcomes,
-                "While whoever lives here is occupied inside you slip around the perimeter of the hut, " +
-                        "eyes open for anything useful left outside.",
                 state);
 
         // ── KNOCK AND OFFER TO TRADE ──────────────────────────────────────────
@@ -933,8 +844,6 @@ public class EncounterGenerator {
         Choice knockTrade = new ChoiceRandom(
                 "Knock and offer to trade", 1,
                 tradeOutcomes,
-                "You approach the door and knock twice, holding up your pack where it can be seen " +
-                        "through the gap in the doorframe. Everyone in the forest wants something.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -956,15 +865,6 @@ public class EncounterGenerator {
                 "'I'd offer to stand,' he says, 'but circumstances prevent it.'";
 
         // ── LIFT THE BRANCH ───────────────────────────────────────────────────
-        ChoiceReward rewardLiftReward = new ChoiceReward(
-                "A hunter's gratitude", 3, null,
-                "It takes three of you to shift the branch. The hunter gets his feet under him slowly, " +
-                        "tests the leg, and nods once. He is not a man who says thank you easily but he manages it. " +
-                        "He reaches into his coat and produces a small wrapped bundle — a good day's take before " +
-                        "the branch had other ideas. He presses it on you and limps off into the trees.",
-                30, 20, List.of(itemGenerator.generatePotionItem()),
-                Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 10);
-
         Choice liftBranch = new ChoiceReward(
                 "Lift the branch", 2, null,
                 "You put your shoulders into it. The hunter grits his teeth and pulls himself clear " +
@@ -982,8 +882,7 @@ public class EncounterGenerator {
                         "The cache is exactly where he said.",
                 40, 20, List.of(itemGenerator.generateItem()), null, state, 11);
 
-        List<Creature> monstersKnows = new ArrayList<>();
-        monstersKnows.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
+        List<Creature> monstersKnows = new ArrayList<>(MonsterGenerator.DIRE_WOLF.getMonster(2));
         monstersKnows.add(MonsterGenerator.HARPY.getMonster());
 
         ChoiceReward rewardKnowsDanger = new ChoiceReward(
@@ -994,10 +893,8 @@ public class EncounterGenerator {
                 20, 15, List.of(itemGenerator.generatePotionItem()), null, state, 8);
 
         Choice dangerFight = new ChoiceFight(
-                "Something found you first", 0, null,
-                "The ranger's cache is nestled in a hollow oak exactly as described. " +
-                        "Something large and territorial has apparently had the same idea.",
-                0, monstersKnows, adventureService, rewardKnowsDanger, state);
+                "Something found you first", 0,
+                0, monstersKnows, rewardKnowsDanger, state);
 
         Map<Choice, Integer> knowsOutcomes = new LinkedHashMap<>();
         knowsOutcomes.put(rewardKnowsSafe, 1);
@@ -1006,8 +903,6 @@ public class EncounterGenerator {
         Choice askWhatHeKnows = new ChoiceRandom(
                 "Ask what he knows", 1,
                 knowsOutcomes,
-                "A man who hunts this forest for a living knows things worth knowing. " +
-                        "You crouch beside him and ask what he has seen lately.",
                 state);
 
         // ── TAKE HIS GEAR AND LEAVE ───────────────────────────────────────────
@@ -1030,10 +925,8 @@ public class EncounterGenerator {
                 10, 10, null, null, state, 0);
 
         Choice takeGearFight = new ChoiceFight(
-                "Something was following him", 0, null,
-                "You are barely out of sight of the oak when a shape drops from the canopy ahead. " +
-                        "Large. Fast. It was tracking the hunter. Now it is tracking you.",
-                0, monstersTakeGear, adventureService, rewardTakeGearFight, state);
+                "Something was following him", 0,
+                0, monstersTakeGear, rewardTakeGearFight, state);
 
         Map<Choice, Integer> takeGearOutcomes = new LinkedHashMap<>();
         takeGearOutcomes.put(rewardTakeGearLeave, 1);
@@ -1042,8 +935,6 @@ public class EncounterGenerator {
         Choice takeGearAndLeave = new ChoiceRandom(
                 "Take his gear and leave", 1,
                 takeGearOutcomes,
-                "He can't stop you and you both know it. His bow is a fine one. " +
-                        "You reach for it.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -1075,15 +966,12 @@ public class EncounterGenerator {
                         "deeper into the forest than you initially thought. Much deeper.",
                 35, 15, List.of(itemGenerator.generatePotionItem()), null, state, 8);
 
-        List<Creature> monstersFollow = new ArrayList<>();
-        monstersFollow.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
+        List<Creature> monstersFollow = new ArrayList<>(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
         monstersFollow.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
 
         Choice followFight = new ChoiceFight(
-                "The spiders are still there", 0, null,
-                "The horse is easy enough to find. The spiders that took it are less pleased " +
-                        "about your arrival than the horse is.",
-                2, monstersFollow, adventureService, rewardFollowSuccess, state);
+                "The spiders are still there", 0,
+                2, monstersFollow, rewardFollowSuccess, state);
 
         List<Choice> followSubchoices = new ArrayList<>();
         followSubchoices.add(followFight);
@@ -1105,8 +993,7 @@ public class EncounterGenerator {
                         "Someone ought to know about this.",
                 15, 10, null, null, state, 5);
 
-        List<Creature> monstersExamine = new ArrayList<>();
-        monstersExamine.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(2));
+        List<Creature> monstersExamine = new ArrayList<>(MonsterGenerator.SPIDER_SPIDERLING.getMonster(2));
         monstersExamine.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
 
         ChoiceReward rewardExamineFight = new ChoiceReward(
@@ -1116,10 +1003,8 @@ public class EncounterGenerator {
                 20, 10, null, null, state, 6);
 
         Choice examineFight = new ChoiceFight(
-                "The silk goes taut", 0, null,
-                "You are midway through your examination when the nearest strand pulls tight " +
-                        "and the undergrowth begins to move.",
-                0, monstersExamine, adventureService, rewardExamineFight, state);
+                "The silk goes taut", 0,
+                0, monstersExamine, rewardExamineFight, state);
 
         Map<Choice, Integer> examineOutcomes = new LinkedHashMap<>();
         examineOutcomes.put(rewardExamineOnly, 2);
@@ -1128,8 +1013,6 @@ public class EncounterGenerator {
         Choice examineWebbing = new ChoiceRandom(
                 "Examine the webbing", 1,
                 examineOutcomes,
-                "Before committing to anything you crouch beside the cartwheel and look more carefully " +
-                        "at what you are dealing with.",
                 state);
 
         // ── TALK TO THE FARMHAND ──────────────────────────────────────────────
@@ -1154,10 +1037,8 @@ public class EncounterGenerator {
                 25, 10, List.of(itemGenerator.generatePotionItem()), null, state, 7);
 
         Choice talkFight = new ChoiceFight(
-                "Ambushed from above", 0, null,
-                "The farmhand's eyes go wide at something over your shoulder. " +
-                        "Shapes drop from the canopy on silk lines — fast, precise, and already mid-leap.",
-                5, monstersTalk, adventureService, rewardTalkFight, state);
+                "Ambushed from above", 0,
+                5, monstersTalk, rewardTalkFight, state);
 
         Map<Choice, Integer> talkOutcomes = new LinkedHashMap<>();
         talkOutcomes.put(rewardTalkLeave, 2);
@@ -1166,8 +1047,6 @@ public class EncounterGenerator {
         Choice talkToFarmhand = new ChoiceRandom(
                 "Talk to the farmhand", 1,
                 talkOutcomes,
-                "The farmhand looks like a man with more to say if someone would sit with him a moment. " +
-                        "You settle onto the milestone beside him and ask what he actually saw.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -1207,15 +1086,12 @@ public class EncounterGenerator {
                 0, 0, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 20);
 
-        List<Creature> monstersWell = new ArrayList<>();
-        monstersWell.addAll(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
+        List<Creature> monstersWell = new ArrayList<>(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
         monstersWell.add(MonsterGenerator.SPIDER_VENOM_SAC.getMonster());
 
         Choice wellFight = new ChoiceFight(
-                "Clear the well", 0, null,
-                "Three spiders crest the nearest rooftop the moment you step into the open. " +
-                        "They have been watching the well. They know what is in it.",
-                1, monstersWell, adventureService, rewardWellSurvivor, state);
+                "Clear the well", 0,
+                1, monstersWell, rewardWellSurvivor, state);
 
         List<Choice> wellSubchoices = new ArrayList<>();
         wellSubchoices.add(wellFight);
@@ -1245,10 +1121,8 @@ public class EncounterGenerator {
         monstersSearch.addAll(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
 
         Choice searchFight = new ChoiceFight(
-                "The settlement is not as empty as it looks", 0, null,
-                "The first building is clear. The second is not. They were waiting in the rafters, " +
-                        "still and patient, and you did not look up.",
-                0, monstersSearch, adventureService, rewardSearchSettlement, state);
+                "The settlement is not as empty as it looks", 0,
+                0, monstersSearch, rewardSearchSettlement, state);
 
         Map<Choice, Integer> searchOutcomes = new LinkedHashMap<>();
         searchOutcomes.put(rewardSearchSettlement, 1);
@@ -1257,8 +1131,6 @@ public class EncounterGenerator {
         Choice searchSettlement = new ChoiceRandom(
                 "Search the settlement", 1,
                 searchOutcomes,
-                "The buildings may hold answers. Or supplies. Possibly both. " +
-                        "You push open the nearest door with the tip of a blade.",
                 state);
 
         // ── FOLLOW THE SILK TO ITS SOURCE ─────────────────────────────────────
@@ -1283,11 +1155,8 @@ public class EncounterGenerator {
         monstersFollow.add(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster());
 
         Choice followFight = new ChoiceFight(
-                "The sentinels find you first", 0, null,
-                "You are two hundred yards from the settlement when the silk nearest your face " +
-                        "vibrates once, deliberately, like a plucked string. " +
-                        "The answer comes from three directions simultaneously.",
-                0, monstersFollow, adventureService, rewardFollowSource, state);
+                "The sentinels find you first", 0,
+                0, monstersFollow, rewardFollowSource, state);
 
         List<Choice> followSubchoices = new ArrayList<>();
         followSubchoices.add(followFight);
@@ -1345,11 +1214,8 @@ public class EncounterGenerator {
         monstersFocusBoss.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
 
         Choice focusBossFight = new ChoiceFight(
-                "Kill Arachnis — ignore the small ones", 2, null,
-                "You drive straight for the body, absorbing what the spiderlings can dish out, " +
-                        "trusting that killing the source ends everything else. " +
-                        "Arachnis does not retreat. She has never retreated.",
-                0, monstersFocusBoss, adventureService, rewardFocusBoss, state);
+                "Kill Arachnis — ignore the small ones", 2,
+                0, monstersFocusBoss, rewardFocusBoss, state);
 
         List<Choice> focusSubchoices = new ArrayList<>();
         focusSubchoices.add(focusBossFight);
@@ -1380,11 +1246,8 @@ public class EncounterGenerator {
         monstersAddsFirst.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(3));
 
         Choice clearAddsFight = new ChoiceFight(
-                "Fight Arachnis and her brood", 3, null,
-                "You sweep the clearing of smaller spiders before turning your full attention " +
-                        "to Arachnis herself. She is patient. She can afford to be. " +
-                        "Her broodmother circles left while the spiderlings test your formation from the right.",
-                1, monstersAddsFirst, adventureService, rewardClearAdds, state);
+                "Fight Arachnis and her brood", 3,
+                1, monstersAddsFirst, rewardClearAdds, state);
 
         List<Choice> addsSubchoices = new ArrayList<>();
         addsSubchoices.add(clearAddsFight);
@@ -1425,16 +1288,12 @@ public class EncounterGenerator {
         monstersTactical.addAll(MonsterGenerator.SPIDER_JUMPER.getMonster(2));
 
         Choice tacticalFightSuccess = new ChoiceFight(
-                "Use the open ground", 2, null,
-                "You spread out across the clearing, deny her the angles she wants, " +
-                        "and make the jumping spiders come to you in the open where they lose their advantage.",
-                2, monstersTactical, adventureService, rewardTacticalSuccess, state);
+                "Use the open ground", 2,
+                2, monstersTactical, rewardTacticalSuccess, state);
 
         Choice tacticalFightFail = new ChoiceFight(
-                "Regroup and finish it", 1, null,
-                "Bloodied but not beaten, you go back into the clearing with nothing left to lose.",
-                0, List.of(MonsterGenerator.ARACHNIS_THE_VAST.getMonster()),
-                adventureService, rewardTacticalFail, state);
+                "Regroup and finish it", 1,
+                0, List.of(MonsterGenerator.ARACHNIS_THE_VAST.getMonster()), rewardTacticalFail, state);
 
         Map<Choice, Integer> tacticalOutcomes = new LinkedHashMap<>();
         tacticalOutcomes.put(tacticalFightSuccess, 2);
@@ -1443,8 +1302,6 @@ public class EncounterGenerator {
         Choice useClearingTactically = new ChoiceRandom(
                 "Use the clearing tactically", 1,
                 tacticalOutcomes,
-                "The bare earth is the only thing in this forest not working against you. " +
-                        "You use it — spread formation, deny her angles, keep moving.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -1497,11 +1354,8 @@ public class EncounterGenerator {
         monstersSplit.addAll(monstersSplitRight);
 
         Choice splitFight = new ChoiceFight(
-                "Engage both simultaneously", 3, null,
-                "Half the party breaks left, half breaks right. " +
-                        "The matriarchs react immediately — they did not expect this. " +
-                        "For a moment, just a moment, they hesitate.",
-                2, monstersSplit, adventureService, rewardSplitSuccess, state);
+                "Engage both simultaneously", 3,
+                2, monstersSplit, rewardSplitSuccess, state);
 
         List<Choice> splitSubchoices = new ArrayList<>();
         splitSubchoices.add(splitFight);
@@ -1513,57 +1367,6 @@ public class EncounterGenerator {
                         "You split down the middle and hit both at once before they can react to each other.",
                 state);
 
-        // ── FOCUS ONE DOWN FIRST ──────────────────────────────────────────────
-        ChoiceReward rewardFocusSuccess = new ChoiceReward(
-                "One down, one to go", 0, null,
-                "The first matriarch falls and the second is already moving — faster now, " +
-                        "differently, no longer coordinating with something that no longer exists. " +
-                        "A creature fighting alone fights differently to a creature fighting in concert. " +
-                        "You use that. " +
-                        "Afterwards the overlap zone is silent in the ordinary way, " +
-                        "not the stripped way, and that feels like a significant improvement.",
-                60, 40, List.of(itemGenerator.generateItem()),
-                Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 28);
-
-        ChoiceReward rewardFocusFail = new ChoiceReward(
-                "The second one flanked you", 0, null,
-                "You kill the first cleanly. The second was not being patient — " +
-                        "she was repositioning. By the time the first falls she is already behind you. " +
-                        "The fight becomes ugly before it becomes won.",
-                35, 25, List.of(itemGenerator.generatePotionItem()), null, state, 20);
-
-        List<Creature> monstersFocusFirst = new ArrayList<>();
-        monstersFocusFirst.add(MonsterGenerator.SPIDER_MATRIARCH.getMonster());
-        monstersFocusFirst.addAll(MonsterGenerator.SPIDER_SPIDERLING.getMonster(2));
-        monstersFocusFirst.add(MonsterGenerator.SPIDER_BROODMOTHER.getMonster());
-
-        List<Creature> monstersFocusSecond = new ArrayList<>();
-        monstersFocusSecond.add(MonsterGenerator.SPIDER_MATRIARCH.getMonster());
-        monstersFocusSecond.addAll(MonsterGenerator.SPIDER_JUMPER.getMonster(2));
-
-        Choice focusFirstFight = new ChoiceFight(
-                "Burn down the left matriarch", 2, null,
-                "Everything on the left one. You keep two party members watching the right, " +
-                        "harrying her, keeping her attention split while the rest bring the first down.",
-                1, monstersFocusFirst, adventureService, rewardFocusSuccess, state);
-
-        Choice focusSecondFight = new ChoiceFight(
-                "She flanked you — finish it", 1, null,
-                "The second matriarch is faster than the first and she has had time to position. " +
-                        "You fight her on her terms and make the best of it.",
-                0, monstersFocusSecond, adventureService, rewardFocusFail, state);
-
-        Map<Choice, Integer> focusOutcomes = new LinkedHashMap<>();
-        focusOutcomes.put(focusFirstFight, 2);
-        focusOutcomes.put(focusSecondFight, 1);
-
-        Choice focusOneDown = new ChoiceRandom(
-                "Focus one down first", 1,
-                focusOutcomes,
-                "You pick the left one — she seems fractionally closer — and commit everything. " +
-                        "Two party members hold the right matriarch's attention. " +
-                        "Whether that holds is another question.",
-                state);
 
         // ── LOOK FOR AN ADVANTAGE ─────────────────────────────────────────────
         ChoiceReward rewardAdvantageFound = new ChoiceReward(
@@ -1577,27 +1380,14 @@ public class EncounterGenerator {
                 75, 55, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 32);
 
-        ChoiceReward rewardAdvantageFail = new ChoiceReward(
-                "The plan collapsed", 0, null,
-                "The overlap zone was a trap, not an opportunity. " +
-                        "The silk from both matriarchs converges here for a reason — " +
-                        "it is denser than anywhere else, layered, almost solid underfoot. " +
-                        "You fight your way out of it slower than you went in " +
-                        "and with considerably less dignity.",
-                30, 20, List.of(itemGenerator.generatePotionItem()), null, state, 18);
-
         List<Creature> monstersAdvantage = new ArrayList<>();
         monstersAdvantage.add(MonsterGenerator.SPIDER_MATRIARCH.getMonster());
         monstersAdvantage.add(MonsterGenerator.SPIDER_MATRIARCH.getMonster());
         monstersAdvantage.addAll(MonsterGenerator.SPIDER_WEB_SPINNER.getMonster(2));
 
         Choice advantageFight = new ChoiceFight(
-                "Fight from the overlap zone", 2, null,
-                "You position the party in the centre of the overlap and force both matriarchs " +
-                        "to come to you through each other's silk. " +
-                        "If it works they will be slowed and tangled. " +
-                        "If it does not work you will be.",
-                3, monstersAdvantage, adventureService, rewardAdvantageFound, state);
+                "Fight from the overlap zone", 2,
+                3, monstersAdvantage, rewardAdvantageFound, state);
 
         Map<Choice, Integer> advantageOutcomes = new LinkedHashMap<>();
         advantageOutcomes.put(advantageFight, 2);
@@ -1610,15 +1400,11 @@ public class EncounterGenerator {
         Choice lookForAdvantage = new ChoiceRandom(
                 "Look for an advantage", 1,
                 advantageOutcomes,
-                "Two matriarchs means two territories. Two territories means a border. " +
-                        "Borders are always contested. You look for where the silk tangles " +
-                        "and cross-purposes — somewhere in this clearing they disagree.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
         List<Choice> subchoices = new ArrayList<>();
         subchoices.add(splitParty);
-        subchoices.add(focusOneDown);
         subchoices.add(lookForAdvantage);
 
         Choice root = new Choice("The Twin Matriarchs", 3, subchoices, encounterDescription, state);
@@ -1641,31 +1427,7 @@ public class EncounterGenerator {
                 "pulling specific volumes and leaving the rest to burn.";
 
         // ── HELP THE ARCHIVIST ────────────────────────────────────────────────
-        ChoiceReward rewardArchivistSaved = new ChoiceReward(
-                "Both archivists recovered", 3, null,
-                "You get them both clear. The conscious one — Petra, she says, third year archivist, " +
-                        "she says this as though it matters and perhaps it does — " +
-                        "will not stop talking once the shock wears off. " +
-                        "The robed figure came in an hour before close. Browsed. Asked questions. " +
-                        "Specific questions, she says, about the Valdric Succession and the Seal of Unmaking " +
-                        "and other things she was not familiar with and wishes she still wasn't. " +
-                        "When she went to fetch the restricted index he locked the doors from inside " +
-                        "and the flames started immediately, which suggests preparation. " +
-                        "She grabbed her colleague and ran. She did not see his face. " +
-                        "She saw his hands — too long, she says, the fingers too long — " +
-                        "and the ring on his left hand, black stone, eating the light around it. " +
-                        "She gives you the one volume she managed to carry out. " +
-                        "She does not know why she grabbed it specifically. " +
-                        "Neither do you, but the title makes your stomach move in an unpleasant way: " +
-                        "On the Unmaking of Bindings, Vol. III.",
-                25, 15, List.of(itemGenerator.generateItem()), null, state, 12);
 
-        List<Choice> archivistSubchoices = new ArrayList<>();
-        archivistSubchoices.add(new ChoiceReward(
-                "Pull them clear", 2, null,
-                "You take the weight of the unconscious archivist and haul. " +
-                        "Petra collapses onto the steps, gulping air, and immediately starts talking.",
-                25, 15, List.of(itemGenerator.generateItem()), null, state, 12));
 
         Choice helpArchivist = new Choice(
                 "Help the archivist", 1,
@@ -1723,12 +1485,8 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 18);
 
         Choice goInsideFight = new ChoiceFight(
-                "Push through the flames", 2, null,
-                "The flames part for nothing. You go through them anyway. " +
-                        "Inside the air is cold, which is wrong, and the robed figure has company — " +
-                        "two skeletal forms standing between the shelves with no interest in the fire " +
-                        "because fire does not trouble them.",
-                0, monstersInside, adventureService, rewardFightInside, state);
+                "Push through the flames", 2,
+                0, monstersInside, rewardFightInside, state);
 
         Map<Choice, Integer> insideOutcomes = new LinkedHashMap<>();
         insideOutcomes.put(rewardGoInside, 1);
@@ -1737,35 +1495,7 @@ public class EncounterGenerator {
         Choice goInside = new ChoiceRandom(
                 "Go inside after him", 1,
                 insideOutcomes,
-                "Someone has to. You cover your faces and move toward the doors. " +
-                        "The flames watch you come.",
                 state);
-
-        // ── FIND A WITNESS ────────────────────────────────────────────────────
-        ChoiceReward rewardWitnessFound = new ChoiceReward(
-                "A thread to pull", 3, null,
-                "An old bookseller who runs a stall across the square saw everything " +
-                        "and has the memory of a man who has spent sixty years cataloguing details. " +
-                        "The robed figure arrived by carriage — black, no markings, " +
-                        "but the horses were shod in a style the bookseller recognises from the northern provinces. " +
-                        "He was inside for exactly fifty three minutes before the flames started. " +
-                        "He left once, briefly, spoke to no one, then went back in. " +
-                        "The bookseller noted his ring. " +
-                        "He has seen that ring before, in an illustration, in a book he sold three years ago " +
-                        "to a collector in the merchant quarter — a book about a man called Mordecai " +
-                        "who was hanged for heresy two hundred years ago and is the subject of " +
-                        "more footnotes in more obscure texts than anyone the bookseller has ever researched. " +
-                        "He gives you the collector's address without being asked. " +
-                        "He seems relieved to give it to someone.",
-                30, 20, null,
-                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 14);
-
-        Choice findWitness = new ChoiceReward(
-                "Search for witnesses", 2, null,
-                "The crowd saw something. Most of them saw a fire. " +
-                        "One of them saw considerably more.",
-                30, 20, null,
-                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 14);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
         List<Choice> subchoices = new ArrayList<>();
@@ -1880,9 +1610,6 @@ public class EncounterGenerator {
         Choice searchCollection = new ChoiceRandom(
                 "Ask to search the collection", 1,
                 searchOutcomes,
-                "Whatever Mordecai's servant was looking for in the library, " +
-                        "a collector this thorough may have a copy. " +
-                        "Aldous gestures toward the back room without hesitation.",
                 state);
 
         // ── PRESS HIM ON WHAT HE KNOWS ────────────────────────────────────────
@@ -1929,8 +1656,6 @@ public class EncounterGenerator {
         Choice pressHim = new ChoiceRandom(
                 "Press him on what he is not saying", 1,
                 pressOutcomes,
-                "He has the expression of a man delivering a rehearsed account. " +
-                        "You have seen that expression before. You push.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -1995,11 +1720,8 @@ public class EncounterGenerator {
         monstersVault.addAll(MonsterGenerator.ZOMBIE.getMonster(3));
 
         Choice goDownFight = new ChoiceFight(
-                "Clear the vault", 3, null,
-                "You go down. The cold gets worse with each step. " +
-                        "The third chamber answers the question of what was left behind " +
-                        "before you have time to ask it properly.",
-                1, monstersVault, adventureService, rewardVaultCleared, state);
+                "Clear the vault", 3,
+                1, monstersVault, rewardVaultCleared, state);
 
         List<Choice> vaultSubchoices = new ArrayList<>();
         vaultSubchoices.add(goDownFight);
@@ -2047,77 +1769,11 @@ public class EncounterGenerator {
         Choice examineShard = new ChoiceRandom(
                 "Examine the shard", 1,
                 examineOutcomes,
-                "He left it deliberately. Things left deliberately are either traps or messages " +
-                        "and you would like to know which before you go any further.",
                 state);
-
-        // ── TALK TO SERA VOSS ──────────────────────────────────────────────────
-        ChoiceReward rewardSeraVoss = new ChoiceReward(
-                "Two centuries of inherited knowledge", 3, null,
-                "She knows more than she showed initially, which you suspected. " +
-                        "The family's responsibility was not simply to store the shard — " +
-                        "it was to watch for signs that the other pieces were being sought. " +
-                        "A list of those signs was passed down alongside the responsibility. " +
-                        "She retrieves it from a lockbox in her office — " +
-                        "a single sheet of paper, much folded, in handwriting so old " +
-                        "the ink has turned brown. " +
-                        "She reads it aloud without touching it more than necessary. " +
-                        "The signs include: silent fire of unnatural colour, " +
-                        "the appearance of long-fingered strangers asking about old successions, " +
-                        "the death of birds in a specific pattern around a location of concealment, " +
-                        "and the spontaneous opening of sealed doors. " +
-                        "She stops reading and looks up. " +
-                        "'All of them,' she says. 'In the last two weeks. All of them.' " +
-                        "The list ends with an instruction she has apparently been composing herself " +
-                        "to deliver to whoever arrived: the fourth piece was never hidden. " +
-                        "It was carried. By a family whose name she has, " +
-                        "whose last known location she has, " +
-                        "and who have been entirely unreachable for the past ten days. " +
-                        "She gives you everything. She gives you a route, a name, a description, " +
-                        "and a second letter in her own name that she says will not help " +
-                        "but might at least establish that you are not the worst people " +
-                        "who have come looking. " +
-                        "She also gives you a ring her grandmother left with the shard, " +
-                        "which the original note said should go to whoever came when the signs appeared. " +
-                        "It fits whichever finger you put it on. " +
-                        "This is not normal ring behaviour.",
-                30, 20, List.of(itemGenerator.generateItem()),
-                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
-
-        Choice talkToSera = new ChoiceReward(
-                "Talk to Sera Voss properly", 2, null,
-                "She has been carrying this for thirty years and the door is already open. " +
-                        "You sit her down and ask her everything.",
-                30, 20, List.of(itemGenerator.generateItem()),
-                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
-
         // ── ROOT ──────────────────────────────────────────────────────────────
         List<Choice> subchoices = new ArrayList<>();
         subchoices.add(goDownIntoVault);
         subchoices.add(examineShard);
-        subchoices.add(new ChoiceReward(
-                "Talk to Sera Voss properly", 2, null,
-                "She has been carrying this for thirty years and the door is already open. " +
-                        "You sit her down and ask her everything. " +
-                        "She knows more than she showed initially, which you suspected. " +
-                        "The family's responsibility was not simply to store the shard — " +
-                        "it was to watch for signs that the other pieces were being sought. " +
-                        "A list of those signs was passed down. She retrieves it: a single sheet, " +
-                        "much folded, ink turned brown with age. She reads aloud. " +
-                        "The signs include silent fire of unnatural colour, long-fingered strangers " +
-                        "asking about old successions, birds dying in a specific pattern, " +
-                        "and the spontaneous opening of sealed doors. " +
-                        "She stops and looks up. 'All of them,' she says. 'In the last two weeks. All of them.' " +
-                        "The list ends with an instruction: the fourth piece was never hidden. " +
-                        "It was carried. By a family whose name she has, whose last known location she has, " +
-                        "and who have been entirely unreachable for the past ten days. " +
-                        "She gives you everything — a route, a name, a description, and a letter. " +
-                        "She also gives you a ring her grandmother left with the shard, " +
-                        "which the original note said should go to whoever came when the signs appeared. " +
-                        "It fits whichever finger you put it on. " +
-                        "This is not normal ring behaviour.",
-                30, 20, List.of(itemGenerator.generateItem()),
-                Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20));
 
         Choice root = new Choice("The Northern Vault", 2, subchoices, encounterDescription, state);
         return new Encounter(Biome.CITY, 12, "", root);
@@ -2167,22 +1823,8 @@ public class EncounterGenerator {
                         "Third: the shard itself, wrapped in cloth older than anyone alive, " +
                         "tied with a cord that has been retied so many times " +
                         "the original knot is completely buried under subsequent ones. " +
-                        "Six generations of people retying the same knot. " +
-                        "You hold it and the ring on your finger goes warm. " +
-                        "In your pocket, the shard from the vault responds. " +
-                        "Two pieces of the same broken thing, recognising each other " +
-                        "across your coat lining with a patience that has been waiting " +
-                        "two hundred years for this specific moment. " +
-                        "The last line of the letter, the one where the hand shakes, reads: " +
-                        "I am sorry we could not do more. We were always only keeping it until you came.",
+                        "Six generations of people retying the same knot. ",
                 40, 20, List.of(itemGenerator.generateItem()), null, state, 20);
-
-        List<Choice> searchSubchoices = new ArrayList<>();
-        searchSubchoices.add(new ChoiceReward(
-                "Check the main house", 2, null,
-                "The hearthstone is loose. Under it, a tin box. " +
-                        "Inside the tin box, three things that change the shape of everything.",
-                40, 20, List.of(itemGenerator.generateItem()), null, state, 20));
 
         Choice searchFarmstead = new Choice(
                 "Search the farmstead", 1,
@@ -2206,18 +1848,7 @@ public class EncounterGenerator {
                         "and is reserving judgment on which you are. " +
                         "The ring decides it. She sees it on your finger and something in her shoulders " +
                         "goes down about an inch. " +
-                        "'You found Sera Voss,' she says. Not a question. " +
-                        "She tells you everything her letter would have told you and more besides — " +
-                        "the man at the gate asked about the other carriers, " +
-                        "which means he is building a picture of the hiding system, " +
-                        "which means he does not have it fully yet, " +
-                        "which means there is still time, which is the first good news " +
-                        "in this entire sequence of events. " +
-                        "She gives you the shard from inside her coat where she has been carrying it " +
-                        "against her body for ten days because she did not trust it anywhere else. " +
-                        "It is warm from her. The ring responds immediately. " +
-                        "She grips your wrist for a moment before she lets you go. " +
-                        "'Six generations,' she says. 'Don't waste it.'",
+                        "'You found Sera Voss,' she says. Not a question. " ,
                 35, 25, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 22);
 
@@ -2243,11 +1874,8 @@ public class EncounterGenerator {
         monstersAmbush.add(MonsterGenerator.DARK_MAGE.getMonster());
 
         Choice tracksFight = new ChoiceFight(
-                "Someone was watching the farm", 0, null,
-                "The tracks lead into the trees and the trees lead into a clearing " +
-                        "and the clearing contains people who were not expecting company " +
-                        "but have been waiting long enough to be ready for it.",
-                0, monstersAmbush, adventureService, rewardTracksAmbush, state);
+                "Someone was watching the farm", 0,
+                0, monstersAmbush, rewardTracksAmbush, state);
 
         Map<Choice, Integer> tracksOutcomes = new LinkedHashMap<>();
         tracksOutcomes.put(rewardTracksFamily, 2);
@@ -2255,11 +1883,7 @@ public class EncounterGenerator {
 
         Choice followTracks = new ChoiceRandom(
                 "Follow the tracks", 1,
-                tracksOutcomes,
-                "The farmyard mud holds clear impressions — a family, moving quickly, " +
-                        "northeast, made within the last two days. " +
-                        "They are not far ahead.",
-                state);
+                tracksOutcomes,state);
 
         // ── WAIT AND WATCH ────────────────────────────────────────────────────
         ChoiceReward rewardWaitServant = new ChoiceReward(
@@ -2301,9 +1925,6 @@ public class EncounterGenerator {
         Choice waitAndWatch = new ChoiceRandom(
                 "Wait and watch the farmstead", 1,
                 waitOutcomes,
-                "The symbol on the gatepost was left for someone to find. " +
-                        "Possibly for you. Possibly for someone else. " +
-                        "You settle into the treeline and find out which.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -2339,19 +1960,7 @@ public class EncounterGenerator {
                 "The fingers are too long. The ring on his left hand eats the light around it. " +
                 "He looks at you with the mild interest you last saw " +
                 "through the smoke of a burning library. " +
-                "'You have been very thorough,' he says. " +
-                "'I want you to know that I mean that without sarcasm. " +
-                "Sera Voss, the Ardenne woman, Aldous Fenn — " +
-                "you assembled the entire picture. That is genuinely impressive. " +
-                "It does not change anything, but I wanted to acknowledge it " +
-                "before we proceed to the part where it stops mattering.' " +
-                "He looks at the shard in your hand. " +
-                "He looks at the ring on your finger. " +
-                "Something crosses his face that is not quite surprise " +
-                "but is the closest thing to it you suspect he has experienced in decades. " +
-                "'Ah,' he says. 'She gave you that. I did not account for that.' " +
-                "He unclasp his hands. " +
-                "'Well,' he says. 'Let us see what it does.'";
+                "'You have been very thorough,' he says. ";
 
         // ── USE THE RING ──────────────────────────────────────────────────────
         ChoiceReward rewardRingWorks = new ChoiceReward(
@@ -2376,15 +1985,7 @@ public class EncounterGenerator {
                         "this time not in iron but in the chamber itself, " +
                         "which closes around him with the patience of stone that has been asked nicely " +
                         "and found the request reasonable. " +
-                        "The ring is cool on your finger. " +
-                        "In the silence that follows you can hear, very faintly, " +
-                        "from somewhere above you, the sound of the city going about its business " +
-                        "with no idea what just happened underneath it. " +
-                        "You think about the girl in the well. " +
-                        "You think about Mira Ardenne retying the knot. " +
-                        "You think about Aldous Fenn setting down a very heavy thing. " +
-                        "You brought all of it here and it was enough. " +
-                        "It was exactly enough.",
+                        "The ring is cool on your finger. ",
                 100, 80, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 3), state, 50);
 
@@ -2394,11 +1995,8 @@ public class EncounterGenerator {
         monstersRing.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
 
         Choice ringFight = new ChoiceFight(
-                "Let the ring lead", 2, null,
-                "You hold the shard forward and open your hand around the ring " +
-                        "and trust that something made two hundred years ago " +
-                        "for exactly this moment knows what it is doing.",
-                2, monstersRing, adventureService, rewardRingWorks, state);
+                "Let the ring lead", 2,
+                2, monstersRing, rewardRingWorks, state);
 
         List<Choice> ringSubchoices = new ArrayList<>();
         ringSubchoices.add(ringFight);
@@ -2442,12 +2040,8 @@ public class EncounterGenerator {
         monstersShardPlaced.add(MonsterGenerator.DARK_MAGE.getMonster());
 
         Choice shardFight = new ChoiceFight(
-                "Fight in the restructuring chamber", 3, null,
-                "The chamber is moving and Mordecai is moving " +
-                        "and you commit to the chaos entirely " +
-                        "because controlled situations are where he has the advantage " +
-                        "and chaos is something you have considerably more recent experience with.",
-                0, monstersShardPlaced, adventureService, rewardShardPlaced, state);
+                "Fight in the restructuring chamber", 3,
+                0, monstersShardPlaced, rewardShardPlaced, state);
 
         List<Choice> shardSubchoices = new ArrayList<>();
         shardSubchoices.add(shardFight);
@@ -2512,11 +2106,8 @@ public class EncounterGenerator {
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 35);
 
         Choice talkFight = new ChoiceFight(
-                "He was always going to do that", 0, null,
-                "The servants come from the passage at his signal, " +
-                        "which was the pause between his third and fourth sentences " +
-                        "and which you only identify as a signal in retrospect.",
-                0, monstersTalk, adventureService, rewardTalkBetrayed, state);
+                "He was always going to do that", 0,
+                0, monstersTalk, rewardTalkBetrayed, state);
 
         Map<Choice, Integer> talkOutcomes = new LinkedHashMap<>();
         talkOutcomes.put(rewardTalkTurns, 1);
@@ -2525,10 +2116,6 @@ public class EncounterGenerator {
         Choice talkToMordecai = new ChoiceRandom(
                 "Talk to him", 1,
                 talkOutcomes,
-                "He is two hundred and fifty years old and has been waiting for someone " +
-                        "to have this conversation. " +
-                        "You would like to know what he actually wants before you decide anything. " +
-                        "You ask.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -2599,9 +2186,6 @@ public class EncounterGenerator {
         Choice findWayAround = new ChoiceRandom(
                 "Ask the guide for another route", 1,
                 aroundOutcomes,
-                "The guide has been sitting here for two hours. " +
-                        "He has had time to consider options. " +
-                        "You ask if any of them are viable.",
                 state);
 
         // ── DRIVE IT OFF ──────────────────────────────────────────────────────
@@ -2628,13 +2212,8 @@ public class EncounterGenerator {
         monstersDriveOff.addAll(MonsterGenerator.CAVE_BAT.getMonster(3));
 
         Choice driveOffFight = new ChoiceFight(
-                "Drive the wyvern from the path", 2, null,
-                "You round the outcrop weapons drawn. " +
-                        "The wyvern is exactly where the guide said — " +
-                        "large, bronze, and deeply unimpressed by your arrival. " +
-                        "The bats roosting in the rock face above it are a surprise. " +
-                        "They are not a pleasant surprise.",
-                1, monstersDriveOff, adventureService, rewardDriveOff, state);
+                "Drive the wyvern from the path", 2,
+                1, monstersDriveOff, rewardDriveOff, state);
 
         List<Choice> driveSubchoices = new ArrayList<>();
         driveSubchoices.add(driveOffFight);
@@ -2691,10 +2270,6 @@ public class EncounterGenerator {
         Choice waitItOut = new ChoiceRandom(
                 "Wait it out with the guide", 1,
                 waitOutcomes,
-                "The guide has been waiting two hours and seems content to wait indefinitely. " +
-                        "You settle in beside him. " +
-                        "He does not make conversation. " +
-                        "This is restful.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -2727,14 +2302,7 @@ public class EncounterGenerator {
                 "with eight legs the size of wagon wheels, " +
                 "except these are not eight-legged impressions. " +
                 "These are four. " +
-                "Each one is roughly the size of a cart. " +
-                "The third surprise is the villagers — " +
-                "they are still here. " +
-                "All of them, gathered in the square around a fire " +
-                "that seems almost offensively small given recent events, " +
-                "looking at you with the expression of people who have " +
-                "decided that whatever comes next cannot be worse than what just happened " +
-                "and are already being proven uncertain about this.";
+                "Each one is roughly the size of a cart. ";
 
         // ── TALK TO THE VILLAGERS ─────────────────────────────────────────────
         ChoiceReward rewardTalkElder = new ChoiceReward(
@@ -2756,24 +2324,9 @@ public class EncounterGenerator {
                         "She sends her grandson to fetch what they found in the field after it left. " +
                         "He comes back with a leather satchel, scorched on one side, " +
                         "that belonged to a merchant who passed through four days ago " +
-                        "heading northeast on the ridge road. " +
-                        "Inside the satchel: trade goods, a journal, and a map " +
-                        "with a route marked to a location three days northeast " +
-                        "labelled in handwriting she does not recognise: " +
-                        "SUMMIT CACHE — DO NOT APPROACH WITHOUT SIGNAL. " +
-                        "The dragon followed the merchant's road. " +
-                        "Brynn looks at the map and then at you " +
-                        "with the expression of someone who has connected two things " +
-                        "and found the connection troubling. " +
-                        "'It knew where he was going,' she says. " +
-                        "'It was following him. Not hunting him. Following him.' " +
-                        "She gives you the satchel and everything in it " +
-                        "and the clear implication that she would like you " +
-                        "to go northeast and find out why.",
+                        "heading northeast on the ridge road. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 14);
 
-        List<Choice> talkSubchoices = new ArrayList<>();
-        talkSubchoices.add(rewardTalkElder);
 
         Choice talkToVillagers = new Choice(
                 "Talk to the villagers", 1,
@@ -2807,8 +2360,6 @@ public class EncounterGenerator {
                         "is the correct word for most of what this creature does.",
                 25, 15, List.of(itemGenerator.generateItem()), null, state, 12);
 
-        List<Choice> examineSubchoices = new ArrayList<>();
-        examineSubchoices.add(rewardExamineMarks);
 
         Choice examineMarks = new Choice(
                 "Examine the impact marks", 1,
@@ -2841,13 +2392,7 @@ public class EncounterGenerator {
                         "and then it looked at him, and then it left " +
                         "and he has been trying to decide what the look meant ever since. " +
                         "'It knew I was there,' he says. " +
-                        "'It just didn't care. " +
-                        "I've been hunted by things before. " +
-                        "This wasn't that.' " +
-                        "He gives you his father's climbing gear — " +
-                        "good quality, mountain-made, worth considerably more than he implies. " +
-                        "'If you're going up the ridge,' he says, " +
-                        "'you'll want it more than I will for a while.'",
+                        "'It just didn't care. ",
                 35, 20, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
 
@@ -2871,10 +2416,8 @@ public class EncounterGenerator {
                 20, 15, List.of(itemGenerator.generatePotionItem()), null, state, 10);
 
         Choice helpFight = new ChoiceFight(
-                "The ruins are not empty", 0, null,
-                "Something in the scorched rafters does not appreciate the disturbance. " +
-                        "Several somethings, in fact, and they have friends on the eaves.",
-                0, monstersHelp, adventureService, rewardHelpFail, state);
+                "The ruins are not empty", 0,
+                0, monstersHelp, rewardHelpFail, state);
 
         Map<Choice, Integer> helpOutcomes = new LinkedHashMap<>();
         helpOutcomes.put(rewardHelpSuccess, 2);
@@ -2883,9 +2426,6 @@ public class EncounterGenerator {
         Choice helpVillagers = new ChoiceRandom(
                 "Help repair the damage", 1,
                 helpOutcomes,
-                "The village is not gone but it is damaged and winter in the mountains " +
-                        "does not make allowances for structural problems. " +
-                        "You put your packs down and start working.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -2916,15 +2456,7 @@ public class EncounterGenerator {
                 "and are becoming difficult to tell apart. " +
                 "The door is iron, set flush, with no handle on the outside " +
                 "and a symbol above the frame that you have seen before " +
-                "on the map from the merchant's satchel: SUMMIT CACHE — DO NOT APPROACH WITHOUT SIGNAL. " +
-                "In front of the door, sitting cross-legged on the stone " +
-                "with the absolute stillness of someone who has been meditating " +
-                "or possibly frozen and you cannot immediately tell which, " +
-                "is the merchant. " +
-                "He opens his eyes when you are six feet away. " +
-                "'You took longer than I expected,' he says. " +
-                "'I've been here four days. " +
-                "I was beginning to think Brynn kept the satchel.'";
+                "on the map from the merchant's satchel: SUMMIT CACHE — DO NOT APPROACH WITHOUT SIGNAL. ";
 
         // ── TALK TO THE MERCHANT ──────────────────────────────────────────────
         ChoiceReward rewardTalkMerchant = new ChoiceReward(
@@ -2950,27 +2482,9 @@ public class EncounterGenerator {
                         "He is, as best as eleven years of careful observation can establish, " +
                         "a custodian. " +
                         "Of what, Davin says, he has spent eleven years trying to determine, " +
-                        "and the most honest answer he can give is: everything above the snowline. " +
-                        "The burning at Ashford was not aggression. " +
-                        "Something moved through the village the night before Varath arrived — " +
-                        "Davin saw it from the ridge, could not identify it, " +
-                        "lost it in the dark below the treeline. " +
-                        "Varath arrived the next morning and landed in the field " +
-                        "and Davin believes, from eleven years of watching, " +
-                        "that he was checking. " +
-                        "That the landing was an inspection, not an attack. " +
-                        "That whatever passed through Ashford in the dark " +
-                        "was what Varath was actually following. " +
-                        "Davin looks at you steadily. " +
-                        "'Something is moving in these mountains,' he says. " +
-                        "'Something that Varath is concerned about. " +
-                        "In eleven years I have never seen him concerned before.' " +
-                        "He opens the iron door with a signal device inside his coat " +
-                        "and takes you into the cache.",
+                        "and the most honest answer he can give is: everything above the snowline. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
 
-        List<Choice> talkSubchoices = new ArrayList<>();
-        talkSubchoices.add(rewardTalkMerchant);
 
         Choice talkToMerchant = new Choice(
                 "Talk to him", 1,
@@ -3005,17 +2519,9 @@ public class EncounterGenerator {
                         "You read all three. " +
                         "When you finish, Davin is watching you from the door " +
                         "with the expression of a man who read the same three pages eleven years ago " +
-                        "and has been living with them since. " +
-                        "'The short version,' he says, " +
-                        "'is that something in these mountains was put here on purpose. " +
-                        "Something old. And Varath has been making sure it stays put.' " +
-                        "He pauses. " +
-                        "'Until recently.'",
+                        "and has been living with them since. ",
                 35, 15, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
-
-        List<Choice> examineSubchoices = new ArrayList<>();
-        examineSubchoices.add(rewardExamineCache);
 
         Choice examineCache = new Choice(
                 "Ask to see inside the cache", 1,
@@ -3045,12 +2551,7 @@ public class EncounterGenerator {
                         "once, deliberately, " +
                         "and then lifts from the prominence and is gone " +
                         "over the ridgeline before you have finished processing " +
-                        "what the gesture looked like. " +
-                        "Davin, beside you, says nothing for a moment. " +
-                        "'He's never done that,' he says eventually. " +
-                        "'In eleven years. He has never acknowledged anyone on this plateau.' " +
-                        "He looks at the ring on your finger. " +
-                        "'What is that?' he says.",
+                        "what the gesture looked like. ",
                 20, 10, null, null, state, 14);
 
         ChoiceReward rewardVarathNotSeen = new ChoiceReward(
@@ -3079,9 +2580,6 @@ public class EncounterGenerator {
         Choice lookForVarath = new ChoiceRandom(
                 "Scan the peaks for the dragon", 1,
                 varathOutcomes,
-                "If Varath follows this ridge and Davin has been watching for eleven years " +
-                        "he knows where to look. " +
-                        "You shade your eyes against the mountain light and search the high prominences.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -3112,15 +2610,7 @@ public class EncounterGenerator {
                 "catch it and hold it the way canyon walls do. " +
                 "Something else. A quality to the air that makes depth perception " +
                 "slightly unreliable and edges slightly imprecise, " +
-                "as though the canyon is being seen through water. " +
-                "At the river's edge, half submerged, " +
-                "is a structure that was not built so much as extruded — " +
-                "black stone pushed up through the riverbed " +
-                "in columns that lean toward each other " +
-                "without quite meeting at the top, " +
-                "and between the columns something moves " +
-                "that is not water and not air and not anything " +
-                "you have an immediate word for. ";
+                "as though the canyon is being seen through water. ";
 
         // ── APPROACH THE FIGURES ──────────────────────────────────────────────
         ChoiceReward rewardApproachTalks = new ChoiceReward(
@@ -3144,15 +2634,9 @@ public class EncounterGenerator {
                         "Not broken — not yet — but thinning, " +
                         "which she says with the equanimity of someone " +
                         "who has decided that professional detachment " +
-                        "is the only available response to this information. " +
-                        "Six weeks ago, she says, is when the records changed. " +
-                        "Six weeks ago is also, she notes, looking at you " +
-                        "with an expression that has more in it than the neutral voice suggests, " +
-                        "when Varath began his altered flight patterns. ",
+                        "is the only available response to this information. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
 
-        List<Choice> approachSubchoices = new ArrayList<>();
-        approachSubchoices.add(rewardApproachTalks);
 
         Choice approachFigures = new Choice(
                 "Approach the figures", 1,
@@ -3181,15 +2665,7 @@ public class EncounterGenerator {
                         "On the nearest column, at eye level, " +
                         "scratched into the not-stone with something sharp " +
                         "and considerable conviction, is a date. " +
-                        "Two hundred and seven years ago. " +
-                        "Beside the date a single word in the old tongue " +
-                        "that you cannot read except that Aldous Fenn " +
-                        "would be able to and that you make a careful copy of " +
-                        "in case you find yourself talking to Aldous Fenn again. " +
-                        "Below the date and the word, " +
-                        "added much more recently — the scratching is pale, not yet weathered — " +
-                        "a second date. " +
-                        "Six weeks ago. ",
+                        "Two hundred and seven years ago. ",
                 25, 15, null, null, state, 14);
 
         ChoiceReward rewardExaminePulls = new ChoiceReward(
@@ -3224,11 +2700,6 @@ public class EncounterGenerator {
         Choice examineStructure = new ChoiceRandom(
                 "Examine the structure", 1,
                 examineOutcomes,
-                "The columns are wrong in ways you want to understand better. " +
-                        "You move toward the river bank for a closer look. " +
-                        "Essie says something behind you that might be a warning " +
-                        "or might be a note she is dictating to herself. " +
-                        "Possibly both.",
                 state);
 
         // ── WATCH THE RIDGELINE ───────────────────────────────────────────────
@@ -3254,11 +2725,7 @@ public class EncounterGenerator {
                         "he lands. " +
                         "Not on the canyon floor — on the ridgeline opposite, " +
                         "at the canyon's edge, close enough that the wind off his wings " +
-                        "arrives at you two seconds after he folds them. " +
-                        "He looks at the seam. " +
-                        "He looks at the scholars. " +
-                        "He looks at you. " +
-                        "At the ring on your finger.",
+                        "arrives at you two seconds after he folds them. ",
                 30, 20, null,
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
 
@@ -3292,10 +2759,6 @@ public class EncounterGenerator {
         Choice watchRidgeline = new ChoiceRandom(
                 "Watch the ridgeline for Varath", 1,
                 watchOutcomes,
-                "If Varath is agitated about this canyon " +
-                        "he will come back to it. " +
-                        "You find a position with clear sightlines to the ridgeline above " +
-                        "and wait.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -3327,15 +2790,7 @@ public class EncounterGenerator {
                 "It is in the altar stone, " +
                 "a crack running its full length that pulses " +
                 "with something that is almost light " +
-                "the way something almost dead is almost alive. " +
-                "Around the altar, working with the focused efficiency " +
-                "of people on a schedule, " +
-                "are six cultists and two skeletal forms " +
-                "that are not moving the way things move " +
-                "when they are moved by muscle and bone. " +
-                "They have not seen you yet. " +
-                "The altar crack widens slightly as you watch. " +
-                "Then widens again.";
+                "the way something almost dead is almost alive. ";
 
         // ── HIT THEM FAST ─────────────────────────────────────────────────────
         ChoiceReward rewardHitFast = new ChoiceReward(
@@ -3357,12 +2812,7 @@ public class EncounterGenerator {
                         "if you'd had a ladder " +
                         "and something falls from his foreleg into the snow beside you. " +
                         "A scale, bronze, the size of your palm, " +
-                        "warm even in the mountain air. " +
-                        "Deliberately dropped. " +
-                        "Essie, who arrived twelve minutes after the fight ended, " +
-                        "stares at it for a long time. " +
-                        "'In forty years of records,' she says, " +
-                        "'he has never given anything to anyone.'",
+                        "warm even in the mountain air. ",
                 55, 35, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 22);
 
@@ -3372,11 +2822,8 @@ public class EncounterGenerator {
         monstersHitFast.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
 
         Choice hitFastFight = new ChoiceFight(
-                "Strike before they know you are there", 2, null,
-                "You have surprise and you use it immediately. " +
-                        "No discussion, no assessment, no hesitation. " +
-                        "The altar crack just widened twice.",
-                3, monstersHitFast, adventureService, rewardHitFast, state);
+                "Strike before they know you are there", 2,
+                3, monstersHitFast, rewardHitFast, state);
 
         List<Choice> hitFastSubchoices = new ArrayList<>();
         hitFastSubchoices.add(hitFastFight);
@@ -3428,17 +2875,12 @@ public class EncounterGenerator {
         monstersAssess.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
 
         Choice assessFight = new ChoiceFight(
-                "Go in with what you know", 1, null,
-                "Three minutes of watching, then you move. " +
-                        "The crack widens twice more while you wait. " +
-                        "You stop waiting.",
-                1, monstersAssess, adventureService, rewardAssessGood, state);
+                "Go in with what you know", 1,
+                1, monstersAssess, rewardAssessGood, state);
 
         Choice assessFightBad = new ChoiceFight(
-                "Caught watching", 0, null,
-                "One of them turns. The shout goes up. " +
-                        "You go in without the advantage you were building.",
-                0, monstersAssess, adventureService, rewardAssessBad, state);
+                "Caught watching", 0,
+                0, monstersAssess, rewardAssessBad, state);
 
         Map<Choice, Integer> assessOutcomes = new LinkedHashMap<>();
         assessOutcomes.put(assessFight, 2);
@@ -3447,8 +2889,6 @@ public class EncounterGenerator {
         Choice assessFirst = new ChoiceRandom(
                 "Assess before engaging", 1,
                 assessOutcomes,
-                "Fast is good. Informed is better. " +
-                        "You watch for three minutes and work out the room.",
                 state);
 
         // ── COLLAPSE THE ENTRANCE ─────────────────────────────────────────────
@@ -3499,11 +2939,8 @@ public class EncounterGenerator {
         monstersCollapse.add(MonsterGenerator.DARK_MAGE.getMonster());
 
         Choice collapseFight = new ChoiceFight(
-                "Wrong stone — they found you", 0, null,
-                "The wrong section gives way " +
-                        "and the cultists come through the new gap " +
-                        "before the dust settles.",
-                0, monstersCollapse, adventureService, rewardCollapseFail, state);
+                "Wrong stone — they found you", 0,
+                0, monstersCollapse, rewardCollapseFail, state);
 
         Map<Choice, Integer> collapseOutcomes = new LinkedHashMap<>();
         collapseOutcomes.put(rewardCollapseSuccess, 1);
@@ -3512,9 +2949,6 @@ public class EncounterGenerator {
         Choice collapseEntrance = new ChoiceRandom(
                 "Collapse the entrance", 1,
                 collapseOutcomes,
-                "The monastery is already mostly collapsed. " +
-                        "The nave entrance is held up by one questionable arch. " +
-                        "You find the keystone and consider the odds.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────
@@ -3551,38 +2985,7 @@ public class EncounterGenerator {
                 "in the sense that what should be the other side of it " +
                 "is not the caldera continuing. " +
                 "Through it: a colour that has no name and a pressure " +
-                "that arrives at your eyes before your brain has time to object. " +
-                "Varath is already here. " +
-                "He is not patrolling. He is not circling. " +
-                "He is standing between you and the door " +
-                "with the stillness of something that has made a decision " +
-                "and is waiting for the last piece of it to arrive. " +
-                "He looks at you. " +
-                "At the ring. " +
-                "At the scale you carry that he dropped into the snow two days ago. " +
-                "When he speaks it is not a sound that was designed " +
-                "for the equipment you are using to hear it. " +
-                "It arrives as meaning rather than language. " +
-                "'You found the seams,' he says, or means, or conveys. " +
-                "'You stopped two of them. " +
-                "I could not stop the third alone. " +
-                "I have been alone here for a very long time. " +
-                "The ring means you were sent.' " +
-                "A pause in which geological time is implied. " +
-                "'I did not expect them to send anyone. " +
-                "I had stopped expecting. " +
-                "You should know that what comes through that door " +
-                "cannot be killed in the way you are accustomed to killing things. " +
-                "It can be pushed back. " +
-                "I can close the door. " +
-                "But I cannot do both at once." +
-                "I need the door held while I close it. " +
-                "That is what the ring was made for.' " +
-                "He looks at the door. Something on the other side of it " +
-                "becomes aware of the conversation and begins to press. " +
-                "'It knows we are here,' Varath says. " +
-                "'It is coming now. " +
-                "Tell me what you choose.'";
+                "that arrives at your eyes before your brain has time to object. ";
 
         // ── HOLD THE DOOR ─────────────────────────────────────────────────────
         ChoiceReward rewardHoldDoor = new ChoiceReward(
@@ -3607,32 +3010,7 @@ public class EncounterGenerator {
                         "where you touch them with the hand that carries it " +
                         "they fray at the edges and lose coherence " +
                         "and what was almost a wyvern or almost a skeleton warrior " +
-                        "becomes almost nothing. " +
-                        "You hold the line. " +
-                        "It takes longer than it should and shorter than you feared. " +
-                        "The door closes. " +
-                        "Not loudly — it closes the way a very old argument resolves, " +
-                        "quietly, completely, " +
-                        "with the specific finality of something that will not need " +
-                        "to be reopened. " +
-                        "The not-stone crumbles. " +
-                        "The caldera is just a caldera. " +
-                        "Varath folds his wings and is still for a long time. " +
-                        "When he speaks again the meaning that arrives is quieter. " +
-                        "'It is done,' he says. " +
-                        "'I have been here two hundred and twelve years. " +
-                        "I did not know it would end. " +
-                        "I had stopped thinking of it as something that could end.' " +
-                        "He looks at the ring on your finger, which is warm now, and still. " +
-                        "'Keep it,' he says. " +
-                        "'It was always meant to end with someone keeping it. " +
-                        "I was just not sure anyone would come.' " +
-                        "He lifts from the caldera without ceremony. " +
-                        "You watch him go northeast, " +
-                        "high and easy in a way you have not seen in Davin's records " +
-                        "or Essie's observations, " +
-                        "flying the way something flies when it has put something down " +
-                        "that it has been carrying for a very long time.",
+                        "becomes almost nothing. ",
                 100, 80, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 3), state, 50);
 
@@ -3643,15 +3021,8 @@ public class EncounterGenerator {
         monstersHoldDoor.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
 
         Choice holdDoorFight = new ChoiceFight(
-                "Hold the line at the door", 3, null,
-                "You take position between the door and the caldera " +
-                        "and hold the ring toward what comes through. " +
-                        "Varath moves to the door itself. " +
-                        "Whatever comes through comes as shapes, " +
-                        "and the shapes are things you have fought before " +
-                        "but wrong, boundary-learned, almost-versions " +
-                        "of what the seam has seen you face.",
-                2, monstersHoldDoor, adventureService, rewardHoldDoor, state);
+                "Hold the line at the door", 3,
+                2, monstersHoldDoor, rewardHoldDoor, state);
 
         List<Choice> holdSubchoices = new ArrayList<>();
         holdSubchoices.add(holdDoorFight);
@@ -3685,17 +3056,7 @@ public class EncounterGenerator {
                         "All of them, whatever they are, " +
                         "back from the boundary far enough " +
                         "that when Varath closes the door from his side " +
-                        "there is nothing close enough to stop it closing. " +
-                        "Getting back to your side involves a moment you do not discuss afterward. " +
-                        "The caldera is cold and real and extremely welcome. " +
-                        "Varath looks at you with an expression that " +
-                        "a face not built for expressions still somehow conveys clearly: " +
-                        "he did not expect that to work. " +
-                        "'Unconventional,' he says. " +
-                        "'Effective. You are either very brave or very unclear " +
-                        "on what was on the other side of that door.' " +
-                        "A pause. " +
-                        "'Both, perhaps. Both is fine.'",
+                        "there is nothing close enough to stop it closing. ",
                 80, 60, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 45);
 
@@ -3707,11 +3068,8 @@ public class EncounterGenerator {
         monstersFightThrough.addAll(MonsterGenerator.ZOMBIE.getMonster(2));
 
         Choice fightThroughFight = new ChoiceFight(
-                "Fight through to the other side", 3, null,
-                "Varath said push back. " +
-                        "You interpret this liberally. " +
-                        "You go through the door.",
-                0, monstersFightThrough, adventureService, rewardFightThrough, state);
+                "Fight through to the other side", 3,
+                0, monstersFightThrough, rewardFightThrough, state);
 
         List<Choice> throughSubchoices = new ArrayList<>();
         throughSubchoices.add(fightThroughFight);
@@ -3745,29 +3103,7 @@ public class EncounterGenerator {
                         "just behind his eye where it sits and then " +
                         "where it does not sit because it is simply part of him, " +
                         "absorbed, integrated, accepted by something that has been " +
-                        "waiting long enough to have opinions about what it needs. " +
-                        "He turns to the door. " +
-                        "What happens next is between Varath and the door " +
-                        "and you are not equipped to follow all of it " +
-                        "but the shapes that come through are fewer " +
-                        "and slower and less coherent " +
-                        "and you fight what reaches you " +
-                        "while something vast and bronze and two centuries patient " +
-                        "does what it was always going to do, " +
-                        "better now, finally, with the last piece of what it needed. " +
-                        "The door closes. " +
-                        "Varath stands in the caldera breathing " +
-                        "in a way he was not breathing before — " +
-                        "slower, deeper, the breathing of something that has set something down. " +
-                        "'Thank you,' he says. " +
-                        "Two words that arrive as meaning " +
-                        "and carry two hundred and twelve years of weight. " +
-                        "'The ring is mine now. " +
-                        "I will keep it better than I kept the door.' " +
-                        "He looks at you steadily. " +
-                        "'Come back to this mountain when you need something. " +
-                        "I will be here. " +
-                        "That, I can promise.'",
+                        "waiting long enough to have opinions about what it needs. ",
                 90, 70, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 3), state, 48);
 
@@ -3779,12 +3115,8 @@ public class EncounterGenerator {
         monstersGiveRing.add(MonsterGenerator.DARK_MAGE.getMonster());
 
         Choice giveRingFight = new ChoiceFight(
-                "Fight what comes through", 2, null,
-                "While Varath works at the door with the ring " +
-                        "you fight what the door lets through in the meantime. " +
-                        "Fewer than the hold branch. " +
-                        "Not none.",
-                1, monstersGiveRing, adventureService, rewardGiveRing, state);
+                "Fight what comes through", 2,
+                1, monstersGiveRing, rewardGiveRing, state);
 
         List<Choice> ringSubchoices = new ArrayList<>();
         ringSubchoices.add(giveRingFight);
@@ -3836,9 +3168,8 @@ public class EncounterGenerator {
         monstersHitNow.addAll(MonsterGenerator.SKELETON_WARRIOR.getMonster(2));
 
         Choice hitNowFight = new ChoiceFight(
-                "Strike immediately", 3, null,
-                "Incomplete is the best it is going to be. You go in now.",
-                3, monstersHitNow, adventureService, rewardHitNow, state);
+                "Strike immediately", 3,
+                3, monstersHitNow, rewardHitNow, state);
 
         List<Choice> hitNowSubchoices = new ArrayList<>();
         hitNowSubchoices.add(hitNowFight);
@@ -3876,10 +3207,8 @@ public class EncounterGenerator {
         monstersCollapse.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(2));
 
         Choice collapseFight = new ChoiceFight(
-                "Fight it in the open", 0, null,
-                "The wrong section came down and now it is out in the open and angry. " +
-                        "You fight it on bad ground with no advantage.",
-                0, monstersCollapse, adventureService, rewardCollapseFail, state);
+                "Fight it in the open", 0,
+                0, monstersCollapse, rewardCollapseFail, state);
 
         Map<Choice, Integer> collapseOutcomes = new LinkedHashMap<>();
         collapseOutcomes.put(rewardCollapseSuccess, 1);
@@ -3888,9 +3217,6 @@ public class EncounterGenerator {
         Choice collapseQuarry = new ChoiceRandom(
                 "Collapse the quarry walls onto it", 1,
                 collapseOutcomes,
-                "The quarry seams are old and badly maintained. " +
-                        "The right strike in the right place brings it all down. " +
-                        "Probably.",
                 state);
 
         // ── LET IT FINISH AND FIGHT IT COMPLETE ───────────────────────────────
@@ -3914,10 +3240,8 @@ public class EncounterGenerator {
         monstersWait.addAll(MonsterGenerator.SKELETON_ARCHER.getMonster(3));
 
         Choice waitFight = new ChoiceFight(
-                "Fight the completed Colossus", 1, null,
-                "Complete is harder. Complete is also cornered. " +
-                        "You let it finish and then you use the quarry against it.",
-                1, monstersWait, adventureService, rewardWaitFight, state);
+                "Fight the completed Colossus", 1,
+                1, monstersWait, rewardWaitFight, state);
 
         List<Choice> waitSubchoices = new ArrayList<>();
         waitSubchoices.add(waitFight);
@@ -3980,10 +3304,8 @@ public class EncounterGenerator {
         monstersPatrol.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
 
         Choice patrolFight = new ChoiceFight(
-                "They found you first", 0, null,
-                "Something drops from the rooftop ahead. " +
-                        "Something else drops from behind.",
-                0, monstersPatrol, adventureService, rewardPatrolFinds, state);
+                "They found you first", 0,
+                0, monstersPatrol, rewardPatrolFinds, state);
 
         Map<Choice, Integer> patrolOutcomes = new LinkedHashMap<>();
         patrolOutcomes.put(patrolFight, 2);
@@ -3992,8 +3314,6 @@ public class EncounterGenerator {
         Choice patrolAtNight = new ChoiceRandom(
                 "Patrol the quarter at night", 1,
                 patrolOutcomes,
-                "If it hunts at night you hunt at night. " +
-                        "You split into pairs and take the streets.",
                 state);
 
         // ── FIND THE DEN ──────────────────────────────────────────────────────
@@ -4013,10 +3333,8 @@ public class EncounterGenerator {
         monstersDen.addAll(MonsterGenerator.DIRE_WOLF.getMonster(2));
 
         Choice denFight = new ChoiceFight(
-                "Clear the den", 2, null,
-                "Five of them in a basement built for barrels not battles. " +
-                        "You go in anyway.",
-                0, monstersDen, adventureService, rewardDenFound, state);
+                "Clear the den", 2,
+                0, monstersDen, rewardDenFound, state);
 
         ChoiceReward rewardDenNotFound = new ChoiceReward(
                 "Not here", 2, null,
@@ -4033,8 +3351,6 @@ public class EncounterGenerator {
         Choice findTheDen = new ChoiceRandom(
                 "Track them to their den", 1,
                 denOutcomes,
-                "The claw marks on the wall are highest near the old tannery on Reek Street. " +
-                        "Something large has been going over that roof repeatedly.",
                 state);
 
         // ── TALK TO THE WATCH ─────────────────────────────────────────────────
@@ -4047,9 +3363,6 @@ public class EncounterGenerator {
                         "The Broken Wheel has a new barman who started six days ago " +
                         "and the captain cannot find anyone who hired him.",
                 20, 10, null, null, state, 10);
-
-        List<Choice> watchSubchoices = new ArrayList<>();
-        watchSubchoices.add(rewardWatchIntel);
 
         Choice talkToWatch = new Choice(
                 "Talk to the city watch", 1,
@@ -4096,16 +3409,14 @@ public class EncounterGenerator {
                 55, 35, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 22);
 
-        List<Creature> monstersGoblinsFirst = new ArrayList<>();
-        monstersGoblinsFirst.addAll(MonsterGenerator.GOBLIN.getMonster(4));
+        List<Creature> monstersGoblinsFirst = new ArrayList<>(MonsterGenerator.GOBLIN.getMonster(4));
         monstersGoblinsFirst.add(MonsterGenerator.GOBLIN_BRUTE.getMonster());
         monstersGoblinsFirst.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
         monstersGoblinsFirst.add(MonsterGenerator.TROLL_SMASHER.getMonster());
 
         Choice goblinsFirstFight = new ChoiceFight(
-                "Clear the bridge then face the troll", 2, null,
-                "You hit the goblins hard and fast and deal with whatever comes up from below afterward.",
-                2, monstersGoblinsFirst, adventureService, rewardGoblinsFirst, state);
+                "Clear the bridge then face the troll", 2,
+                2, monstersGoblinsFirst, rewardGoblinsFirst, state);
 
         List<Choice> goblinsFirstSubchoices = new ArrayList<>();
         goblinsFirstSubchoices.add(goblinsFirstFight);
@@ -4153,15 +3464,12 @@ public class EncounterGenerator {
         monstersTrollDriven.addAll(MonsterGenerator.GOBLIN.getMonster(2));
 
         Choice trollDrivenFight = new ChoiceFight(
-                "Fight on the bridge", 1, null,
-                "The Troll is out and the remaining goblins have chosen sides. " +
-                        "You fight for the width of the bridge.",
-                1, monstersTrollDriven, adventureService, rewardTrollDriven, state);
+                "Fight on the bridge", 1,
+                1, monstersTrollDriven, rewardTrollDriven, state);
 
         Choice trollWrongFight = new ChoiceFight(
-                "Surrounded on the bridge", 0, null,
-                "The Troll came out the wrong side and you are now in the middle of everything.",
-                0, monstersTrollWrong, adventureService, rewardTrollWrong, state);
+                "Surrounded on the bridge", 0,
+                0, monstersTrollWrong, rewardTrollWrong, state);
 
         Map<Choice, Integer> trollOutcomes = new LinkedHashMap<>();
         trollOutcomes.put(trollDrivenFight, 2);
@@ -4170,8 +3478,6 @@ public class EncounterGenerator {
         Choice driveOutTroll = new ChoiceRandom(
                 "Drive the troll out first", 1,
                 trollOutcomes,
-                "Make enough noise under the bridge and the Troll comes out. " +
-                        "Where it comes out is the variable.",
                 state);
 
         // ── NEGOTIATE WITH THE GOBLINS ────────────────────────────────────────
@@ -4210,15 +3516,12 @@ public class EncounterGenerator {
         monstersNegotiateFail.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
 
         Choice negotiateWorksFight = new ChoiceFight(
-                "Fight the troll with goblin assistance", 2, null,
-                "The goblins are not disciplined. " +
-                        "They are however numerous and loud and the troll hates them specifically.",
-                2, monstersNegotiate, adventureService, rewardNegotiateWorks, state);
+                "Fight the troll with goblin assistance", 2,
+                2, monstersNegotiate, rewardNegotiateWorks, state);
 
         Choice negotiateFailFight = new ChoiceFight(
-                "Fight everyone", 0, null,
-                "The shaman threw something. Talks are over.",
-                0, monstersNegotiateFail, adventureService, rewardNegotiateFails, state);
+                "Fight everyone", 0,
+                0, monstersNegotiateFail, rewardNegotiateFails, state);
 
         Map<Choice, Integer> negotiateOutcomes = new LinkedHashMap<>();
         negotiateOutcomes.put(negotiateWorksFight, 1);
@@ -4227,9 +3530,6 @@ public class EncounterGenerator {
         Choice negotiateWithGoblins = new ChoiceRandom(
                 "Negotiate with the goblins", 1,
                 negotiateOutcomes,
-                "The goblins have been on this bridge for eleven days " +
-                        "with a troll underneath it. " +
-                        "They might be persuadable.",
                 state);
 
         // ── ROOT ──────────────────────────────────────────────────────────────

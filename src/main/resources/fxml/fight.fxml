@@ -27,27 +27,27 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-             <Button fx:id="Adventurer0" mnemonicParsing="false" onAction="#onAdventurer0Clicked" prefHeight="55.0" prefWidth="55.0" text="A0" wrapText="true" GridPane.valignment="CENTER">
+             <Button fx:id="Adventurer0" mnemonicParsing="false"  prefHeight="55.0" prefWidth="55.0" text="A0" wrapText="true" GridPane.valignment="CENTER">
                  <GridPane.margin>
                      <Insets bottom="250.0" left="20.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Adventurer1" mnemonicParsing="false" onAction="#onAdventurer1Clicked" prefHeight="55.0" prefWidth="55.0" text="A1" wrapText="true">
+             <Button fx:id="Adventurer1" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="A1" wrapText="true">
                  <GridPane.margin>
                      <Insets bottom="125.0" left="20.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Adventurer2" mnemonicParsing="false" onAction="#onAdventurer2Clicked" prefHeight="55.0" prefWidth="55.0" text="A2" wrapText="true">
+             <Button fx:id="Adventurer2" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="A2" wrapText="true">
                  <GridPane.margin>
                      <Insets left="20.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Adventurer3" mnemonicParsing="false" onAction="#onAdventurer3Clicked" prefHeight="55.0" prefWidth="55.0" text="A3" wrapText="true">
+             <Button fx:id="Adventurer3" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="A3" wrapText="true">
                  <GridPane.margin>
                      <Insets left="20.0" top="125.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Adventurer4" mnemonicParsing="false" onAction="#onAdventurer4Clicked" prefHeight="55.0" prefWidth="55.0" text="A4" wrapText="true">
+             <Button fx:id="Adventurer4" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="A4" wrapText="true">
                  <GridPane.margin>
                      <Insets left="20.0" top="250.0" />
                  </GridPane.margin>

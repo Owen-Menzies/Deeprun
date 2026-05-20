@@ -37,8 +37,8 @@ public class EndOfAdventureScreenController extends ScreenController {
     private final int RETIREMENTCHANCE = 5;
     private final int STATDECREASECHANCE = 15;
     private final int STATINCREASECHANCE = 35;
-    private ArrayList<Button> partyButtons = new ArrayList<>();
-    private ArrayList<Button> inventoryButtons = new ArrayList<>();
+    private final ArrayList<Button> partyButtons = new ArrayList<>();
+    private final ArrayList<Button> inventoryButtons = new ArrayList<>();
 
 
     /**

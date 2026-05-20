@@ -5,8 +5,7 @@ package seng201.team0.models;
  * Used for Monsters, Adventurers and Weapons.
  */
 public enum DamageType {
-    SINGLE, SPLASH_3,SPLASH_5,SPLASH_ALL;
-
+    SINGLE, SPLASH_3,SPLASH_5,SPLASH_ALL
 
 
 }

@@ -1,6 +1,5 @@
 package seng201.team0.models;
 
-import seng201.team0.services.AdventureService;
 import java.util.List;
 
 /**
@@ -13,7 +12,6 @@ public class ChoiceFight extends Choice {
 
     private final int perceptionMonsterBonus;
     private final List<Creature> monsters;
-    private final AdventureService adventureService;
     private final ChoiceReward reward;
 
     /**
@@ -21,21 +19,17 @@ public class ChoiceFight extends Choice {
      * and the Monsters in this FightChoice.
      * @param title of the fight
      * @param depthIncrement increase the depth of the adventurer
-     * @param subchoices potential subChoices to run after the fight, not implemented
-     * @param description description of fight
      * @param perceptionMonsterBonus give the monsters a higher perception in the fight
      * @param monsters a List of monsters to fight
-     * @param adventureService
      * @param reward reward for winning the fight
-     * @param state
+     * @param state the current state of the game
      */
-    public ChoiceFight(String title, int depthIncrement, List<Choice> subchoices, String description,
-                       int perceptionMonsterBonus, List<Creature> monsters, AdventureService adventureService, ChoiceReward reward, State state) {
+    public ChoiceFight(String title, int depthIncrement,
+                       int perceptionMonsterBonus, List<Creature> monsters, ChoiceReward reward, State state) {
 
-        super(title, depthIncrement, subchoices, description,state);
+        super(title, depthIncrement, null, null,state);
         this.perceptionMonsterBonus = perceptionMonsterBonus;
         this.monsters = monsters;
-        this.adventureService = adventureService;
         this.reward = reward;
     }
 
@@ -43,10 +37,6 @@ public class ChoiceFight extends Choice {
         return perceptionMonsterBonus;
     }
 
-    @Override
-    public String getTitle() {
-        return super.getTitle();
-    }
 
     /**
      * Increment the depth in the game state.
@@ -54,7 +44,8 @@ public class ChoiceFight extends Choice {
      */
     @Override
     public void runEvent() {
-        super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
+        //
+        getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
         getState().startFight(this);
         // run the reward for the fight
     }

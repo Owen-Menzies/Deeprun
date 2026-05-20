@@ -11,18 +11,16 @@ public class Creature {
     private int perception;
 
     private String name;
-    private final String imagePath;
     private DamageType damageType;
 
 
-    public Creature(int maxHealth, int damage, int perception, String name, String imagePath, DamageType damageType) {
+    public Creature(int maxHealth, int damage, int perception, String name, DamageType damageType) {
         this.maxHealth = maxHealth;
         this.currentHealth = maxHealth;
         this.damage = damage;
         this.perception = perception;
 
         this.name = name;
-        this.imagePath = imagePath;
         this.damageType = damageType;
     }
 
@@ -69,16 +67,9 @@ public class Creature {
     }
     public void setName(String name) { this.name = name; }
 
-    public String getImagePath() {
-        return imagePath;
-    }
 
     public DamageType getDamageType() {
         return damageType;
-    }
-
-    public void setPerception(int perception) {
-        this.perception = perception;
     }
 
 

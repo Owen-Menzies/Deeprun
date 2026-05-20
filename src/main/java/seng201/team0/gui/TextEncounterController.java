@@ -1,6 +1,5 @@
 package seng201.team0.gui;
 
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,7 +24,7 @@ public class TextEncounterController extends ScreenController{
     @FXML
     public Button Option3Button;
     private List<Button> optionButtons;
-    private Choice choice;
+    private final Choice choice;
 
     /**
      * Instantiates the TextEncounterController.

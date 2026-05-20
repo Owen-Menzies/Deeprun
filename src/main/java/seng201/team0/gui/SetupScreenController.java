@@ -40,9 +40,7 @@ public class SetupScreenController extends ScreenController {
      */
     @FXML
     public void initialize() {
-        expeditionNumSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            numExpeditionText.setText(String.valueOf(newValue.intValue()));
-        });
+        expeditionNumSlider.valueProperty().addListener((observable, oldValue, newValue) -> numExpeditionText.setText(String.valueOf(newValue.intValue())));
     }
 
     /**

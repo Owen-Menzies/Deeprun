@@ -17,7 +17,7 @@ public class GuildServiceTest {
         state = new State();
         guild = new Guild(state);
         state.setGuild(guild);
-        state.addAdventurerToParty(new Adventurer(1,1,1,1,"TESTP0","",DamageType.SINGLE,10,1));
+        state.addAdventurerToParty(new Adventurer(1,1,1,1,"TESTP0", DamageType.SINGLE,10,1));
         guild.initializeMarket();
         guildService = new GuildService(state, guild);
     }
@@ -27,7 +27,7 @@ public class GuildServiceTest {
             state.removeAdventurerFromParty(1);
         }
         for (int i = 1; i < index; i++) {
-            state.addAdventurerToParty(new Adventurer(1,1,1,1,"TESTP"+i,"",DamageType.SINGLE,10,1));
+            state.addAdventurerToParty(new Adventurer(1,1,1,1,"TESTP"+i, DamageType.SINGLE,10,1));
         }
     }
 
@@ -36,7 +36,7 @@ public class GuildServiceTest {
             guild.fireReserveAdventurer(0);
         }
         for (int i = 0; i < index; i++) {
-            guild.addToReserves(new Adventurer(1,1,1,1,"TESTR"+i,"",DamageType.SINGLE,10,1));
+            guild.addToReserves(new Adventurer(1,1,1,1,"TESTR"+i, DamageType.SINGLE,10,1));
         }
     }
 
@@ -150,7 +150,7 @@ public class GuildServiceTest {
     // Tests swapping adventurers from party to reserves when party has 2+ adventurers
     @Test
     void swapAdventurersPartyToReservesSuccess() {
-        Adventurer adventurer = new Adventurer(1,1,1,1,"TEST1","",DamageType.SINGLE,1,1);
+        Adventurer adventurer = new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1);
         state.addAdventurerToParty(adventurer);
         GuildActionResult result = guildService.swapAdventurers(1,6);
         assertTrue(result.success());
@@ -167,7 +167,7 @@ public class GuildServiceTest {
     // Tests swapping a reserve adventurer into party
     @Test
     void swapAdventurersReservesToPartySuccess() {
-        guild.addToReserves(new Adventurer(1,1,1,1,"TEST1","",DamageType.SINGLE,1,1));
+        guild.addToReserves(new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1));
         GuildActionResult result = guildService.swapAdventurers(6,0);
         assertTrue(result.success());
     }
@@ -278,7 +278,7 @@ public class GuildServiceTest {
     // Tests whether a reserve adventurer is successfully deleted and their items are returned to inventory
     @Test
     void retireAdventurerReserve() {
-        Adventurer adventurer = new Adventurer(1,1,1,1,"TEST1","",DamageType.SINGLE,1,1);
+        Adventurer adventurer = new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1);
         ItemGenerator generator = new ItemGenerator(state.getRand());
         Item weapon = generator.generateWeaponItem();
         adventurer.setWeapon(weapon);
@@ -635,7 +635,7 @@ public class GuildServiceTest {
     // adventurers around
     @Test
     void canPayAdventurersFailure() {
-        guild.addToReserves(new Adventurer(1,1,1,1,"TEST1","",DamageType.SINGLE,1,1));
+        guild.addToReserves(new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1));
         state.setGold(state.getAdventurer(0).getPay() - 1);
         GuildActionResult result = guildService.canPayAdventurers();
         assertFalse(result.success());

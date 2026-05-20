@@ -4,22 +4,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import seng201.team0.models.Creature;
 import seng201.team0.models.DamageType;
-import seng201.team0.models.Storable;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class CreatureTest {
-    private int maxHealth = 10;
-    private int damage = 5;
-    private int perception = 2;
-    private String name = "Test";
-    private String imagePath = "Test";
-    private DamageType damageType = DamageType.SINGLE;
+    private final int maxHealth = 10;
+    private final int damage = 5;
+    private final int perception = 2;
+    private final String name = "Test";
+    private final DamageType damageType = DamageType.SINGLE;
     private Creature creature;
 
     @BeforeEach
     public void setUpTest(){
-        creature = new Creature(maxHealth,damage,perception,name,imagePath,damageType);
+        creature = new Creature(maxHealth,damage,perception,name,damageType);
 
     }
 

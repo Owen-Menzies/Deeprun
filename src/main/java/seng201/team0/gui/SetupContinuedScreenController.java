@@ -43,8 +43,8 @@ public class SetupContinuedScreenController extends ScreenController {
     @FXML
     private Label payLabel;
 
-    private ArrayList<Adventurer> adventurerOptions = new ArrayList<>();
-    private ArrayList<Adventurer> selectedAdventurers = new ArrayList<>();
+    private final ArrayList<Adventurer> adventurerOptions = new ArrayList<>();
+    private final ArrayList<Adventurer> selectedAdventurers = new ArrayList<>();
 
     /**
      * Instantiates the SetupContinuedScreenController.

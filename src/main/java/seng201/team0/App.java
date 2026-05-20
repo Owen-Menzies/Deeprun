@@ -14,7 +14,7 @@ public class App {
      * trying to run MainWindow itself will cause an error
      * @param args program arguments from command line
      */
-    public static void main(String[] args) {
+    static void main(String[] args) {
         FXAppEntry.launch(FXAppEntry.class, args);
     }
 }
