@@ -1,7 +1,10 @@
 package seng201.team0.models;
 
+import java.util.UUID;
+
 /**
  * A record storing the buffs an item gives an adventurer.
+ * @param id A unique identifier to prevent to randomly generated items creating errors for being the same
  * @param damage the amount the item increases the adventurers damage by
  * @param maxHealth the amount the item increases the adventurers maxHealth by
  * @param currentHealth the amount the item restores the adventurers currentHealth by
@@ -13,7 +16,8 @@ package seng201.team0.models;
  * @param rarity the ItemRarity of the item
  * @param name the name of the item
  */
-public record Item(int damage,
+public record Item(UUID id,
+                   int damage,
                    int maxHealth,
                    int currentHealth,
                    int perception,
@@ -24,4 +28,17 @@ public record Item(int damage,
                    ItemRarity rarity,
                    String name
 
-) implements Object {}
+) implements Object {
+    public Item(int damage,
+                int maxHealth,
+                int currentHealth,
+                int perception,
+                int taunt,
+                int cost,
+                ItemType type,
+                DamageType damageType,
+                ItemRarity rarity,
+                String name)
+    {this(UUID.randomUUID(),damage,maxHealth,currentHealth,perception,taunt,cost,
+        type,damageType,rarity,name);}
+}

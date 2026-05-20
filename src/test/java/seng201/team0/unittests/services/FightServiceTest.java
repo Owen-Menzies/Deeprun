@@ -27,7 +27,7 @@ public class FightServiceTest {
     String name = "John";
     DamageType damageType = DamageType.SINGLE;
     private FightScreenController fightScreenController;
-
+    List<Creature> monsters;
     Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name+"1", damageType,pay,cost);
     Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name+"2", damageType,pay,cost);
     Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name+"3", damageType,pay,cost);
@@ -49,7 +49,7 @@ public class FightServiceTest {
         state.addAdventurerToParty(a4);
         state.addAdventurerToParty(a5);
 
-        List<Creature> monsters = new ArrayList<>(MonsterGenerator.GOBLIN.getMonster(4));
+        monsters = new ArrayList<>(MonsterGenerator.GOBLIN.getMonster(4));
         monsters.add(MonsterGenerator.GOBLIN_SHAMAN.getMonster());
 
         ChoiceFight fightGoblins = new ChoiceFight("Battle the goblins",5,0,
@@ -67,11 +67,11 @@ public class FightServiceTest {
     @Test
     void testGetValidTargets() {
         assertEquals(List.of(2),fightService.getValidTargets(2));
-//        System.out.println("fightService = " + fightService.getTurnOrder());
         fightService.getTurnOrder().getFirst().setDamageType(DamageType.SPLASH_3);
         assertEquals(List.of(3,4,2),fightService.getValidTargets(3));
         assertEquals(List.of(4,3),fightService.getValidTargets(4));
-        a4.takeDamage(100);
+        monsters.get(3).takeDamage(100);
+
         assertEquals(List.of(4),fightService.getValidTargets(4));
         fightService.getTurnOrder().getFirst().setDamageType(DamageType.SPLASH_5);
         assertEquals(List.of(4,2),fightService.getValidTargets(4));

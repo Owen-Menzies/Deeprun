@@ -16,8 +16,8 @@ public class ItemGenerator {
     private static final int UNCOMMONCHANCE = 70;
     private static final int RARECHANCE = 95;
     private static final int LEGENDARYCHANCE = 100;
-    private static final int HEALINGPOTION = 3;
-    private static final int MAXHEALTHPOTION = 1;
+    private static final int HEALINGPOTION = 5;
+    private static final int MAXHEALTHPOTION = 2;
     private static final int DAMAGEPOTION = 1;
     private static final int SPLASH3THRESHOLD = 75;
     private static final int SPLASH5THRESHOLD = 85;
