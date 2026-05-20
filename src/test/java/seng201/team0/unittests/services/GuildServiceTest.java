@@ -187,6 +187,7 @@ public class GuildServiceTest {
     // Tests that swapping an adventurer from party to reserves is false when reserves is full
     @Test
     void swapAdventurersPartyToFullReserves() {
+        fillParty(5);
         fillReserves(5);
         GuildActionResult result = guildService.swapAdventurers(0,6);
         assertFalse(result.success());
@@ -305,6 +306,69 @@ public class GuildServiceTest {
     void retireAdventurerFailure() {
         GuildActionResult result = guildService.retireAdventurer(0,6);
         assertFalse(result.success());
+    }
+
+    // Tests that weapon is returned to inventory on retrieveItems
+    @Test
+    void retrieveItemsWeaponToInventory() {
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setWeapon(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, state.getInventoryItem(0));
+    }
+
+    // Tests that weapon is returned to storage on retrieveItems with a full inventory
+    @Test
+    void retrieveItemsWeaponToStorage() {
+        fillInventory(5);
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setWeapon(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, guild.getStorageItem(0));
+    }
+
+    // Tests that armour is returned to inventory on retrieveItems
+    @Test
+    void retrieveItemsArmourToInventory() {
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.ARMOUR, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setArmour(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, state.getInventoryItem(0));
+    }
+
+    // Tests that armour is returned to storage on retrieveItems with a full inventory
+    @Test
+    void retrieveItemsArmourToStorage() {
+        fillInventory(5);
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.ARMOUR, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setArmour(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, guild.getStorageItem(0));
+    }
+
+    // Tests that enchantment is returned to inventory on retrieveItems
+    @Test
+    void retrieveItemsEnchantmentToInventory() {
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.ENCHANTMENT, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setEnchantment(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, state.getInventoryItem(0));
+    }
+
+    // Tests that enchantment is returned to storage on retrieveItems with a full inventory
+    @Test
+    void retrieveItemsEnchantmentToStorage() {
+        fillInventory(5);
+        Adventurer adventurer = state.getAdventurer(0);
+        Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.ENCHANTMENT, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        adventurer.setEnchantment(weapon);
+        guildService.retrieveItems(adventurer);
+        assertEquals(weapon, guild.getStorageItem(0));
     }
 
     // Tests that equipItem returns false when nothing is selected
@@ -585,5 +649,32 @@ public class GuildServiceTest {
         GuildActionResult result = guildService.canPayAdventurers();
         assertFalse(result.success());
         assertNull(result.errorMessage());
+    }
+
+    // Tests ItemToString for stat values
+    @Test
+    void itemToStringStats() {
+        Item item = new Item(1, 1, 0, 1, 1, 10, ItemType.ARMOUR, null, ItemRarity.COMMON, "Test Sword");
+        String intendedResult = "Test Sword\nDamage: +1 Max Health: +1 Perception: +1 Taunt: +1";
+        assertEquals(intendedResult, guildService.itemToString(item));
+    }
+
+    // Tests ItemToString for null item
+    @Test
+    void itemToStringNull() {
+        assertEquals("None", guildService.itemToString(null));
+    }
+
+    // Tests ItemToString for DamageTypes
+    @Test
+    void itemToStringDamageTypes() {
+        Item item = new Item(0, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
+        assertEquals("Test Sword\n\nDamage Type: Single", guildService.itemToString(item));
+        item = new Item(0, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SPLASH_3, ItemRarity.COMMON, "Test Sword");
+        assertEquals("Test Sword\n\nDamage Type: Minor Splash", guildService.itemToString(item));
+        item = new Item(0, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SPLASH_5, ItemRarity.COMMON, "Test Sword");
+        assertEquals("Test Sword\n\nDamage Type: Splash", guildService.itemToString(item));
+        item = new Item(0, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SPLASH_ALL, ItemRarity.COMMON, "Test Sword");
+        assertEquals("Test Sword\n\nDamage Type: Major Splash", guildService.itemToString(item));
     }
 }
