@@ -13,11 +13,11 @@ public class AdventureService {
     private final List<Encounter> encounters = new ArrayList<>();
     private final Set<Encounter> previousEncounters = new HashSet<Encounter>();
     private final State state;
-    private Random rand;
+    private final Random rand;
     private int points = 0;
     private final Biome biome;
     private int adventureDepth = 0;
-    private EncounterGenerator encounterGenerator;
+    private final EncounterGenerator encounterGenerator;
 
     /**
      * An AdventureService to store the current state of the encounters.
@@ -83,8 +83,7 @@ public class AdventureService {
      * else ends the adventure.
      *
      */
-
-    public void generateNextEncounter() {
+    public Choice generateNextEncounter() {
 
         int depth = adventureDepth;
         depth += rand.nextInt(-3,4);
@@ -100,10 +99,10 @@ public class AdventureService {
         } else{
             // run the encounter
             previousEncounters.add(currentClosest);
-            Choice choice = currentClosest.choice();
-            choice.runEvent();
+            return currentClosest.choice();
         }
-
+        // never reaches
+        return null;
 
     }
 
@@ -133,18 +132,8 @@ public class AdventureService {
         return currentClosest;
     }
 
-    // start a fight
 
-    /**
-     * start a fight between the player and the monsters.
-     * @param choiceFight the choiceFight with the fight information
-     */
-    public void startFight( ChoiceFight choiceFight){
 
-        FightService fightService = new FightService(state,choiceFight);
-        state.startFightScreen(fightService);
-    }
-    // return the total points multiplied by the difficulty multiplier
 
     /**
      * returns the points achieved by the run.

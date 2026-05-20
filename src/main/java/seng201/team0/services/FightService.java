@@ -137,13 +137,12 @@ public class FightService {
      *
      */
     public void runFight() {
-        if(numMonsters == 0){
+        if (numAdventurers == 0) {
+            state.startGameOverScreen(false, false);
+        } else if(numMonsters == 0){
             // remove the Adventurers that are dead from the party
             state.checkDeaths();
             choiceFight.runReward();
-
-        } else if (numAdventurers == 0) {
-            state.startGameOverScreen(false, false);
         }
         else {
         fightScreenController.setErrorLabel("");

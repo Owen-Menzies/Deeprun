@@ -115,6 +115,14 @@ public class State {
     }
 
     /**
+     * start a fight between the player and the monsters.
+     * @param choiceFight the choiceFight with the fight information
+     */
+    public void startFight(ChoiceFight choiceFight){
+        FightService fightService = new FightService(this,choiceFight);
+        startFightScreen(fightService);
+    }
+    /**
      * Launches the text encounter screen
      * @param choice A Choice containing all the relevant information to run the text encounter
      */
@@ -136,7 +144,11 @@ public class State {
      */
     public void onStartAdventureCompete(Biome biome) {
         adventureService = new AdventureService(this,biome);
-        adventureService.generateNextEncounter();
+        generateNextEncounter();
+    }
+    public void generateNextEncounter(){
+        Choice choice = adventureService.generateNextEncounter();
+        choice.runEvent();
     }
 
     public AdventureService getAdventureService() { return adventureService;}

@@ -55,7 +55,7 @@ public class ChoiceFight extends Choice {
     @Override
     public void runEvent() {
         super.getState().getAdventureService().addAdventureDepth(super.getDepthIncrement());
-        adventureService.startFight(this);
+        getState().startFight(this);
         // run the reward for the fight
     }
 

@@ -13,6 +13,14 @@ import seng201.team0.services.FightService;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Shows the information to the user about a fight.
+ * Has monsters and Adventurers that attack and kill each other.
+ * Allows the user to select a monster for a given adventurer to attack.
+ * Displays dead monsters and the current health and turn order for the fight.
+ *
+ *
+ */
 public class FightScreenController extends ScreenController{
     private final int MAX_PARTY_SIZE = 5;
     private final int MAX_MONSTER_SIZE = 10;
@@ -54,7 +62,6 @@ public class FightScreenController extends ScreenController{
     public Label titleLabel;
     public Label turnOrderString;
     private int selectedMonster = -1;
-    private int selectedAdventurer = -1;
     private final FightService fightService;
     private List<Button> adventurerButtons;
     private List<Button> monsterButtons;
@@ -69,6 +76,11 @@ public class FightScreenController extends ScreenController{
 
     }
 
+    /**
+     * Disables the buttons of unused Adventurer and Monster slots, and sets the titles of the rest.
+     * Sets up a TurnOrderButtons list for easier indexing from FightService.
+     * Then starts the main combat loop in FightService
+     */
     @FXML
     public void initialize() {
         List<Object> adventurersTemp = state.getParty().getAllObjects();
@@ -107,20 +119,14 @@ public class FightScreenController extends ScreenController{
         for (int i = 0; i < monsters.size(); i++) {
             monsterButtons.get(i).setText(monsters.get(i).getName());
         }
-//        for (int i = 0; i < turnOrder.size(); i++) {
-//            turnOrderButtons.get(i).setText(turnOrder.get(i).getName());
-//        }
-
-
         generateTurnOrder(turnOrder);
-//        System.out.println("initialize called");
-//        new Exception().printStackTrace();
         fightService.runFight();
-
     }
+
     public void setErrorLabel(String message){
         errorLabel.setText(message);
     }
+
     public void setTitle(String message){
         titleLabel.setText(message);
     }
@@ -128,20 +134,22 @@ public class FightScreenController extends ScreenController{
     public void onMonsterButtonClicked(){
         fightService.playerAttack(selectedMonster);
     }
+
+    /**
+     * Displays a dead creature by disabling the button and changing the style.
+     * @param index The index of the creature in the turnOrder, can be a Monster or and Adventurer
+     */
     public void displayDeadCreature(int index){
-//        System.out.println("index = " + index);
-//        System.out.println("turnOrderButtons.get(index) = " + turnOrderButtons.get(index));
         turnOrderButtons.get(index).setDisable(true);
         turnOrderButtons.get(index).setOpacity(0.5);
         turnOrderButtons.get(index).setStyle("-fx-background-color: #880000");
-//        System.out.println("Style : "+turnOrderButtons.get(index).getStyle());
     }
 
-    public void onAdventurer0Clicked(ActionEvent actionEvent) { selectedAdventurer = 0;}
-    public void onAdventurer1Clicked(ActionEvent actionEvent) { selectedAdventurer = 1; }
-    public void onAdventurer2Clicked(ActionEvent actionEvent) { selectedAdventurer = 2; }
-    public void onAdventurer3Clicked(ActionEvent actionEvent) { selectedAdventurer = 3; }
-    public void onAdventurer4Clicked(ActionEvent actionEvent) { selectedAdventurer = 4; }
+    public void onAdventurer0Clicked(ActionEvent actionEvent) { }
+    public void onAdventurer1Clicked(ActionEvent actionEvent) { }
+    public void onAdventurer2Clicked(ActionEvent actionEvent) { }
+    public void onAdventurer3Clicked(ActionEvent actionEvent) { }
+    public void onAdventurer4Clicked(ActionEvent actionEvent) { }
 
     public void onMonster0Clicked(ActionEvent actionEvent) { selectedMonster = 0; onMonsterButtonClicked();}
     public void onMonster1Clicked(ActionEvent actionEvent) { selectedMonster = 1; onMonsterButtonClicked();}
@@ -154,6 +162,11 @@ public class FightScreenController extends ScreenController{
     public void onMonster8Clicked(ActionEvent actionEvent) { selectedMonster = 8; onMonsterButtonClicked();}
     public void onMonster9Clicked(ActionEvent actionEvent) { selectedMonster = 9; onMonsterButtonClicked();}
 
+    /**
+     * Creates and displays String consisting of a list of Creatures and their current healths
+     * that are alive, in the order given by turnOrder.
+     * @param turnOrder The order of the creatures to be displayed in.
+     */
     public void generateTurnOrder(List<Creature> turnOrder){
         String generateTurnOrderString = "";
         for(Creature creature : turnOrder) {
@@ -165,15 +178,10 @@ public class FightScreenController extends ScreenController{
     }
 
     public void styleCreature(int index, String style){
-//        System.out.println("Style : "+turnOrderButtons.get(index).getStyle());
         turnOrderButtons.get(index).setStyle(style);
 
     }
 
-
-    public List<Button> getAdventurerButtons() { return adventurerButtons; }
-
-    public List<Button> getMonsterButtons() { return monsterButtons; }
     @Override
     protected String getFxmlFile() {
         return "/fxml/fight.fxml";

@@ -17,8 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class StateTest {
     private State stateTest;
-    private Storable party;
-    private List<Adventurer> adventurers;
     int maxHealth = 5;
     int damage = 1;
     int perception = 1;
@@ -45,7 +43,7 @@ class StateTest {
     @BeforeEach
     public void setupTest() {
         // Use CounterService directly
-        party = new Storable(5);
+        Storable party = new Storable(5);
         party.addObject(a1);
         party.addObject(a2);
         party.addObject(a3);
@@ -83,7 +81,7 @@ class StateTest {
     void testSwapAdventurers() {
 
         stateTest.swapAdventurers(3,a6);
-        assertEquals(a6, (Adventurer) stateTest.getAdventurer(3));
+        assertEquals(a6, stateTest.getAdventurer(3));
         stateTest.removeAdventurerFromParty(3);
         stateTest.removeAdventurerFromParty(3);
         assertFalse(stateTest.swapAdventurers(4, a6));

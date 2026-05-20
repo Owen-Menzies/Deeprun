@@ -9,6 +9,10 @@ import seng201.team0.models.State;
 
 import java.util.List;
 
+/**
+ * Displays text and possible choices to the user.
+ * Gets data from a Choice object.
+ */
 public class TextEncounterController extends ScreenController{
     @FXML
     public Label titleLabel;
@@ -27,6 +31,12 @@ public class TextEncounterController extends ScreenController{
         super(state);
         this.choice = choice;
     }
+
+    /**
+     * Sets the title and the description and each option button to display
+     * their respective information. Disables and makes invisible the Option buttons that
+     * are not set.
+     */
     @FXML
     public void initialize(){
         titleLabel.setText(choice.getTitle());
