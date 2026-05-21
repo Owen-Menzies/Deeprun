@@ -6,7 +6,7 @@ import seng201.team0.models.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class AdventureTest {
+public class AdventurerTest {
     private Adventurer adventurer;
 
     @BeforeEach

@@ -41,7 +41,6 @@
             <Button mnemonicParsing="false" onAction="#swapToMarket" text="Market" />
             <Button mnemonicParsing="false" onAction="#swapToAdventurers" text="Adventurers" />
             <Button mnemonicParsing="false" onAction="#swapToItems" text="Items" />
-            <Button mnemonicParsing="false" onAction="#onTestClicked" text="Test" />
          </items>
       </ToolBar>
       <GridPane pickOnBounds="false" GridPane.columnIndex="1" GridPane.rowIndex="1">

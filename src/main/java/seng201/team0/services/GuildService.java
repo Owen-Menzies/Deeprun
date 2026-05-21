@@ -24,21 +24,30 @@ public class GuildService {
      */
     public GuildActionResult purchaseInMarket(int selectedTopIndex, int selectedBottomIndex) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // Nothing has been selected, return false
             return new GuildActionResult(false, "Select either an item or an adventurer to purchase", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two things have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer or item to purchase", null);
         } else if (selectedTopIndex == 6) {
+            // Item has been selected
             if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
+                // Enough money to purchase, return true
                 return new GuildActionResult(true, "", null);
             } else {
+                // Not enough money to purchase, return false
                 return new GuildActionResult(false,"Not enough gold to purchase", null);
             }
         } else {
+            // An Adventurer has been selected
             if (guild.purchaseAdventurer(guild.getAvailableAdventurer(selectedTopIndex))) {
+                // Enough money and space for Adventurer, return true
                 return new GuildActionResult(true, "", null);
             } else if (state.getGold() < guild.getAvailableAdventurer(selectedTopIndex).getCost()) {
+                // Not enough money, return false
                 return new GuildActionResult(false, "Not enough gold to hire adventurer", null);
             } else {
+                // Not enough space, return false
                 return new GuildActionResult(false, "No space for adventurer in party or reserves", null);
             }
         }
@@ -52,24 +61,33 @@ public class GuildService {
      */
     public GuildActionResult swapAdventurers(int selectedTopIndex, int selectedBottomIndex) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Adventurers have been selected, return false
             return new GuildActionResult(false, "Select adventurers to swap", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two Adventurers have been selected, swap them, return true
             Adventurer temp = guild.swapAdventurer(selectedBottomIndex, state.getAdventurer(selectedTopIndex));
             state.getParty().addObject(temp, selectedTopIndex);
             return new GuildActionResult(true, "", null);
         } else if (selectedTopIndex == 6) {
+            // A reserve Adventurer has been selected
             if (!state.addAdventurerToParty(guild.getReserveAdventurer(selectedBottomIndex))) {
+                // Not enough space in party for Adventurer, return false
                 return new GuildActionResult(false, "Party is full", null);
             } else {
+                // Successfully swapped Adventurer to party, return true
                 guild.fireReserveAdventurer(selectedBottomIndex);
                 return new GuildActionResult(true, "", null);
             }
         } else {
+            // A party Adventurer has been selected
             if (state.getPartySize() == 1) {
+                // Swapping party Adventurer would leave party empty, return false
                 return new GuildActionResult(false, "Party must have at least one adventurer", null);
             } else if (!guild.addToReserves(state.getAdventurer(selectedTopIndex))) {
+                // Not enough space in reserves for Adventurer, return false
                 return new GuildActionResult(false, "Reserves is full", null);
             } else {
+                // Successfully swapped Adventurer to reserves, return true
                 state.removeAdventurerFromParty(selectedTopIndex);
                 return new GuildActionResult(true, "", null);
             }
@@ -84,20 +102,26 @@ public class GuildService {
      */
     public GuildActionResult swapItems(int selectedTopIndex,  int selectedBottomIndex, int inventoryPage) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Items have been selected, return false
             return new GuildActionResult(false, "Select items to swap", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // A inventory and storage Item has been selected, swap them and return true
             Item temp = guild.swapItem(selectedTopIndex+((inventoryPage-1)*5), state.getInventoryItem(selectedBottomIndex));
             state.getInventory().addObject(temp, selectedBottomIndex);
             return new GuildActionResult(true, "", null);
         } else if (selectedTopIndex == 6) {
+            // An inventory Item has been selected, swap it to storage and return true
             guild.addItemToStorage(state.getInventoryItem(selectedBottomIndex));
             state.getInventory().removeObject(selectedBottomIndex);
             return new GuildActionResult(true, "", null);
         } else {
+            // A storage Item has been selected
             if (state.addItemToInventory(guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5)))) {
+                // Successfully swapped Item to inventory, return true
                 guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
                 return new GuildActionResult(true, "", null);
             } else {
+                // Inventory is full, return false
                 return new GuildActionResult(false, "Inventory is full", null);
             }
         }
@@ -111,19 +135,25 @@ public class GuildService {
      */
     public GuildActionResult retireAdventurer(int selectedTopIndex, int selectedBottomIndex) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Adventurers have been selected, return false
             return new GuildActionResult(false, "Select an adventurer to retire", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two Adventurers have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer to retire", null);
         } else if (selectedTopIndex == 6) {
+            // A reserve Adventurer has been selected, remove it, return true
             retrieveItems(guild.getReserveAdventurer(selectedBottomIndex));
             guild.fireReserveAdventurer(selectedBottomIndex);
             return new GuildActionResult(true, "", null);
         } else {
+            // A party adventurer has been selected
             Adventurer removed = state.getAdventurer(selectedTopIndex);
             if (state.removeAdventurerFromParty(selectedTopIndex)) {
+                // Successfully removed party adventurer, return true
                 retrieveItems(removed);
                 return new GuildActionResult(true, "", null);
             } else {
+                // Removing Adventurer would leave party empty, return false
                 return new GuildActionResult(false, "Party must have at least one adventurer", null);
             }
         }
@@ -160,19 +190,25 @@ public class GuildService {
      */
     public GuildActionResult equipItem(int selectedTopIndex, int selectedBottomIndex, int inventoryPage) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Item has been selected, return false
             return new GuildActionResult(false, "Select an item to equip", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two Items have been selected, return false
             return new GuildActionResult(false, "Select only one item to equip", null);
         } else {
             Item item;
             if (selectedTopIndex == 6) {
+                // Inventory Item has been selected
                 item = state.getInventoryItem(selectedBottomIndex);
             } else {
+                // Storage Item has been selected
                 item = guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5));
             }
             if (item.name().equals("Potion of Healing")) {
+                // Item is a potion of healing, cannot be equipped in guild, return false
                 return new GuildActionResult(false, "Healing potions can only be used on adventures", null);
             }
+            // Remove and return item and return true
             if (selectedTopIndex == 6) {
                 state.getInventory().removeObject(selectedBottomIndex);
             } else {
@@ -233,16 +269,21 @@ public class GuildService {
      */
     public GuildActionResult unequipAdventurer(int selectedTopIndex, int selectedBottomIndex) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Adventurer has been selected, return false
             return new GuildActionResult(false, "Select an adventurer to unequip items from", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two Adventurers have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer to unequip items from", null);
         } else {
             Adventurer adventurer;
             if (selectedTopIndex == 6) {
+                // Reserve Adventurer has been selected
                 adventurer = guild.getReserveAdventurer(selectedBottomIndex);
             } else {
+                // Party Adventurer has been selected
                 adventurer = state.getAdventurer(selectedTopIndex);
             }
+            // Remove Items from Adventurer and return them to storage, return true
             retrieveItems(adventurer);
             if (adventurer.getWeapon() != null) {
                 adventurer.removeWeapon();
@@ -266,12 +307,15 @@ public class GuildService {
         int adventurerPay = 0;
         int i=0;
         while (i<state.getPartySize()) {
+            // Get cumulative pay of adventurers
             adventurerPay = adventurerPay + state.getAdventurer(i).getPay();
             i = i + 1;
         }
         if (state.spendGold(adventurerPay)) {
+            // Can afford, return true
             return new GuildActionResult(true, "", null);
         } else {
+            // Check if Player has enough money for any of their adventurers
             return isPaySoftlocked();
         }
     }
@@ -282,6 +326,7 @@ public class GuildService {
      * @return a GuildActionResult indicating success or failure triggering a game over
      */
     public GuildActionResult isPaySoftlocked() {
+        // Find lowest pay of all adventurers
         int lowestPay = -1;
         for (Adventurer adventurer : guild.getReserveAdventurers()) {
             if (lowestPay == -1 || lowestPay > adventurer.getPay()) {
@@ -293,9 +338,12 @@ public class GuildService {
                 lowestPay = state.getAdventurer(i).getPay();
             }
         }
+        // Check if player can afford the lowest pay
         if (lowestPay > state.getGold()) {
+            // Player cannot afford, return false, trigger game over
             return new GuildActionResult(false, null, null);
         } else {
+            // Player can afford, return false
             return new GuildActionResult(false, "You cannot afford to pay your party adventurers", null);
         }
     }

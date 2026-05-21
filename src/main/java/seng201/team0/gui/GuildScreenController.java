@@ -759,11 +759,6 @@ public class GuildScreenController extends ScreenController {
         }
     }
 
-    // Button on guild for testing delete for final product
-    @FXML void onTestClicked() {
-        getState().onAdventureEnd();
-    }
-
     @Override
     protected String getFxmlFile() {
         return "/fxml/guild.fxml";
