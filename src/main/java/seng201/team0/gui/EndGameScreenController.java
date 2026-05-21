@@ -13,6 +13,7 @@ public class EndGameScreenController extends ScreenController {
     @FXML Label goldLabel;
     @FXML Label scoreLabel;
     @FXML Label softlockLabel;
+    @FXML Label guildLabel;
     private final boolean win;
     private final boolean cannotAffordExpedition;
 
@@ -41,6 +42,7 @@ public class EndGameScreenController extends ScreenController {
         if (cannotAffordExpedition) {
             softlockLabel.setVisible(true);
         }
+        guildLabel.setText("Guild: " + getState().getGuildName());
         expeditionLabel.setText("Expeditions completed: "+getState().getExpeditionNumber()+"/"+getState().getMaxExpeditions());
         goldLabel.setText("Final gold: "+getState().getGold());
         scoreLabel.setText("Final score: "+getState().getPoints());

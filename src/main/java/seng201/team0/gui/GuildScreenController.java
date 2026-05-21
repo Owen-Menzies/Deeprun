@@ -145,11 +145,11 @@ public class GuildScreenController extends ScreenController {
             bottomButtonsLabel.setText("Inventory:");
             actionButton1.setText("Swap");
             actionButton2.setText("Use/Equip");
-            actionButton3.setText("");
+            actionButton3.setText("Sell (5 Coins)");
             actionButton2.setDisable(false);
             actionButton2.setOpacity(1);
-            actionButton3.setDisable(true);
-            actionButton3.setOpacity(0.5);
+            actionButton3.setDisable(false);
+            actionButton3.setOpacity(1);
             inventoryPage = 1;
             inventoryScrollLeft.setVisible(true);
             inventoryScrollRight.setVisible(true);
@@ -381,6 +381,8 @@ public class GuildScreenController extends ScreenController {
     @FXML void onAction3() {
         if (allowedToChange() && Objects.equals(guildPage, "Adventurers")) {
             unequipAdventurer();
+        } else if (allowedToChange() && Objects.equals(guildPage, "Items")) {
+            sellItem();
         }
     }
 
@@ -394,6 +396,20 @@ public class GuildScreenController extends ScreenController {
             deselectAll();
             resetText();
             setButtonsAdventurers();
+        }
+    }
+
+    /**
+     * Calls sellItem method in GuildService, displaying the error message if the method was unsuccessful
+     */
+    @FXML void sellItem() {
+        GuildActionResult result = guildService.sellItem(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        errorLabel.setText(result.errorMessage());
+        if (result.success()) {
+            deselectAll();
+            resetText();
+            setButtonsItems();
+            goldLabel.setText("Gold: " + getState().getGold());
         }
     }
 

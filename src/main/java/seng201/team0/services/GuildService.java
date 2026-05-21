@@ -98,6 +98,7 @@ public class GuildService {
      * Swaps two items between storage and inventory or one item to the other container.
      * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
      * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
+     * @param inventoryPage the page of storage that the gui is displaying
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult swapItems(int selectedTopIndex,  int selectedBottomIndex, int inventoryPage) {
@@ -299,6 +300,35 @@ public class GuildService {
     }
 
     /**
+     * Sell selected item for 5 gold
+     * @param selectedTopIndex the index of the selected storage item, 6 if none
+     * @param selectedBottomIndex the index of the selected inventory item, 6 if none
+     * @param inventoryPage the page of storage that the gui is displaying
+     * @return A GuildActionResult indicating success or failure with an error message
+     */
+    public GuildActionResult sellItem(int selectedTopIndex, int selectedBottomIndex, int inventoryPage) {
+        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+            // No Item has been selected, return false
+            return new GuildActionResult(false, "Select an item to sell", null);
+        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+            // Two Items have been selected, return false
+            return new GuildActionResult(false, "Select only one item to sell", null);
+        } else {
+            if (selectedTopIndex == 6) {
+                // Remove inventory Item, add 5 gold, return true
+                state.getInventory().removeObject(selectedBottomIndex);
+                state.gainGold(5);
+                return new GuildActionResult(true, "", null);
+            } else {
+                // Remove inventory Item, add 5 gold, return true
+                guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
+                state.gainGold(5);
+                return new GuildActionResult(true, "", null);
+            }
+        }
+    }
+
+    /**
      * Checks if the guild has enough gold to pay the adventurers for the expedition.
      * @return a GuildActionResult indicating if the guild can afford to pay the adventurers, cannot afford the current party
      * or cannot afford any combination of adventurers, which triggers a game over
@@ -338,8 +368,10 @@ public class GuildService {
                 lowestPay = state.getAdventurer(i).getPay();
             }
         }
+        // Account for gold if player sold their Items
+        int itemValues = (state.getInventorySize()*5) + (guild.getStorageSize()*5);
         // Check if player can afford the lowest pay
-        if (lowestPay > state.getGold()) {
+        if (lowestPay > (state.getGold()+itemValues)) {
             // Player cannot afford, return false, trigger game over
             return new GuildActionResult(false, null, null);
         } else {

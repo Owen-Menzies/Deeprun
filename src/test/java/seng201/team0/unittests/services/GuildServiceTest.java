@@ -623,6 +623,43 @@ public class GuildServiceTest {
         assertEquals(0, state.getInventorySize());
     }
 
+    // Tests that sellItem returns false if no adventurer is selected
+    @Test
+    void sellItemNoneSelected() {
+        GuildActionResult result = guildService.sellItem(6,6,1);
+        assertFalse(result.success());
+    }
+
+    // Tests that sellItem returns false if two adventurers are selected
+    @Test
+    void sellItemMultipleSelected() {
+        GuildActionResult result = guildService.sellItem(0,0,1);
+        assertFalse(result.success());
+    }
+
+    // Tests selling item from storage for first 5 inventory pages
+    @Test
+    void sellItemStorage() {
+        for (int i=0; i<5; i++) {
+            state.setGold(0);
+            fillStorage(5 * (i+1));
+            GuildActionResult result = guildService.sellItem(0, 6, i + 1);
+            assertTrue(result.success());
+            assertEquals(5 * (i+1) - 1, guild.getStorageSize());
+            assertEquals(5, state.getGold());
+        }
+    }
+
+    // Tests selling item from inventory
+    @Test
+    void sellItemInventory() {
+        fillInventory(1);
+        GuildActionResult result = guildService.sellItem(6,0,1);
+        assertTrue(result.success());
+        assertEquals(0, state.getInventorySize());
+        assertEquals(5, state.getGold());
+    }
+
     // Tests that canPayAdventurers returns true when they can pay their adventurers
     @Test
     void canPayAdventurersSuccess() {
