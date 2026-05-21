@@ -29,7 +29,7 @@ public class StartAdventureScreenController extends ScreenController {
      * Checks if the biome is selected, then starts an adventure in the specified biome.
      */
     @FXML
-    public void StartAdventure() {
+    public void startAdventure() {
         if (biomeSelected()) {
             getState().onStartAdventureCompete(selectedBiome);
         }
@@ -79,7 +79,7 @@ public class StartAdventureScreenController extends ScreenController {
         return "Start Adventure";
     }
 
-    public boolean biomeSelected() {
+    private boolean biomeSelected() {
         if (selectedBiome == null) {
             errorMessageLabel.setText("Please select a biome.");
             return false;
