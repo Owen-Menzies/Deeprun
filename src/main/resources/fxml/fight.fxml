@@ -27,7 +27,7 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-             <Button fx:id="Adventurer0" mnemonicParsing="false"  prefHeight="55.0" prefWidth="55.0" text="A0" wrapText="true" GridPane.valignment="CENTER">
+             <Button fx:id="Adventurer0" mnemonicParsing="false" prefHeight="55.0" prefWidth="55.0" text="A0" wrapText="true" GridPane.valignment="CENTER">
                  <GridPane.margin>
                      <Insets bottom="250.0" left="20.0" />
                  </GridPane.margin>
@@ -52,52 +52,52 @@
                      <Insets left="20.0" top="250.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster0" mnemonicParsing="false" onAction="#onMonster0Clicked" prefHeight="55.0" prefWidth="55.0" text="M0" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster0" mnemonicParsing="false" onAction="#onMonster0Clicked" prefHeight="55.0" prefWidth="90.0" text="M0" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                  <GridPane.margin>
-                     <Insets bottom="250.0" right="20.0" />
+                     <Insets bottom="250.0" right="10.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster1" mnemonicParsing="false" onAction="#onMonster1Clicked" prefHeight="55.0" prefWidth="55.0" text="M1" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster1" mnemonicParsing="false" onAction="#onMonster1Clicked" prefHeight="55.0" prefWidth="90.0" text="M1" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                  <GridPane.margin>
-                     <Insets bottom="125.0" right="20.0" />
+                     <Insets bottom="125.0" right="10.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster2" mnemonicParsing="false" onAction="#onMonster2Clicked" prefHeight="55.0" prefWidth="55.0" text="M2" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster2" mnemonicParsing="false" onAction="#onMonster2Clicked" prefHeight="55.0" prefWidth="90.0" text="M2" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                  <GridPane.margin>
-                     <Insets right="20.0" />
+                     <Insets right="10.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster3" mnemonicParsing="false" onAction="#onMonster3Clicked" prefHeight="55.0" prefWidth="55.0" text="M3" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster3" mnemonicParsing="false" onAction="#onMonster3Clicked" prefHeight="55.0" prefWidth="90.0" text="M3" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                  <GridPane.margin>
-                     <Insets right="20.0" top="125.0" />
+                     <Insets right="10.0" top="125.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster4" mnemonicParsing="false" onAction="#onMonster4Clicked" prefHeight="55.0" prefWidth="55.0" text="M4" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster4" mnemonicParsing="false" onAction="#onMonster4Clicked" prefHeight="55.0" prefWidth="90.0" text="M4" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
                  <GridPane.margin>
-                     <Insets right="20.0" top="250.0" />
+                     <Insets right="10.0" top="250.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster5" mnemonicParsing="false" onAction="#onMonster5Clicked" prefHeight="55.0" prefWidth="55.0" text="M5" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster5" mnemonicParsing="false" onAction="#onMonster5Clicked" prefHeight="55.0" prefWidth="90.0" text="M5" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT">
                  <GridPane.margin>
                      <Insets bottom="250.0" right="100.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster6" mnemonicParsing="false" onAction="#onMonster6Clicked" prefHeight="55.0" prefWidth="55.0" text="M6" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster6" mnemonicParsing="false" onAction="#onMonster6Clicked" prefHeight="55.0" prefWidth="90.0" text="M6" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT">
                  <GridPane.margin>
                      <Insets bottom="125.0" right="100.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster7" mnemonicParsing="false" onAction="#onMonster7Clicked" prefHeight="55.0" prefWidth="55.0" text="M7" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster7" mnemonicParsing="false" onAction="#onMonster7Clicked" prefHeight="55.0" prefWidth="90.0" text="M7" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT">
                  <GridPane.margin>
                      <Insets right="100.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster8" mnemonicParsing="false" onAction="#onMonster8Clicked" prefHeight="55.0" prefWidth="55.0" text="M8" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster8" mnemonicParsing="false" onAction="#onMonster8Clicked" prefHeight="55.0" prefWidth="90.0" text="M8" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT">
                  <GridPane.margin>
                      <Insets right="100.0" top="125.0" />
                  </GridPane.margin>
              </Button>
-             <Button fx:id="Monster9" mnemonicParsing="false" onAction="#onMonster9Clicked" prefHeight="55.0" prefWidth="55.0" text="M9" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="RIGHT">
+             <Button fx:id="Monster9" mnemonicParsing="false" onAction="#onMonster9Clicked" prefHeight="55.0" prefWidth="90.0" text="M9" wrapText="true" GridPane.columnIndex="2" GridPane.halignment="LEFT">
                  <GridPane.margin>
                      <Insets right="100.0" top="250.0" />
                  </GridPane.margin>
@@ -110,7 +110,7 @@
                   <Insets top="20.0" />
                </GridPane.margin>
             </Label>
-            <Label fx:id="turnOrderString" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
+            <Label fx:id="turnOrderString" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="TOP">
                <GridPane.margin>
                   <Insets top="100.0" />
                </GridPane.margin>

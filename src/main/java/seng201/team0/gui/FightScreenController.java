@@ -166,7 +166,13 @@ public class FightScreenController extends ScreenController{
         String generateTurnOrderString = "";
         for(Creature creature : turnOrder) {
             if (creature.getCurrentHealth() > 0) {
-                generateTurnOrderString = generateTurnOrderString + creature.getName() + " " + creature.getCurrentHealth() + "\n";
+                if (creature == turnOrder.get(fightService.getTurnOrderPosition())){
+                    generateTurnOrderString = generateTurnOrderString + "---" + creature.getName() +
+                            " (" + creature.getCurrentHealth() + "/" + creature.getMaxHealth() + ")---\n";
+                } else {
+                    generateTurnOrderString = generateTurnOrderString + creature.getName() +
+                            " (" + creature.getCurrentHealth() + "/"  + creature.getCurrentHealth() + ")\n";
+                }
             }
         }
         turnOrderString.setText(generateTurnOrderString);

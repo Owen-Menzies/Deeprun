@@ -33,6 +33,8 @@ public class AdventureService {
         this.rand = state.getRand();
         this.encounterGenerator =  new EncounterGenerator(state);
         this.biome = biome;
+        state.getGuild().initializeMarket();
+
         createAllEncounters();
 
     }
