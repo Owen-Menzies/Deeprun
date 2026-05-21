@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.control.TextField?>
@@ -22,7 +23,10 @@
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Label alignment="CENTER" prefHeight="17.0" prefWidth="204.0" text="Welcome to the game" GridPane.columnIndex="1" />
+      <Label alignment="CENTER" text="Welcome to Deeprun" textAlignment="CENTER" wrapText="true" GridPane.columnIndex="1">
+         <font>
+            <Font size="24.0" />
+         </font></Label>
       <GridPane GridPane.columnIndex="1" GridPane.rowIndex="1">
         <columnConstraints>
           <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -86,5 +90,6 @@
             </Label>
          </children>
       </GridPane>
+      <ButtonBar prefHeight="40.0" prefWidth="200.0" />
    </children>
 </GridPane>
