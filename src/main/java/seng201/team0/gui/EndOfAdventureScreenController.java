@@ -105,6 +105,9 @@ public class EndOfAdventureScreenController extends ScreenController {
      * random adventurers stat decrease, and a random adventurers stat increasing.
      */
     public void afterAdventureEvent() {
+        if (getState().getPartySize() == 0){
+            return;
+        }
         int chance = getState().getRand().nextInt(100);
         if (chance < RETIREMENTCHANCE && getState().getPartySize() != 1) {
             GuildService guildService = new GuildService(getState(), getState().getGuild());

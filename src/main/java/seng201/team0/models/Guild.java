@@ -1,6 +1,8 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 /**
  * A model for handling all the information held inside the guild, like storage items, reserve adventurers, shop items,
@@ -166,5 +168,14 @@ public class Guild {
      */
     public void fireReserveAdventurer(int index) {
         reserveAdventurers.remove(index);
+    }
+
+    public int getMinCostOfAdventurer() {
+        int currentMin = 10000000;
+        for (Adventurer adventurer : availableAdventurers){
+            currentMin = Math.min(currentMin,adventurer.getCost());
+        }
+        return currentMin;
+
     }
 }

@@ -1,5 +1,7 @@
 package seng201.team0.services;
 
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
 import seng201.team0.gui.FightScreenController;
 import seng201.team0.models.*;
 
@@ -138,7 +140,19 @@ public class FightService {
      */
     public void runFight() {
         if (numAdventurers == 0) {
-            state.startGameOverScreen(false, false);
+            PauseTransition pause = new PauseTransition(Duration.seconds(1));
+            pause.setOnFinished(event -> {
+            state.addPoints(state.getAdventureService().getPoints());
+            if (state.getGold() < state.getGuild().getMinCostOfAdventurer()) {
+                state.startGameOverScreen(false, false);
+
+            } else {
+                state.checkDeaths();
+                state.onAdventureEnd();
+            }
+            });
+            pause.play();
+
         } else if(numMonsters == 0){
             // remove the Adventurers that are dead from the party
             state.checkDeaths();
@@ -160,23 +174,41 @@ public class FightService {
         }
         // if the creature is a monster
         else{
-            // select a target
-            int target = weightedTarget();
-            List<Integer> targetList = getValidTargets(target);
-            // attack each target
-            for(Integer i : targetList){
-                int damage = weightedMonsterAttackDamage(creature);
-                // apply the damage and check if the target died
-                boolean dead =  adventurers.get(i).takeDamage(damage);
-                if(dead){
-                    killCreature(turnOrder.indexOf(adventurers.get(i)));
+            fightScreenController.styleCreature(turnOrderPosition,"-fx-background-color: #00fff0");
+            PauseTransition pause = new PauseTransition(Duration.seconds(1));
+            pause.setOnFinished(event -> {
+                // Code to execute after 1 second (e.g., change scene, update text)
+                fightScreenController.styleCreature(turnOrderPosition,"");
+                // select a target
+                int target = weightedTarget();
+                List<Integer> targetList = getValidTargets(target);
+                // attack each target
+                for(Integer i : targetList){
+                    fightScreenController.styleCreature(turnOrder.indexOf(adventurers.get(i)),"-fx-background-color: #fc9749");
+
+                    int damage = weightedMonsterAttackDamage(creature);
+                    // apply the damage and check if the target died
+                    boolean dead =  adventurers.get(i).takeDamage(damage);
+                    if(dead){
+                        killCreature(turnOrder.indexOf(adventurers.get(i)));
+                    }
                 }
-            }
-            // increment the turn order and run the fight loop
-            turnOrderPosition += 1;
-            turnOrderPosition = turnOrderPosition % turnOrder.size();
-            runFight();
-            }
+                PauseTransition pause2 = new PauseTransition(Duration.seconds(0.2));
+                pause2.setOnFinished(event2 -> {turnOrderPosition += 1;
+                    // increment the turn order and run the fight loop
+                    for (Integer j : targetList){
+                        if (adventurers.get(j).getCurrentHealth() > 0) {
+                            fightScreenController.styleCreature(turnOrder.indexOf(adventurers.get(j)), "");
+                        }
+                    }
+                    turnOrderPosition = turnOrderPosition % turnOrder.size();
+                    runFight(); });
+                pause2.play();
+
+            });
+            pause.play();
+        }
+
         }
 
     }
@@ -263,14 +295,15 @@ public class FightService {
                     killCreature(i);
                 }
             }
+            // unhighlight the active Adventurer and increment the turnOrderPosition, then run the fight loop
+            fightScreenController.styleCreature(turnOrderPosition,"");
+            turnOrderPosition += 1;
+            turnOrderPosition = turnOrderPosition % turnOrder.size();
+            runFight();
         } else{
             fightScreenController.setErrorLabel("Please wait for your turn");
         }
-        // unhighlight the active Adventurer and increment the turnOrderPosition, then run the fight loop
-        fightScreenController.styleCreature(turnOrderPosition,"");
-        turnOrderPosition += 1;
-        turnOrderPosition = turnOrderPosition % turnOrder.size();
-        runFight();
+
 
     }
 
@@ -284,6 +317,10 @@ public class FightService {
 
     public String getTitle(){
         return choiceFight.getTitle();
+    }
+
+    public int getTurnOrderPosition() {
+        return turnOrderPosition;
     }
 }
 

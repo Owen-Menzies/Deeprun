@@ -1,7 +1,6 @@
 package seng201.team0.models;
 
 import seng201.team0.gui.ScreenNavigator;
-//import seng201.team0.services.AdventureService;
 import seng201.team0.services.AdventureService;
 import seng201.team0.services.FightService;
 
@@ -37,6 +36,7 @@ public class State {
         party = new Storable(MAX_PARTY_SIZE);
         guild = new Guild(this);
         inventory = new Storable(MAX_INVENTORY_SIZE);
+        guild.initializeMarket();
         inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
         inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
         inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));

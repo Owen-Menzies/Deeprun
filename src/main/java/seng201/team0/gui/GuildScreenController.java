@@ -58,7 +58,6 @@ public class GuildScreenController extends ScreenController {
     protected GuildScreenController(State state) {
         super(state);
         this.guild = state.getGuild();
-        guild.initializeMarket();
         guildService = new GuildService(state, guild);
     }
 

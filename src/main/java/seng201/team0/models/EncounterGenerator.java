@@ -130,7 +130,7 @@ public class EncounterGenerator {
         subchoices.add(distraction);
 
         Choice root = new Choice("Merchant Under Attack", 2, subchoices, encounterDescription, state);
-        return new Encounter(Biome.CITY, 2, "", root);
+        return new Encounter(Biome.CITY, 4, "", root);
     }
 
     public Encounter AbandonedTavern() {
@@ -370,7 +370,7 @@ public class EncounterGenerator {
         Choice root = new Choice(
                 "Collapsed Bridge", 2, subchoices, encounterDescription, state);
 
-        return new Encounter(Biome.MOUNTAINS, 3, "", root);
+        return new Encounter(Biome.MOUNTAINS, 10, "", root);
     }
 
     public Encounter GraveyardShift() {
