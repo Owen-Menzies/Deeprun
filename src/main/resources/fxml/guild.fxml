@@ -82,12 +82,12 @@
                   <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="inventoryScrollLeft" mnemonicParsing="false" onAction="#onInventoryLeft" text="&lt;" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+            <Button fx:id="storageScrollLeft" mnemonicParsing="false" onAction="#onStorageLeft" text="&lt;" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                <GridPane.margin>
                   <Insets bottom="3.0" left="3.0" />
                </GridPane.margin>
             </Button>
-            <Button fx:id="inventoryScrollRight" mnemonicParsing="false" onAction="#onInventoryRight" text="&gt;" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
+            <Button fx:id="storageScrollRight" mnemonicParsing="false" onAction="#onStorageRight" text="&gt;" GridPane.columnIndex="4" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="BOTTOM">
                <GridPane.margin>
                   <Insets bottom="3.0" right="3.0" />
                </GridPane.margin>

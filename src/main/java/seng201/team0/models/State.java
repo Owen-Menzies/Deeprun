@@ -38,6 +38,11 @@ public class State {
         guild = new Guild(this);
         inventory = new Storable(MAX_INVENTORY_SIZE);
         inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
+        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
+        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
+        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
+        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
+
     }
 
     /**

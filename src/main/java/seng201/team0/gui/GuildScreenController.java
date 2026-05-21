@@ -31,8 +31,8 @@ public class GuildScreenController extends ScreenController {
     @FXML private Button actionButton1;
     @FXML private Button actionButton2;
     @FXML private Button actionButton3;
-    @FXML private Button inventoryScrollLeft;
-    @FXML private Button inventoryScrollRight;
+    @FXML private Button storageScrollLeft;
+    @FXML private Button storageScrollRight;
     @FXML private Label errorLabel;
     @FXML private Label infoLabel1;
     @FXML private Label infoLabel2;
@@ -48,7 +48,7 @@ public class GuildScreenController extends ScreenController {
     private final GuildService guildService;
     private String guildPage = "";
     private final Guild guild;
-    private int inventoryPage = 1;
+    private int storagePage = 1;
     private int selectedTopIndex=6;
     private int selectedBottomIndex=6;
     private boolean notEquipping = true;
@@ -102,8 +102,8 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setOpacity(0.5);
             actionButton3.setDisable(true);
             actionButton3.setOpacity(0.5);
-            inventoryScrollLeft.setVisible(false);
-            inventoryScrollRight.setVisible(false);
+            storageScrollLeft.setVisible(false);
+            storageScrollRight.setVisible(false);
             setButtonsMarket();
         }
     }
@@ -126,8 +126,8 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setOpacity(1);
             actionButton3.setDisable(false);
             actionButton3.setOpacity(1);
-            inventoryScrollLeft.setVisible(false);
-            inventoryScrollRight.setVisible(false);
+            storageScrollLeft.setVisible(false);
+            storageScrollRight.setVisible(false);
             setButtonsAdventurers();
         }
     }
@@ -150,32 +150,32 @@ public class GuildScreenController extends ScreenController {
             actionButton2.setOpacity(1);
             actionButton3.setDisable(false);
             actionButton3.setOpacity(1);
-            inventoryPage = 1;
-            inventoryScrollLeft.setVisible(true);
-            inventoryScrollRight.setVisible(true);
-            setInventoryScroll();
+            storagePage = 1;
+            storageScrollLeft.setVisible(true);
+            storageScrollRight.setVisible(true);
+            setStorageScroll();
             setButtonsItems();
         }
     }
 
     /**
-     * Hides the inventoryScrollLeft button if the player is on the first page of storage, shows otherwise. Hides the
-     * inventoryScrollRight button if the player is on the last page of the storage, shows otherwise.
+     * Hides the storageScrollLeft button if the player is on the first page of storage, shows otherwise. Hides the
+     * storageScrollRight button if the player is on the last page of the storage, shows otherwise.
      */
-    @FXML void setInventoryScroll() {
-        if (inventoryPage == 1) {
-            inventoryScrollLeft.setDisable(true);
-            inventoryScrollLeft.setOpacity(0.5);
+    @FXML void setStorageScroll() {
+        if (storagePage == 1) {
+            storageScrollLeft.setDisable(true);
+            storageScrollLeft.setOpacity(0.5);
         } else {
-            inventoryScrollLeft.setDisable(false);
-            inventoryScrollLeft.setOpacity(1);
+            storageScrollLeft.setDisable(false);
+            storageScrollLeft.setOpacity(1);
         }
-        if (guild.getStorageSize() - (5*inventoryPage) <= 0) {
-            inventoryScrollRight.setDisable(true);
-            inventoryScrollRight.setOpacity(0.5);
+        if (guild.getStorageSize() - (5*storagePage) <= 0) {
+            storageScrollRight.setDisable(true);
+            storageScrollRight.setOpacity(0.5);
         } else {
-            inventoryScrollRight.setDisable(false);
-            inventoryScrollRight.setOpacity(1);
+            storageScrollRight.setDisable(false);
+            storageScrollRight.setOpacity(1);
         }
     }
 
@@ -184,11 +184,11 @@ public class GuildScreenController extends ScreenController {
      */
     @FXML void setButtonsItems() {
         for (int i = 0; i < 5; i++) {
-            if (i < (guild.getStorageSize()-((inventoryPage-1)*5))) {
+            if (i < (guild.getStorageSize()-((storagePage-1)*5))) {
                 topButtons.get(i).setFont(new Font(10));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
-                topButtons.get(i).setText(guild.getStorageItem(i+(inventoryPage-1)*5).name());
+                topButtons.get(i).setText(guild.getStorageItem(i+(storagePage-1)*5).name());
             } else {
                 topButtons.get(i).setDisable(true);
                 topButtons.get(i).setOpacity(0.5);
@@ -326,9 +326,10 @@ public class GuildScreenController extends ScreenController {
      * Triggers swapItems method in GuildService, displays the error message if the method was unsuccessful
      */
     @FXML void swapItems() {
-        GuildActionResult result = guildService.swapItems(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        GuildActionResult result = guildService.swapItems(selectedTopIndex, selectedBottomIndex, storagePage);
         errorLabel.setText(result.errorMessage());
         if (result.success()) {
+            setStorageScroll();
             deselectAll();
             setButtonsItems();
         }
@@ -365,7 +366,7 @@ public class GuildScreenController extends ScreenController {
      * triggers equip mode if it was successful
      */
     @FXML void equipItem() {
-        GuildActionResult result = guildService.equipItem(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        GuildActionResult result = guildService.equipItem(selectedTopIndex, selectedBottomIndex, storagePage);
         errorLabel.setText(result.errorMessage());
         if (result.success()) {
             equippingItem = result.item();
@@ -403,7 +404,7 @@ public class GuildScreenController extends ScreenController {
      * Calls sellItem method in GuildService, displaying the error message if the method was unsuccessful
      */
     @FXML void sellItem() {
-        GuildActionResult result = guildService.sellItem(selectedTopIndex, selectedBottomIndex, inventoryPage);
+        GuildActionResult result = guildService.sellItem(selectedTopIndex, selectedBottomIndex, storagePage);
         errorLabel.setText(result.errorMessage());
         if (result.success()) {
             deselectAll();
@@ -575,9 +576,9 @@ public class GuildScreenController extends ScreenController {
     /**
      * Scrolls through storage on items page to the left.
      */
-    @FXML void onInventoryLeft() {
-        inventoryPage = inventoryPage - 1;
-        setInventoryScroll();
+    @FXML void onStorageLeft() {
+        storagePage = storagePage - 1;
+        setStorageScroll();
         setButtonsItems();
         deselectAll();
     }
@@ -585,9 +586,9 @@ public class GuildScreenController extends ScreenController {
     /**
      * Scrolls through storage on items page to the right.
      */
-    @FXML void onInventoryRight() {
-        inventoryPage = inventoryPage + 1;
-        setInventoryScroll();
+    @FXML void onStorageRight() {
+        storagePage = storagePage + 1;
+        setStorageScroll();
         setButtonsItems();
         deselectAll();
     }
@@ -629,7 +630,7 @@ public class GuildScreenController extends ScreenController {
                 }
             }
             case "Items" -> {
-                int storageIndex = ((inventoryPage - 1) * 5) + i;
+                int storageIndex = ((storagePage - 1) * 5) + i;
                 if (top && storageIndex < guild.getStorageSize()) {
                     onHoverItems(guild.getStorageItem(storageIndex));
                 } else if (!top && i < getState().getInventorySize()) {

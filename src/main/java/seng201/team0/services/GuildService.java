@@ -98,16 +98,16 @@ public class GuildService {
      * Swaps two items between storage and inventory or one item to the other container.
      * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
      * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
-     * @param inventoryPage the page of storage that the gui is displaying
+     * @param storagePage the page of storage that the gui is displaying
      * @return a GuildActionResult indicating success or failure with an error message
      */
-    public GuildActionResult swapItems(int selectedTopIndex,  int selectedBottomIndex, int inventoryPage) {
+    public GuildActionResult swapItems(int selectedTopIndex,  int selectedBottomIndex, int storagePage) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
             // No Items have been selected, return false
             return new GuildActionResult(false, "Select items to swap", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
             // A inventory and storage Item has been selected, swap them and return true
-            Item temp = guild.swapItem(selectedTopIndex+((inventoryPage-1)*5), state.getInventoryItem(selectedBottomIndex));
+            Item temp = guild.swapItem(selectedTopIndex+((storagePage-1)*5), state.getInventoryItem(selectedBottomIndex));
             state.getInventory().addObject(temp, selectedBottomIndex);
             return new GuildActionResult(true, "", null);
         } else if (selectedTopIndex == 6) {
@@ -117,9 +117,9 @@ public class GuildService {
             return new GuildActionResult(true, "", null);
         } else {
             // A storage Item has been selected
-            if (state.addItemToInventory(guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5)))) {
+            if (state.addItemToInventory(guild.getStorageItem(selectedTopIndex+((storagePage-1)*5)))) {
                 // Successfully swapped Item to inventory, return true
-                guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
+                guild.getStorageItems().remove(selectedTopIndex+((storagePage-1)*5));
                 return new GuildActionResult(true, "", null);
             } else {
                 // Inventory is full, return false
@@ -186,10 +186,10 @@ public class GuildService {
      * Selects item, making sure it is valid, to be equipped later in equip to adventurer.
      * @param selectedTopIndex the index of the selected storage item, 6 if none is selected
      * @param selectedBottomIndex the index of the selected inventory item, 6 if none is selected
-     * @param inventoryPage the page of storage that the gui is displaying
+     * @param storagePage the page of storage that the gui is displaying
      * @return a GuildActionResult indicating success with the item to be equipped or failure with an error message
      */
-    public GuildActionResult equipItem(int selectedTopIndex, int selectedBottomIndex, int inventoryPage) {
+    public GuildActionResult equipItem(int selectedTopIndex, int selectedBottomIndex, int storagePage) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
             // No Item has been selected, return false
             return new GuildActionResult(false, "Select an item to equip", null);
@@ -203,7 +203,7 @@ public class GuildService {
                 item = state.getInventoryItem(selectedBottomIndex);
             } else {
                 // Storage Item has been selected
-                item = guild.getStorageItem(selectedTopIndex+((inventoryPage-1)*5));
+                item = guild.getStorageItem(selectedTopIndex+((storagePage-1)*5));
             }
             if (item.name().equals("Potion of Healing")) {
                 // Item is a potion of healing, cannot be equipped in guild, return false
@@ -303,10 +303,10 @@ public class GuildService {
      * Sell selected item for 5 gold
      * @param selectedTopIndex the index of the selected storage item, 6 if none
      * @param selectedBottomIndex the index of the selected inventory item, 6 if none
-     * @param inventoryPage the page of storage that the gui is displaying
+     * @param storagePage the page of storage that the gui is displaying
      * @return A GuildActionResult indicating success or failure with an error message
      */
-    public GuildActionResult sellItem(int selectedTopIndex, int selectedBottomIndex, int inventoryPage) {
+    public GuildActionResult sellItem(int selectedTopIndex, int selectedBottomIndex, int storagePage) {
         if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
             // No Item has been selected, return false
             return new GuildActionResult(false, "Select an item to sell", null);
@@ -320,8 +320,8 @@ public class GuildService {
                 state.gainGold(5);
                 return new GuildActionResult(true, "", null);
             } else {
-                // Remove inventory Item, add 5 gold, return true
-                guild.getStorageItems().remove(selectedTopIndex+((inventoryPage-1)*5));
+                // Remove storage Item, add 5 gold, return true
+                guild.getStorageItems().remove(selectedTopIndex+((storagePage-1)*5));
                 state.gainGold(5);
                 return new GuildActionResult(true, "", null);
             }
