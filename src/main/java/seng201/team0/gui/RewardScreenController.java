@@ -514,7 +514,7 @@ public class RewardScreenController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/reward_screen.fxml";
+        return "/fxml/rewardScreen.fxml";
     }
 
     @Override

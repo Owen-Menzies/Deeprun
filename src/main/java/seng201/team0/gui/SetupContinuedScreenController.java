@@ -269,7 +269,7 @@ public class SetupContinuedScreenController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/setup_continued.fxml";
+        return "/fxml/setupContinued.fxml";
     }
 
     @Override

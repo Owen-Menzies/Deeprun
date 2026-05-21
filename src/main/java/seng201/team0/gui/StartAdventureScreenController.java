@@ -70,7 +70,7 @@ public class StartAdventureScreenController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/start_adventure.fxml";
+        return "/fxml/startAdventure.fxml";
     }
 
 

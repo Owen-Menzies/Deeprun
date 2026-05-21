@@ -63,7 +63,7 @@ public class TextEncounterController extends ScreenController{
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/text_encounter.fxml";
+        return "/fxml/textEncounter.fxml";
     }
 
     @Override

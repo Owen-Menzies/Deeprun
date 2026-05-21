@@ -57,7 +57,7 @@ public class EndGameScreenController extends ScreenController {
 
     @Override
     protected String getFxmlFile() {
-        return "/fxml/end_game.fxml";
+        return "/fxml/endGame.fxml";
     }
 
     @Override
