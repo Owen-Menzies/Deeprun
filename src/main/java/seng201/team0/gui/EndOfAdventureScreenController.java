@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.Item;
 import seng201.team0.models.State;
-import seng201.team0.services.GuildService;
+import seng201.team0.services.EndOfAdventureService;
 
 import java.util.ArrayList;
 
@@ -34,9 +34,6 @@ public class EndOfAdventureScreenController extends ScreenController {
     @FXML Button inventoryButton3;
     @FXML Button inventoryButton4;
     @FXML Button inventoryButton5;
-    private final int RETIREMENTCHANCE = 5;
-    private final int STATDECREASECHANCE = 15;
-    private final int STATINCREASECHANCE = 35;
     private final ArrayList<Button> partyButtons = new ArrayList<>();
     private final ArrayList<Button> inventoryButtons = new ArrayList<>();
 
@@ -70,9 +67,10 @@ public class EndOfAdventureScreenController extends ScreenController {
         inventoryButtons.add(inventoryButton4);
         inventoryButtons.add(inventoryButton5);
         resetText();
-        afterAdventureEvent();
+        new EndOfAdventureService(getState(),this);
         setButtons();
     }
+
 
     /**
      * Sets the buttons to display party and inventory.
@@ -100,98 +98,6 @@ public class EndOfAdventureScreenController extends ScreenController {
         }
     }
 
-    /**
-     * Randomises whether or not the player recieves an after adventure event or either a random adventurer retiring, a
-     * random adventurers stat decrease, and a random adventurers stat increasing.
-     */
-    public void afterAdventureEvent() {
-        if (getState().getPartySize() == 0){
-            return;
-        }
-        int chance = getState().getRand().nextInt(100);
-        if (chance < RETIREMENTCHANCE && getState().getPartySize() != 1) {
-            GuildService guildService = new GuildService(getState(), getState().getGuild());
-            int index = getState().getRand().nextInt(getState().getPartySize());
-            infoLabel3.setText(getState().getAdventurer(index).getName()+" has decided to retire from the guild");
-            guildService.retireAdventurer(index, 6);
-        } else if (chance < STATDECREASECHANCE) {
-            int index = getState().getRand().nextInt(getState().getPartySize());
-            decreaseRandomStat(getState().getAdventurer(index));
-        } else if (chance < STATINCREASECHANCE) {
-            int index = getState().getRand().nextInt(getState().getPartySize());
-            increaseRandomStat(getState().getAdventurer(index));
-        }
-    }
-
-    /**
-     * Selects a random stat to decrease from supplied adventurer and displays a relevant message.
-     * @param adventurer the adventurer that is having their stats decreased
-     */
-    public void decreaseRandomStat(Adventurer adventurer) {
-        int stat = getState().getRand().nextInt(5);
-        switch (stat) {
-            case 0:
-                if (adventurer.getMaxHealth() > 1) {
-                    adventurer.subtractMaxHealth(1);
-                    infoLabel3.setText(adventurer.getName() + " has lost 1 max health from exhaustion");
-                }
-                break;
-            case 1:
-                if (adventurer.getDamage() > 0) {
-                    adventurer.subtractDamage(1);
-                    infoLabel3.setText(adventurer.getName() + " has lost 1 damage from a minor injury");
-                }
-                break;
-            case 2:
-                if (adventurer.getPerception() > 0) {
-                    adventurer.subtractPerception(1);
-                    infoLabel3.setText(adventurer.getName() + " has lost 1 perception from lack of sleep");
-                }
-                break;
-            case 3:
-                adventurer.changePay(1);
-                infoLabel3.setText(adventurer.getName() + " has demanded an extra gold pay for future adventures");
-                break;
-            case 4:
-                if (adventurer.getTaunt() > 1) {
-                    adventurer.subtractTaunt(1);
-                    infoLabel3.setText(adventurer.getName() + " has lost 1 taunt from their exhaustion");
-                }
-                break;
-        }
-    }
-
-    /**
-     * Selects a random stat to increase from supplied adventurer and displays a relevant message.
-     * @param adventurer the adventurer that is having their stats increased
-     */
-    public void increaseRandomStat(Adventurer adventurer) {
-        int stat = getState().getRand().nextInt(5);
-        switch (stat) {
-            case 0:
-                adventurer.addMaxHealth(1);
-                infoLabel3.setText(adventurer.getName() + " has gained 1 max health from their experiences");
-                break;
-            case 1:
-                adventurer.addDamage(1);
-                infoLabel3.setText(adventurer.getName() + " has gained 1 damage from battle");
-                break;
-            case 2:
-                adventurer.addPerception(1);
-                infoLabel3.setText(adventurer.getName() + " has gained 1 perception from their experiences");
-                break;
-            case 3:
-                if (adventurer.getPay() > 1) {
-                    adventurer.changePay(-1);
-                    infoLabel3.setText(adventurer.getName() + " has taken a 1 gold pay cut");
-                }
-                break;
-            case 4:
-                adventurer.addTaunt(1);
-                infoLabel3.setText(adventurer.getName() + " has gained 1 taunt from their experiences");
-                break;
-        }
-    }
 
     /**
      * Calls onHoverInventory with the item at the index of the hovered button.
@@ -283,5 +189,9 @@ public class EndOfAdventureScreenController extends ScreenController {
     @Override
     protected String getTitle() {
         return "End Of Adventure";
+    }
+    public void setGeneralLabel(String text){
+        infoLabel3.setText(text);
+
     }
 }
