@@ -83,16 +83,19 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Triggers equipping mode and displays relevant gui if not in equipping mode. Exits equipping mode if already in it
+     * Triggers equipping mode and displays relevant gui if not in use mode. Exits use mode if already in it
      * and resets gui.
      */
     @FXML void onUse() {
         if (inventoryShowingItems) {
             if (selectedInventoryItem == 6) {
+                // No inventory Item selected
                 errorLabel.setText("Select an inventory item to use");
             } else if (getState().getInventoryItem(selectedInventoryItem).type() != ItemType.POTION) {
+                // Item selected is not a potion and cannot be used on adventures
                 errorLabel.setText("Only potion items can be used");
             } else {
+                // Item is valid, save item and set action buttons to use mode
                 inventoryShowingItems = false;
                 itemToUse = getState().getInventoryItem(selectedInventoryItem);
                 getState().getInventory().removeObject(selectedInventoryItem);
@@ -105,6 +108,7 @@ public class RewardScreenController extends ScreenController {
                 actionButton3.setDisable(true);
             }
         } else {
+            // Leave use mode without using the item
             inventoryShowingItems = true;
             getState().addItemToInventory(itemToUse);
             itemToUse = null;
@@ -192,10 +196,11 @@ public class RewardScreenController extends ScreenController {
     }
 
     /**
-     * Sets bottom buttons to display inventory items.
+     * Sets bottom buttons to display inventory items or Adventurers when in use mode
      */
     @FXML void setBottomButtons() {
         if (inventoryShowingItems) {
+            // Set buttons for inventory items
             for (int i=0; i < 5; i++) {
                 if (i < getState().getInventorySize()) {
                     inventoryButtons.get(i).setFont(new Font(10));
@@ -209,6 +214,7 @@ public class RewardScreenController extends ScreenController {
                 }
             }
         } else {
+            // Set buttons for party Adventurers
             for (int i=0; i < 5; i++) {
                 if (i < getState().getPartySize()) {
                     inventoryButtons.get(i).setFont(new Font(12));
@@ -229,6 +235,7 @@ public class RewardScreenController extends ScreenController {
      */
     @FXML void setItemRewardButtons() {
         if (rewardItems.size() == 2) {
+            // Both reward items exist show item reward 2
             itemReward2.setText(rewardItems.get(1).name());
             itemReward2.setDisable(false);
             itemReward2.setOpacity(1);
@@ -238,6 +245,7 @@ public class RewardScreenController extends ScreenController {
             itemReward2.setOpacity(0.5);
         }
         if (!rewardItems.isEmpty()) {
+            // First reward item exists show item reward 1
             itemReward1.setText(rewardItems.getFirst().name());
             itemReward1.setDisable(false);
             itemReward1.setOpacity(1);
@@ -513,5 +521,4 @@ public class RewardScreenController extends ScreenController {
             getState().onAdventureEnd();
         }
     }
-
 }

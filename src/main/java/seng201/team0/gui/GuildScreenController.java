@@ -182,25 +182,31 @@ public class GuildScreenController extends ScreenController {
      * Sets the topButtons to display storage items and the bottomButtons to display inventoryItems
      */
     @FXML void setButtonsItems() {
+        // Set top buttons to storage items
         for (int i = 0; i < 5; i++) {
             if (i < (guild.getStorageSize()-((storagePage-1)*5))) {
+                // Storage item exists
                 topButtons.get(i).setFont(new Font(10));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
                 topButtons.get(i).setText(guild.getStorageItem(i+(storagePage-1)*5).name());
             } else {
+                // Storage item does not exist
                 topButtons.get(i).setDisable(true);
                 topButtons.get(i).setOpacity(0.5);
                 topButtons.get(i).setText("");
             }
         }
+        // Set bottom buttons to inventory items
         for (int i=0; i < 5; i++) {
             if (i < getState().getInventorySize()) {
+                // Inventory item exists
                 bottomButtons.get(i).setFont(new Font(10));
                 bottomButtons.get(i).setDisable(false);
                 bottomButtons.get(i).setOpacity(1);
                 bottomButtons.get(i).setText(getState().getInventoryItem(i).name());
             } else {
+                // Inventory item does not exist
                 bottomButtons.get(i).setDisable(true);
                 bottomButtons.get(i).setOpacity(0.5);
                 bottomButtons.get(i).setText("");
@@ -212,25 +218,31 @@ public class GuildScreenController extends ScreenController {
      * Sets the topButtons to display adventurers for hire and sets the bottomButtons to display the shop items
      */
     @FXML void setButtonsMarket() {
+        // Set top buttons to display available adventurers
         for (int i=0; i < 5; i++) {
             if (guild.getAvailableAdventurersSize() > i) {
+                // Available adventurer exists
                 topButtons.get(i).setFont(new Font(12));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
                 topButtons.get(i).setText(guild.getAvailableAdventurer(i).getName());
             } else {
+                // Available adventurer does not exist
                 topButtons.get(i).setDisable(true);
                 topButtons.get(i).setOpacity(0.5);
                 topButtons.get(i).setText("");
             }
         }
+        // Set bottom buttons for available shop items
         for (int i=0; i < 5; i++) {
             if (guild.getShopItemsSize() > i) {
+                // Shop items exist
                 bottomButtons.get(i).setFont(new Font(10));
                 bottomButtons.get(i).setDisable(false);
                 bottomButtons.get(i).setOpacity(1);
                 bottomButtons.get(i).setText(guild.getShopItem(i).name());
             } else {
+                // Shop items does not exist
                 bottomButtons.get(i).setDisable(true);
                 bottomButtons.get(i).setOpacity(0.5);
                 bottomButtons.get(i).setText("");
@@ -243,22 +255,28 @@ public class GuildScreenController extends ScreenController {
      */
     @FXML void setButtonsAdventurers() {
         for (int i=0; i < 5; i++) {
+            // Set top buttons to display party adventurers
             if (i < getState().getPartySize()) {
+                // Party adventurer exists
                 topButtons.get(i).setFont(new Font(12));
                 topButtons.get(i).setDisable(false);
                 topButtons.get(i).setOpacity(1);
                 topButtons.get(i).setText(getState().getAdventurer(i).getName());
             } else {
+                // Party adventurer does not exist
                 topButtons.get(i).setDisable(true);
                 topButtons.get(i).setOpacity(0.5);
                 topButtons.get(i).setText("");
             }
+            // Set bottom buttons to display reserve adventurers
             if (i < guild.getReserveSize()) {
+                // Reserve adventurer exists
                 bottomButtons.get(i).setFont(new Font(12));
                 bottomButtons.get(i).setDisable(false);
                 bottomButtons.get(i).setOpacity(1);
                 bottomButtons.get(i).setText(guild.getReserveAdventurer(i).getName());
             } else {
+                // Reserve adventurer does not exist
                 bottomButtons.get(i).setDisable(true);
                 bottomButtons.get(i).setOpacity(0.5);
                 bottomButtons.get(i).setText("");
