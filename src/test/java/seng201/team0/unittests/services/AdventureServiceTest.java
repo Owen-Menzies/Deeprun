@@ -11,22 +11,22 @@ public class AdventureServiceTest {
     private AdventureService adventureService;
 
     @BeforeEach
-    void SetupTests(){
+    void setupTests(){
         state = new State();
         adventureService = new AdventureService(state,biome);
     }
 
     @Test
-    void TestCreateAllEncounters(){
+    void testCreateAllEncounters(){
         adventureService.createAllEncounters();
     }
     @Test
 
-    void TestGenerateNextEncounter(){
+    void testGenerateNextEncounter(){
         assertEquals(Choice.class,adventureService.generateNextEncounter().getClass());
     }
     @Test
-    void TestPoints(){
+    void testPoints(){
         adventureService.addPoints(10);
         state.setDifficulty(Difficulty.NORMAL);
         assertEquals(15,adventureService.getPoints());

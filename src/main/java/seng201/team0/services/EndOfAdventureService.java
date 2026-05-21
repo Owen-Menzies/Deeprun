@@ -1,6 +1,5 @@
 package seng201.team0.services;
 
-import seng201.team0.gui.EndOfAdventureScreenController;
 import seng201.team0.models.Adventurer;
 import seng201.team0.models.State;
 
@@ -10,8 +9,8 @@ import seng201.team0.models.State;
  */
 public class EndOfAdventureService {
     State state;
-    EndOfAdventureScreenController endOfAdventureScreenController;
 
+    String message = "";
     private static final int RETIREMENT_CHANCE = 5;
     private static final int STAT_DECREASE_CHANCE = 15;
     private static final int STAT_INCREASE_CHANCE = 35;
@@ -19,13 +18,15 @@ public class EndOfAdventureService {
     /**
      * Set up and call the afterAdventureEvent to run events
      * @param state the current state of the game
-     * @param endOfAdventureScreenController the display for the user to see the changes
      */
-    public EndOfAdventureService(State state, EndOfAdventureScreenController endOfAdventureScreenController) {
+    public EndOfAdventureService(State state) {
         this.state = state;
-        this.endOfAdventureScreenController = endOfAdventureScreenController;
         afterAdventureEvent();
 
+    }
+
+    public String getMessage() {
+        return message;
     }
 
     /**
@@ -42,7 +43,7 @@ public class EndOfAdventureService {
         if (chance < RETIREMENT_CHANCE && state.getPartySize() != 1) {
             GuildService guildService = new GuildService(state, state.getGuild());
             int index = state.getRand().nextInt(state.getPartySize());
-            endOfAdventureScreenController.setGeneralLabel(state.getAdventurer(index).getName()+" has decided to retire from the guild");
+            message = state.getAdventurer(index).getName()+" has decided to retire from the guild";
             guildService.retireAdventurer(index, 6);
         } else if (chance < STAT_DECREASE_CHANCE) {
             int index = state.getRand().nextInt(state.getPartySize());
@@ -63,29 +64,29 @@ public class EndOfAdventureService {
             case 0:
                 if (adventurer.getMaxHealth() > 1) {
                     adventurer.subtractMaxHealth(1);
-                    endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has lost 1 max health from exhaustion");
+                    message = adventurer.getName() + " has lost 1 max health from exhaustion";
                 }
                 break;
             case 1:
                 if (adventurer.getDamage() > 0) {
                     adventurer.subtractDamage(1);
-                    endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has lost 1 damage from a minor injury");
+                    message = adventurer.getName() + " has lost 1 damage from a minor injury";
                 }
                 break;
             case 2:
                 if (adventurer.getPerception() > 0) {
                     adventurer.subtractPerception(1);
-                    endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has lost 1 perception from lack of sleep");
+                    message = adventurer.getName() + " has lost 1 perception from lack of sleep";
                 }
                 break;
             case 3:
                 adventurer.changePay(1);
-                endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has demanded an extra gold pay for future adventures");
+                message = adventurer.getName() + " has demanded an extra gold pay for future adventures";
                 break;
             case 4:
                 if (adventurer.getTaunt() > 1) {
                     adventurer.subtractTaunt(1);
-                    endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has lost 1 taunt from their exhaustion");
+                    message = adventurer.getName() + " has lost 1 taunt from their exhaustion";
                 }
                 break;
         }
@@ -100,25 +101,25 @@ public class EndOfAdventureService {
         switch (stat) {
             case 0:
                 adventurer.addMaxHealth(1);
-                endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has gained 1 max health from their experiences");
+                message = adventurer.getName() + " has gained 1 max health from their experiences";
                 break;
             case 1:
                 adventurer.addDamage(1);
-                endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has gained 1 damage from battle");
+                message = adventurer.getName() + " has gained 1 damage from battle";
                 break;
             case 2:
                 adventurer.addPerception(1);
-                endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has gained 1 perception from their experiences");
+                message = adventurer.getName() + " has gained 1 perception from their experiences";
                 break;
             case 3:
                 if (adventurer.getPay() > 1) {
                     adventurer.changePay(-1);
-                    endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has taken a 1 gold pay cut");
+                    message = adventurer.getName() + " has taken a 1 gold pay cut";
                 }
                 break;
             case 4:
                 adventurer.addTaunt(1);
-                endOfAdventureScreenController.setGeneralLabel(adventurer.getName() + " has gained 1 taunt from their experiences");
+                message = adventurer.getName() + " has gained 1 taunt from their experiences";
                 break;
         }
     }

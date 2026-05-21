@@ -120,12 +120,6 @@ public class FightService {
         return rand.nextInt((int) (maxRoll+1)) + creature.getDamage();
     }
 
-
-    // the main fight loop,
-    // checks if the fight is over,
-    // runs the monster attack and recurses until it's the players turn,
-    // then highlights the active Adventurer
-
     /**
      * The main fight loop:
      * Checks if the fight is over and if not who's turn it is. If the fight is over and the player
