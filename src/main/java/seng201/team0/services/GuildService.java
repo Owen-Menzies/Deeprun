@@ -18,18 +18,18 @@ public class GuildService {
 
     /**
      * Purchases the selected item or adventurer in the market.
-     * @param selectedTopIndex the index of the selected adventurer, 6 if no adventurer is selected
-     * @param selectedBottomIndex the index of the selected item, 6 if no item is selected
+     * @param selectedTopIndex the index of the selected adventurer, -1 if no adventurer is selected
+     * @param selectedBottomIndex the index of the selected item, -1 if no item is selected
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult purchaseInMarket(int selectedTopIndex, int selectedBottomIndex) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // Nothing has been selected, return false
             return new GuildActionResult(false, "Select either an item or an adventurer to purchase", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two things have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer or item to purchase", null);
-        } else if (selectedTopIndex == 6) {
+        } else if (selectedTopIndex == -1) {
             // Item has been selected
             if (guild.purchaseItem(guild.getShopItem(selectedBottomIndex))) {
                 // Enough money to purchase, return true
@@ -55,20 +55,20 @@ public class GuildService {
 
     /**
      * Swaps two adventurers between reserves and party or one adventurer to the other container.
-     * @param selectedTopIndex the index of the selected party adventurer, 6 if no adventurer is selected
-     * @param selectedBottomIndex the index of the selected reserve adventurer, 6 if no adventurer is selected
+     * @param selectedTopIndex the index of the selected party adventurer, -1 if no adventurer is selected
+     * @param selectedBottomIndex the index of the selected reserve adventurer, -1 if no adventurer is selected
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult swapAdventurers(int selectedTopIndex, int selectedBottomIndex) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Adventurers have been selected, return false
             return new GuildActionResult(false, "Select adventurers to swap", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two Adventurers have been selected, swap them, return true
             Adventurer temp = guild.swapAdventurer(selectedBottomIndex, state.getAdventurer(selectedTopIndex));
             state.getParty().addObject(temp, selectedTopIndex);
             return new GuildActionResult(true, "", null);
-        } else if (selectedTopIndex == 6) {
+        } else if (selectedTopIndex == -1) {
             // A reserve Adventurer has been selected
             if (!state.addAdventurerToParty(guild.getReserveAdventurer(selectedBottomIndex))) {
                 // Not enough space in party for Adventurer, return false
@@ -96,21 +96,21 @@ public class GuildService {
 
     /**
      * Swaps two items between storage and inventory or one item to the other container.
-     * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
-     * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
+     * @param selectedTopIndex the index of the selected storage item, -1 if no adventurer is selected
+     * @param selectedBottomIndex the index of the selected inventory item, -1 if no adventurer is selected
      * @param storagePage the page of storage that the gui is displaying
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult swapItems(int selectedTopIndex,  int selectedBottomIndex, int storagePage) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Items have been selected, return false
             return new GuildActionResult(false, "Select items to swap", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // An inventory and storage Item has been selected, swap them and return true
             Item temp = guild.swapItem(selectedTopIndex+((storagePage-1)*5), state.getInventoryItem(selectedBottomIndex));
             state.getInventory().addObject(temp, selectedBottomIndex);
             return new GuildActionResult(true, "", null);
-        } else if (selectedTopIndex == 6) {
+        } else if (selectedTopIndex == -1) {
             // An inventory Item has been selected, swap it to storage and return true
             guild.addItemToStorage(state.getInventoryItem(selectedBottomIndex));
             state.getInventory().removeObject(selectedBottomIndex);
@@ -130,18 +130,18 @@ public class GuildService {
 
     /**
      * Deletes adventurer from reserves or party and sends their items back to storage.
-     * @param selectedTopIndex the index of the selected storage item, 6 if no adventurer is selected
-     * @param selectedBottomIndex the index of the selected inventory item, 6 if no adventurer is selected
+     * @param selectedTopIndex the index of the selected storage item, -1 if no adventurer is selected
+     * @param selectedBottomIndex the index of the selected inventory item, -1 if no adventurer is selected
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult retireAdventurer(int selectedTopIndex, int selectedBottomIndex) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Adventurers have been selected, return false
             return new GuildActionResult(false, "Select an adventurer to retire", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two Adventurers have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer to retire", null);
-        } else if (selectedTopIndex == 6) {
+        } else if (selectedTopIndex == -1) {
             // A reserve Adventurer has been selected, remove it, return true
             retrieveItems(guild.getReserveAdventurer(selectedBottomIndex));
             guild.fireReserveAdventurer(selectedBottomIndex);
@@ -184,21 +184,21 @@ public class GuildService {
 
     /**
      * Selects item, making sure it is valid, to be equipped later in equip to adventurer.
-     * @param selectedTopIndex the index of the selected storage item, 6 if none is selected
-     * @param selectedBottomIndex the index of the selected inventory item, 6 if none is selected
+     * @param selectedTopIndex the index of the selected storage item, -1 if none is selected
+     * @param selectedBottomIndex the index of the selected inventory item, -1 if none is selected
      * @param storagePage the page of storage that the gui is displaying
      * @return a GuildActionResult indicating success with the item to be equipped or failure with an error message
      */
     public GuildActionResult equipItem(int selectedTopIndex, int selectedBottomIndex, int storagePage) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Item has been selected, return false
             return new GuildActionResult(false, "Select an item to equip", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two Items have been selected, return false
             return new GuildActionResult(false, "Select only one item to equip", null);
         } else {
             Item item;
-            if (selectedTopIndex == 6) {
+            if (selectedTopIndex == -1) {
                 // Inventory Item has been selected
                 item = state.getInventoryItem(selectedBottomIndex);
             } else {
@@ -210,7 +210,7 @@ public class GuildService {
                 return new GuildActionResult(false, "Healing potions can only be used on adventures", null);
             }
             // Remove and return item and return true
-            if (selectedTopIndex == 6) {
+            if (selectedTopIndex == -1) {
                 state.getInventory().removeObject(selectedBottomIndex);
             } else {
                 guild.getStorageItems().remove(item);
@@ -264,20 +264,20 @@ public class GuildService {
 
     /**
      * unequips all items from adventurer and returns them to storage.
-     * @param selectedTopIndex the index of the selected party adventurer, 6 if none selected
-     * @param selectedBottomIndex the index of the selected reserve adventurer, 6 if none selected
+     * @param selectedTopIndex the index of the selected party adventurer, -1 if none selected
+     * @param selectedBottomIndex the index of the selected reserve adventurer, -1 if none selected
      * @return a GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult unequipAdventurer(int selectedTopIndex, int selectedBottomIndex) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Adventurer has been selected, return false
             return new GuildActionResult(false, "Select an adventurer to unequip items from", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two Adventurers have been selected, return false
             return new GuildActionResult(false, "Select only one adventurer to unequip items from", null);
         } else {
             Adventurer adventurer;
-            if (selectedTopIndex == 6) {
+            if (selectedTopIndex == -1) {
                 // Reserve Adventurer has been selected
                 adventurer = guild.getReserveAdventurer(selectedBottomIndex);
             } else {
@@ -301,20 +301,20 @@ public class GuildService {
 
     /**
      * Sell selected item for 5 gold
-     * @param selectedTopIndex the index of the selected storage item, 6 if none
-     * @param selectedBottomIndex the index of the selected inventory item, 6 if none
+     * @param selectedTopIndex the index of the selected storage item, -1 if none
+     * @param selectedBottomIndex the index of the selected inventory item, -1 if none
      * @param storagePage the page of storage that the gui is displaying
      * @return A GuildActionResult indicating success or failure with an error message
      */
     public GuildActionResult sellItem(int selectedTopIndex, int selectedBottomIndex, int storagePage) {
-        if (selectedTopIndex == 6 && selectedBottomIndex == 6) {
+        if (selectedTopIndex == -1 && selectedBottomIndex == -1) {
             // No Item has been selected, return false
             return new GuildActionResult(false, "Select an item to sell", null);
-        } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
+        } else if (selectedTopIndex != -1 && selectedBottomIndex != -1) {
             // Two Items have been selected, return false
             return new GuildActionResult(false, "Select only one item to sell", null);
         } else {
-            if (selectedTopIndex == 6) {
+            if (selectedTopIndex == -1) {
                 // Remove inventory Item, add 5 gold, return true
                 state.getInventory().removeObject(selectedBottomIndex);
             } else {

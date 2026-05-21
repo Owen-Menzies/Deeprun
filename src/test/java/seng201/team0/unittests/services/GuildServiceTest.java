@@ -62,7 +62,7 @@ public class GuildServiceTest {
     @Test
     void purchaseInMarketNothingSelected() {
         state.gainGold(100);
-        GuildActionResult result = guildService.purchaseInMarket(6,6);
+        GuildActionResult result = guildService.purchaseInMarket(-1,-1);
         assertFalse(result.success());
     }
 
@@ -77,14 +77,14 @@ public class GuildServiceTest {
     // Tests that adventurer is not purchased when it can not be afforded
     @Test
     void purchaseInMarketNotEnoughGoldAdventurers() {
-        GuildActionResult result = guildService.purchaseInMarket(3,6);
+        GuildActionResult result = guildService.purchaseInMarket(3,-1);
         assertFalse(result.success());
     }
 
     // Tests that item is not purchased when it can not be afforded
     @Test
     void purchaseInMarketNotEnoughGoldItem() {
-        GuildActionResult result = guildService.purchaseInMarket(6,3);
+        GuildActionResult result = guildService.purchaseInMarket(-1,3);
         assertFalse(result.success());
     }
 
@@ -93,7 +93,7 @@ public class GuildServiceTest {
     void purchaseInMarketEnoughGoldAdventurers() {
         state.gainGold(1000);
         Adventurer selected = guild.getAvailableAdventurer(3);
-        GuildActionResult result = guildService.purchaseInMarket(3,6);
+        GuildActionResult result = guildService.purchaseInMarket(3,-1);
         assertTrue(result.success());
         assertEquals(selected, state.getAdventurer(1));
     }
@@ -104,7 +104,7 @@ public class GuildServiceTest {
         state.gainGold(1000);
         fillParty(5);
         Adventurer selected = guild.getAvailableAdventurer(0);
-        GuildActionResult result = guildService.purchaseInMarket(0,6);
+        GuildActionResult result = guildService.purchaseInMarket(0,-1);
         assertTrue(result.success());
         assertEquals(selected, guild.getReserveAdventurer(0));
     }
@@ -115,7 +115,7 @@ public class GuildServiceTest {
         state.gainGold(1000);
         fillParty(5);
         fillReserves(5);
-        GuildActionResult result = guildService.purchaseInMarket(0,6);
+        GuildActionResult result = guildService.purchaseInMarket(0,-1);
         assertFalse(result.success());
     }
 
@@ -124,7 +124,7 @@ public class GuildServiceTest {
     void purchaseInMarketEnoughGoldItem() {
         state.gainGold(1000);
         Item selected = guild.getShopItem(3);
-        GuildActionResult result = guildService.purchaseInMarket(6,3);
+        GuildActionResult result = guildService.purchaseInMarket(-1,3);
         assertTrue(result.success());
         assertEquals(selected, state.getInventoryItem(0));
     }
@@ -135,7 +135,7 @@ public class GuildServiceTest {
         state.gainGold(1000);
         fillInventory(5);
         Item selected = guild.getShopItem(3);
-        GuildActionResult result = guildService.purchaseInMarket(6,3);
+        GuildActionResult result = guildService.purchaseInMarket(-1,3);
         assertTrue(result.success());
         assertEquals(selected, guild.getStorageItem(0));
     }
@@ -143,7 +143,7 @@ public class GuildServiceTest {
     // Test that swapAdventurers returns false when no adventurers are selected
     @Test
     void swapAdventurersNoneSelected() {
-        GuildActionResult result =  guildService.swapAdventurers(6,6);
+        GuildActionResult result =  guildService.swapAdventurers(-1,-1);
         assertFalse(result.success());
     }
 
@@ -152,7 +152,7 @@ public class GuildServiceTest {
     void swapAdventurersPartyToReservesSuccess() {
         Adventurer adventurer = new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1);
         state.addAdventurerToParty(adventurer);
-        GuildActionResult result = guildService.swapAdventurers(1,6);
+        GuildActionResult result = guildService.swapAdventurers(1,-1);
         assertTrue(result.success());
         assertEquals(adventurer, guild.getReserveAdventurer(0));
     }
@@ -160,7 +160,7 @@ public class GuildServiceTest {
     // Tests swapping with only one party member
     @Test
     void swapAdventurersPartyToReservesFailure() {
-        GuildActionResult result = guildService.swapAdventurers(0,6);
+        GuildActionResult result = guildService.swapAdventurers(0,-1);
         assertFalse(result.success());
     }
 
@@ -168,7 +168,7 @@ public class GuildServiceTest {
     @Test
     void swapAdventurersReservesToPartySuccess() {
         guild.addToReserves(new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1));
-        GuildActionResult result = guildService.swapAdventurers(6,0);
+        GuildActionResult result = guildService.swapAdventurers(-1,0);
         assertTrue(result.success());
     }
 
@@ -189,7 +189,7 @@ public class GuildServiceTest {
     void swapAdventurersPartyToFullReserves() {
         fillParty(5);
         fillReserves(5);
-        GuildActionResult result = guildService.swapAdventurers(0,6);
+        GuildActionResult result = guildService.swapAdventurers(0,-1);
         assertFalse(result.success());
     }
 
@@ -198,14 +198,14 @@ public class GuildServiceTest {
     void swapAdventurersReservesToFullParty() {
         fillParty(5);
         fillReserves(1);
-        GuildActionResult result = guildService.swapAdventurers(6,0);
+        GuildActionResult result = guildService.swapAdventurers(-1,0);
         assertFalse(result.success());
     }
 
     // Test that swapItems returns false when no Items are selected
     @Test
     void swapItemsNoneSelected() {
-        GuildActionResult result =  guildService.swapItems(6,6, 1);
+        GuildActionResult result =  guildService.swapItems(-1,-1, 1);
         assertFalse(result.success());
     }
 
@@ -214,7 +214,7 @@ public class GuildServiceTest {
     void swapItemsInventoryToStorageSuccess() {
         fillInventory(5);
         Item item = state.getInventoryItem(0);
-        GuildActionResult result = guildService.swapItems(6,0,1);
+        GuildActionResult result = guildService.swapItems(-1,0,1);
         assertTrue(result.success());
         assertEquals(item, guild.getStorageItem(0));
     }
@@ -227,7 +227,7 @@ public class GuildServiceTest {
             fillInventory(0);
             fillStorage(25);
             Item item = guild.getStorageItem(5*i);
-            GuildActionResult result = guildService.swapItems(0, 6, i+1);
+            GuildActionResult result = guildService.swapItems(0, -1, i+1);
             assertTrue(result.success());
             assertEquals(item, state.getInventoryItem(0));
         }
@@ -253,7 +253,7 @@ public class GuildServiceTest {
     void swapItemsStorageToFullInventory() {
         fillInventory(5);
         fillStorage(1);
-        GuildActionResult result = guildService.swapItems(0,6, 1);
+        GuildActionResult result = guildService.swapItems(0,-1, 1);
         assertFalse(result.success());
     }
 
@@ -262,7 +262,7 @@ public class GuildServiceTest {
     void retireAdventurerNoneSelected() {
         fillParty(5);
         fillReserves(5);
-        GuildActionResult result = guildService.retireAdventurer(6,6);
+        GuildActionResult result = guildService.retireAdventurer(-1,-1);
         assertFalse(result.success());
     }
 
@@ -283,7 +283,7 @@ public class GuildServiceTest {
         Item weapon = generator.generateWeaponItem();
         adventurer.setWeapon(weapon);
         guild.addToReserves(adventurer);
-        GuildActionResult result = guildService.retireAdventurer(6,0);
+        GuildActionResult result = guildService.retireAdventurer(-1,0);
         assertTrue(guild.getReserveSize() == 0);
         assertTrue(result.success() && state.getInventoryItem(0) == weapon);
     }
@@ -296,7 +296,7 @@ public class GuildServiceTest {
         ItemGenerator generator = new ItemGenerator(state.getRand());
         Item weapon = generator.generateWeaponItem();
         adventurer.setWeapon(weapon);
-        GuildActionResult result = guildService.retireAdventurer(0,6);
+        GuildActionResult result = guildService.retireAdventurer(0,-1);
         assertTrue(state.getPartySize() == 1);
         assertTrue(result.success() && state.getInventoryItem(0) == weapon);
     }
@@ -304,7 +304,7 @@ public class GuildServiceTest {
     // Tests that you cannot retire your last party member
     @Test
     void retireAdventurerFailure() {
-        GuildActionResult result = guildService.retireAdventurer(0,6);
+        GuildActionResult result = guildService.retireAdventurer(0,-1);
         assertFalse(result.success());
     }
 
@@ -374,7 +374,7 @@ public class GuildServiceTest {
     // Tests that equipItem returns false when nothing is selected
     @Test
     void equipItemNoneSelected() {
-        GuildActionResult result = guildService.equipItem(6, 6, 1);
+        GuildActionResult result = guildService.equipItem(-1, -1, 1);
         assertFalse(result.success());
     }
 
@@ -390,7 +390,7 @@ public class GuildServiceTest {
     void equipItemHealingPotionFromInventory() {
         Item potion = new Item(0,0,3,0,0,10,ItemType.POTION,null,ItemRarity.COMMON, "Potion of Healing");
         state.addItemToInventory(potion);
-        GuildActionResult result = guildService.equipItem(6,0,1);
+        GuildActionResult result = guildService.equipItem(-1,0,1);
         assertFalse(result.success());
     }
 
@@ -399,7 +399,7 @@ public class GuildServiceTest {
     void equipItemHealingPotionFromStorage() {
         Item potion = new Item(0,0,3,0,0,10,ItemType.POTION,null,ItemRarity.COMMON, "Potion of Healing");
         guild.addItemToStorage(potion);
-        GuildActionResult result = guildService.equipItem(0,6,1);
+        GuildActionResult result = guildService.equipItem(0,-1,1);
         assertFalse(result.success());
     }
 
@@ -408,7 +408,7 @@ public class GuildServiceTest {
     void equipItemFromInventorySuccess() {
         Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
         state.addItemToInventory(weapon);
-        GuildActionResult result = guildService.equipItem(6,0,1);
+        GuildActionResult result = guildService.equipItem(-1,0,1);
         assertTrue(result.success());
         assertEquals(weapon, result.item());
         assertEquals(0,state.getInventorySize());
@@ -422,7 +422,7 @@ public class GuildServiceTest {
             fillInventory(0);
             Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
             guild.addItemToStorage(weapon);
-            GuildActionResult result = guildService.equipItem(0, 6, i+1);
+            GuildActionResult result = guildService.equipItem(0, -1, i+1);
             assertTrue(result.success());
             assertEquals(weapon, result.item());
             assertEquals(5*i, guild.getStorageSize());
@@ -554,7 +554,7 @@ public class GuildServiceTest {
     // Tests that unequipAdventurer returns false if no adventurer is selected
     @Test
     void unequipAdventurerNoneSelected() {
-        GuildActionResult result = guildService.unequipAdventurer(6,6);
+        GuildActionResult result = guildService.unequipAdventurer(-1,-1);
         assertFalse(result.success());
     }
 
@@ -575,7 +575,7 @@ public class GuildServiceTest {
         adventurer.setWeapon(weapon);
         adventurer.setArmour(armour);
         adventurer.setEnchantment(enchantment);
-        GuildActionResult result = guildService.unequipAdventurer(0,6);
+        GuildActionResult result = guildService.unequipAdventurer(0,-1);
         assertTrue(result.success());
         assertNull(adventurer.getWeapon());
         assertNull(adventurer.getArmour());
@@ -594,7 +594,7 @@ public class GuildServiceTest {
         adventurer.setWeapon(weapon);
         adventurer.setArmour(armour);
         adventurer.setEnchantment(enchantment);
-        GuildActionResult result = guildService.unequipAdventurer(6,0);
+        GuildActionResult result = guildService.unequipAdventurer(-1,0);
         assertTrue(result.success());
         assertNull(adventurer.getWeapon());
         assertNull(adventurer.getArmour());
@@ -609,7 +609,7 @@ public class GuildServiceTest {
         Adventurer adventurer = state.getAdventurer(0);
         Item weapon = new Item(5, 0, 0, 0, 0, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
         adventurer.setWeapon(weapon);
-        GuildActionResult result = guildService.unequipAdventurer(0,6);
+        GuildActionResult result = guildService.unequipAdventurer(0,-1);
         assertTrue(result.success());
         assertNull(adventurer.getWeapon());
         assertEquals(weapon, guild.getStorageItem(0));
@@ -618,7 +618,7 @@ public class GuildServiceTest {
     // Tests that unequipping an adventurer with no item still returns true
     @Test
     void unequipAdventurerItemless() {
-        GuildActionResult result = guildService.unequipAdventurer(0,6);
+        GuildActionResult result = guildService.unequipAdventurer(0,-1);
         assertTrue(result.success());
         assertEquals(0, state.getInventorySize());
     }
@@ -626,7 +626,7 @@ public class GuildServiceTest {
     // Tests that sellItem returns false if no adventurer is selected
     @Test
     void sellItemNoneSelected() {
-        GuildActionResult result = guildService.sellItem(6,6,1);
+        GuildActionResult result = guildService.sellItem(-1,-1,1);
         assertFalse(result.success());
     }
 
@@ -643,7 +643,7 @@ public class GuildServiceTest {
         for (int i=0; i<5; i++) {
             state.setGold(0);
             fillStorage(5 * (i+1));
-            GuildActionResult result = guildService.sellItem(0, 6, i + 1);
+            GuildActionResult result = guildService.sellItem(0, -1, i + 1);
             assertTrue(result.success());
             assertEquals(5 * (i+1) - 1, guild.getStorageSize());
             assertEquals(5, state.getGold());
@@ -654,7 +654,7 @@ public class GuildServiceTest {
     @Test
     void sellItemInventory() {
         fillInventory(1);
-        GuildActionResult result = guildService.sellItem(6,0,1);
+        GuildActionResult result = guildService.sellItem(-1,0,1);
         assertTrue(result.success());
         assertEquals(0, state.getInventorySize());
         assertEquals(5, state.getGold());

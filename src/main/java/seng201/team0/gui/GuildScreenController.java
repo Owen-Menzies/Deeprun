@@ -49,8 +49,8 @@ public class GuildScreenController extends ScreenController {
     private String guildPage = "";
     private final Guild guild;
     private int storagePage = 1;
-    private int selectedTopIndex=6;
-    private int selectedBottomIndex=6;
+    private int selectedTopIndex=-1;
+    private int selectedBottomIndex=-1;
     private boolean notEquipping = true;
     private Item equippingItem;
 
@@ -536,8 +536,8 @@ public class GuildScreenController extends ScreenController {
             }
         } else {
             notEquipping = true;
-            selectedTopIndex = 6;
-            selectedBottomIndex = 6;
+            selectedTopIndex = -1;
+            selectedBottomIndex = -1;
             equipToAdventurer(top, index);
         }
     }
@@ -568,10 +568,10 @@ public class GuildScreenController extends ScreenController {
      */
     @FXML void deselectIndex(boolean top, int index) {
         if (top) {
-            selectedTopIndex = 6;
+            selectedTopIndex = -1;
             topButtons.get(index).setUnderline(false);
         } else {
-            selectedBottomIndex = 6;
+            selectedBottomIndex = -1;
             bottomButtons.get(index).setUnderline(false);
         }
     }
@@ -580,8 +580,8 @@ public class GuildScreenController extends ScreenController {
      * Deselects every button
      */
     @FXML void deselectAll() {
-        selectedTopIndex = 6;
-        selectedBottomIndex = 6;
+        selectedTopIndex = -1;
+        selectedBottomIndex = -1;
         for (Button button : topButtons) {
             button.setUnderline(false);
         }
