@@ -1442,11 +1442,7 @@ public class EncounterGenerator {
                                 "When she went to fetch the restricted index he locked the doors from inside " +
                                 "and the flames started immediately, which suggests preparation. " +
                                 "She did not see his face. She saw his hands — too long, the fingers too long — " +
-                                "and the ring on his left hand, black stone, eating the light around it. " +
-                                "She gives you the one volume she managed to carry out. " +
-                                "She does not know why she grabbed it. " +
-                                "Neither do you, but the title makes your stomach move: " +
-                                "On the Unmaking of Bindings, Vol. III.",
+                                "and the ring on his left hand, black stone, eating the light around it. ",
                         25, 15, List.of(itemGenerator.generateItem()), null, state, 12)),
                 "You take the weight of the unconscious archivist and haul. " +
                         "Petra collapses onto the steps, gulping air, and immediately starts talking.",
@@ -1556,18 +1552,7 @@ public class EncounterGenerator {
                         "by someone on the inside — and Mordecai Vane did not die. " +
                         "He was bound instead, into an object, using a technique Aldous can describe " +
                         "but not fully explain, and the object was split into four pieces and hidden. " +
-                        "Someone has been finding the pieces. " +
-                        "The man at the library — Aldous does not think it was Mordecai himself, " +
-                        "the binding holds, he is almost certain the binding holds — " +
-                        "was a servant of some kind, a reader of the old tongue sent to find " +
-                        "the last piece of the index that maps the hiding places. " +
-                        "Aldous has a copy. He made one thirty years ago because he is a careful man. " +
-                        "He slides it across the desk with the relieved expression of someone " +
-                        "setting down a very heavy thing. " +
-                        "He also slides across a small leather case. " +
-                        "Inside is a vial of something silver that moves against gravity. " +
-                        "'I do not know what it does,' he says, 'but it was in the same " +
-                        "collection as the index copy and I have always felt they belong together.'",
+                        "Someone has been finding the pieces. " ,
                 35, 15, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 18);
 
@@ -1626,12 +1611,7 @@ public class EncounterGenerator {
                         "that has been in continuous operation for two hundred years " +
                         "under three different names and one unbroken ownership family " +
                         "who have never been told what they are storing or why. " +
-                        "He gives you the name of the current family head. " +
-                        "He gives you a letter of introduction in his own name " +
-                        "which he says will open more doors than you might expect " +
-                        "because the family owes him a considerable favour " +
-                        "that he has never called in and has always regretted not using for something better. " +
-                        "'Use it for this,' he says. 'That will do.'",
+                        "He gives you the name of the current family head. ",
                 30, 25, null,
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 20);
 
@@ -1705,12 +1685,7 @@ public class EncounterGenerator {
                         "or did not find, which is a distinction worth considering. " +
                         "In a cavity behind a false panel that a thorough search reveals, " +
                         "wrapped in oilcloth that has kept it dry for two centuries, " +
-                        "is a second shard of black iron identical to the one left on the stairs. " +
-                        "He missed one. " +
-                        "Sera Voss, when you bring it up, wraps it in her own handkerchief " +
-                        "and will not look at it directly. " +
-                        "'Take it,' she says. 'Take it and don't come back " +
-                        "and I mean that with the greatest possible respect.'",
+                        "is a second shard of black iron identical to the one left on the stairs. ",
                 60, 40, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 22);
 
@@ -1814,16 +1789,7 @@ public class EncounterGenerator {
                         "Ten days ago a man came to the gate — long fingers, black ring, " +
                         "very polite, which she found more frightening than hostility would have been. " +
                         "He did not ask for the shard. He asked about the family's history, " +
-                        "their connections, their travel patterns. " +
-                        "He knew they had it without being told and she understood from this " +
-                        "that pretending otherwise was not an option. " +
-                        "They left that night. They did not take the shard. " +
-                        "Second: a map, hand drawn, showing a location two days northeast " +
-                        "marked only with the same character from the gatepost. " +
-                        "Third: the shard itself, wrapped in cloth older than anyone alive, " +
-                        "tied with a cord that has been retied so many times " +
-                        "the original knot is completely buried under subsequent ones. " +
-                        "Six generations of people retying the same knot. ",
+                        "their connections, their travel patterns. ",
                 40, 20, List.of(itemGenerator.generateItem()), null, state, 20);
 
         Choice searchFarmstead = new Choice(
@@ -1901,9 +1867,7 @@ public class EncounterGenerator {
                         "He carries a sealed message in cipher that he cannot read " +
                         "and an address in the northern port city that he absolutely can. " +
                         "He gives you both without significant persuasion " +
-                        "and asks only to be pointed toward the nearest city and left alone thereafter. " +
-                        "You oblige. The address is a warehouse. The cipher you cannot break today " +
-                        "but Aldous Fenn probably can.",
+                        "and asks only to be pointed toward the nearest city and left alone thereafter.",
                 25, 25, null,
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
 
@@ -1947,20 +1911,7 @@ public class EncounterGenerator {
                 "The walls are not constructed — they are convinced, " +
                 "stone that has been persuaded into different arrangements " +
                 "by something that understood stone at a level that made asking unnecessary. " +
-                "At the centre of the chamber is a plinth. " +
-                "On the plinth are three shards of black iron, " +
-                "arranged with the specific care of someone who has been waiting two hundred years " +
-                "for this exact configuration and finds the reality of it somewhat overwhelming. " +
-                "The fourth shard — yours, the one the Ardenne family carried for six generations — " +
-                "pulls so hard toward the plinth that holding it feels like holding a dog that has " +
-                "seen something it very much wants to reach. " +
-                "Standing behind the plinth, hands clasped, " +
-                "in the same dark robes described by everyone who has seen him and survived the experience, " +
-                "is a man who looks approximately fifty and is approximately two hundred and fifty. " +
-                "The fingers are too long. The ring on his left hand eats the light around it. " +
-                "He looks at you with the mild interest you last saw " +
-                "through the smoke of a burning library. " +
-                "'You have been very thorough,' he says. ";
+                "At the centre of the chamber is a plinth. ";
 
         // ── USE THE RING ──────────────────────────────────────────────────────
         ChoiceReward rewardRingWorks = new ChoiceReward(
@@ -1979,13 +1930,7 @@ public class EncounterGenerator {
                         "the stone is unconvincing itself, " +
                         "and Mordecai fights with one eye on the plinth " +
                         "and the expression of a man watching a plan he spent two centuries on " +
-                        "develop a significant structural problem. " +
-                        "You give the problem time to develop. " +
-                        "When it is over the plinth is inert and Mordecai Vane is bound again, " +
-                        "this time not in iron but in the chamber itself, " +
-                        "which closes around him with the patience of stone that has been asked nicely " +
-                        "and found the request reasonable. " +
-                        "The ring is cool on your finger. ",
+                        "develop a significant structural problem. ",
                 100, 80, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 3), state, 50);
 
@@ -2025,11 +1970,7 @@ public class EncounterGenerator {
                         "that has had nothing to do but think. " +
                         "You are five people who have been walking very fast for several weeks " +
                         "and have run out of patience entirely. " +
-                        "It turns out this is sufficient. " +
-                        "The seal takes him mid-sentence — he is explaining something, " +
-                        "which you suspect is a habit he never managed to break — " +
-                        "and the chamber seals after him with a sound like an argument " +
-                        "that has finally been resolved. ",
+                        "It turns out this is sufficient.",
                 80, 60, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 45);
 
@@ -2069,12 +2010,7 @@ public class EncounterGenerator {
                         "The Unmaking corrects it. The process is, he concedes, " +
                         "somewhat catastrophic for anyone in the immediate vicinity " +
                         "but the long-term benefits are — " +
-                        "you stop listening at this point and use the ring. " +
-                        "He is mid-sentence when you do it, which you feel slightly bad about, " +
-                        "but his argument had a significant flaw in the section about immediate vicinity " +
-                        "and you decided not to engage with the rest of it. " +
-                        "The ring and the shard together do what they were made to do. " +
-                        "The chamber does the rest. ",
+                        "you stop listening at this point and use the ring. ",
                 80, 40, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 40);
 
@@ -2143,11 +2079,7 @@ public class EncounterGenerator {
                 "At the curve itself, sitting on a pack with his back against the granite " +
                 "and his eyes on the path ahead, is a mountain guide. " +
                 "Experienced, from the look of him — the kind of weathered " +
-                "that only comes from decades of poor decisions at altitude. " +
-                "He has a pickaxe across his knees and the expression of a man " +
-                "who has decided to wait for someone else to go first " +
-                "and is entirely comfortable with that decision. " +
-                "'Wyvern,' he says, without looking at you.";
+                "that only comes from decades of poor decisions at altitude. ";
 
         // ── FIND ANOTHER WAY AROUND ───────────────────────────────────────────
         ChoiceReward rewardAroundSuccess = new ChoiceReward(
@@ -2243,9 +2175,7 @@ public class EncounterGenerator {
                         "and removes three stones to reveal a hollow. " +
                         "Inside: a small cache, his own, left last season. " +
                         "'I always leave something on the way out,' he says. " +
-                        "'In case I need something on the way back. " +
-                        "I don't think I'll be coming back this way.' " +
-                        "He gives you the cache without further explanation.",
+                        "'In case I need something on the way back. ",
                 35, 15, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 10);
 
@@ -2294,15 +2224,7 @@ public class EncounterGenerator {
                 "The village is not gone — this is the first surprise. " +
                 "Three buildings burned, one completely, " +
                 "but the rest stand intact with the slightly stunned quality " +
-                "of things that expected to be ash and aren't. " +
-                "The second surprise is the size of the impact marks in the snow " +
-                "on the southern approach — " +
-                "eight of them, arranged in a pattern you have seen before " +
-                "in a clearing in a forest, in the impressions left by something " +
-                "with eight legs the size of wagon wheels, " +
-                "except these are not eight-legged impressions. " +
-                "These are four. " +
-                "Each one is roughly the size of a cart. ";
+                "of things that expected to be ash and aren't. ";
 
         // ── TALK TO THE VILLAGERS ─────────────────────────────────────────────
         ChoiceReward rewardTalkElder = new ChoiceReward(
@@ -2321,10 +2243,7 @@ public class EncounterGenerator {
                         "It landed once, briefly, in the southern field. " +
                         "It looked at something on the ground — she could not see what from where she stood — " +
                         "and then it left, northeast, following the high ridge. " +
-                        "She sends her grandson to fetch what they found in the field after it left. " +
-                        "He comes back with a leather satchel, scorched on one side, " +
-                        "that belonged to a merchant who passed through four days ago " +
-                        "heading northeast on the ridge road. ",
+                        "She sends her grandson to fetch what they found in the field after it left. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 14);
 
 
@@ -2353,11 +2272,7 @@ public class EncounterGenerator {
                         "stamped with a mark you do not recognise " +
                         "on one side and worn completely smooth on the other " +
                         "from what must have been decades of handling. " +
-                        "It is warm in a way the frozen ground cannot account for. " +
-                        "The dragon landed specifically here, specifically on this, " +
-                        "and then specifically left it. " +
-                        "You are beginning to develop a sense that specifically " +
-                        "is the correct word for most of what this creature does.",
+                        "It is warm in a way the frozen ground cannot account for. ",
                 25, 15, List.of(itemGenerator.generateItem()), null, state, 12);
 
 
@@ -2385,14 +2300,7 @@ public class EncounterGenerator {
                         "Bronze-coloured, he says — not the deep bronze of old metal " +
                         "but the bright bronze of something that has been in cold air " +
                         "at high altitude for a very long time and is coloured by it. " +
-                        "The eyes, he says, were the part he keeps returning to. " +
-                        "Not feral. Not hunting. " +
-                        "Considering. " +
-                        "It looked at the field, at the satchel specifically, " +
-                        "and then it looked at him, and then it left " +
-                        "and he has been trying to decide what the look meant ever since. " +
-                        "'It knew I was there,' he says. " +
-                        "'It just didn't care. ",
+                        "The eyes, he says, were the part he keeps returning to. ",
                 35, 20, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
 
@@ -2475,14 +2383,7 @@ public class EncounterGenerator {
                         "and however many years of records that preceded him, " +
                         "all of them on the same subject: " +
                         "the dragon that has been flying this ridge for as long as anyone who left a record " +
-                        "has been leaving records. " +
-                        "His name — the dragon's name, Davin says this with the slight self-consciousness " +
-                        "of a man who is aware how it sounds — is Varath. " +
-                        "He is not a wild creature. He is not a territorial predator. " +
-                        "He is, as best as eleven years of careful observation can establish, " +
-                        "a custodian. " +
-                        "Of what, Davin says, he has spent eleven years trying to determine, " +
-                        "and the most honest answer he can give is: everything above the snowline. ",
+                        "has been leaving records. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
 
 
@@ -2514,12 +2415,7 @@ public class EncounterGenerator {
                         "a section titled Varath's Purpose, " +
                         "which is written with the confidence of someone who has spent " +
                         "considerably longer than eleven years on the question " +
-                        "and arrived at an answer they found alarming enough to record carefully. " +
-                        "The section is three pages. " +
-                        "You read all three. " +
-                        "When you finish, Davin is watching you from the door " +
-                        "with the expression of a man who read the same three pages eleven years ago " +
-                        "and has been living with them since. ",
+                        "and arrived at an answer they found alarming enough to record carefully. ",
                 35, 15, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
 
@@ -2545,13 +2441,7 @@ public class EncounterGenerator {
                         "He is bronze in the mountain light and considerably larger " +
                         "than the impact marks in the snow prepared you for. " +
                         "He watches you for a long time. " +
-                        "You watch him back. " +
-                        "After perhaps ten minutes he turns his head northeast " +
-                        "and then back to you, " +
-                        "once, deliberately, " +
-                        "and then lifts from the prominence and is gone " +
-                        "over the ridgeline before you have finished processing " +
-                        "what the gesture looked like. ",
+                        "You watch him back. " ,
                 20, 10, null, null, state, 14);
 
         ChoiceReward rewardVarathNotSeen = new ChoiceReward(
@@ -2566,11 +2456,7 @@ public class EncounterGenerator {
                         "makes a single absence feel like a very loud sound. " +
                         "'He's not gone,' Davin says. " +
                         "'He doesn't leave. This is his range — all of it, " +
-                        "every peak you can see from here, his. " +
-                        "If he's not visible he's below the ridgeline ' " +
-                        "He pauses. " +
-                        "'He's never below the ridgeline during the day. " +
-                        "Something is happening.'",
+                        "every peak you can see from here, his. ",
                 15, 10, null, null, state, 10);
 
         Map<Choice, Integer> varathOutcomes = new LinkedHashMap<>();
@@ -2629,12 +2515,7 @@ public class EncounterGenerator {
                         "which is a technical term she does not fully explain " +
                         "but which you understand to mean a place where something " +
                         "on the other side is pressing against the boundary " +
-                        "between that side and this one. " +
-                        "The boundary is thinning. " +
-                        "Not broken — not yet — but thinning, " +
-                        "which she says with the equanimity of someone " +
-                        "who has decided that professional detachment " +
-                        "is the only available response to this information. ",
+                        "between that side and this one. ",
                 30, 20, List.of(itemGenerator.generateItem()), null, state, 18);
 
 
@@ -2661,11 +2542,7 @@ public class EncounterGenerator {
                         "Between the columns the movement is worse up close — " +
                         "not threatening, not directed, " +
                         "but present in the way that pressure is present, " +
-                        "the way a room feels full before you count the people in it. " +
-                        "On the nearest column, at eye level, " +
-                        "scratched into the not-stone with something sharp " +
-                        "and considerable conviction, is a date. " +
-                        "Two hundred and seven years ago. ",
+                        "the way a room feels full before you count the people in it. ",
                 25, 15, null, null, state, 14);
 
         ChoiceReward rewardExaminePulls = new ChoiceReward(
@@ -2680,17 +2557,7 @@ public class EncounterGenerator {
                         "You cannot see eyes but you understand that you are being looked at " +
                         "from a direction that does not correspond to any of the cardinal points " +
                         "you have navigational confidence in. " +
-                        "You step back. " +
-                        "The movement follows your step, tracking, " +
-                        "and then — after a moment that stretches — " +
-                        "loses interest, or decides against, " +
-                        "or makes a choice you cannot interpret, " +
-                        "and returns to its previous undirected state. " +
-                        "Essie, from the bank behind you, says: " +
-                        "'Don't do that again.' " +
-                        "'What happened?' you ask. " +
-                        "'It looked at you,' she says. " +
-                        "'They don't usually look.'",
+                        "You step back. ",
                 20, 10, null, null, state, 12);
 
         Map<Choice, Integer> examineOutcomes = new LinkedHashMap<>();
@@ -2718,14 +2585,7 @@ public class EncounterGenerator {
                         "He is very large at low altitude. " +
                         "The three scholars have stopped moving entirely " +
                         "with the practiced stillness of people who have been in this situation before " +
-                        "and have learned that stillness is the correct response. " +
-                        "You stay still. " +
-                        "Varath completes one more circle and then does something " +
-                        "that none of Davin's records document: " +
-                        "he lands. " +
-                        "Not on the canyon floor — on the ridgeline opposite, " +
-                        "at the canyon's edge, close enough that the wind off his wings " +
-                        "arrives at you two seconds after he folds them. ",
+                        "and have learned that stillness is the correct response. ",
                 30, 20, null,
                 Map.of(itemGenerator.generatePotionItem(), 1, itemGenerator.generateNullItem(), 1), state, 20);
 
@@ -2746,10 +2606,7 @@ public class EncounterGenerator {
                         "in a creature that has been flying this ridge " +
                         "for longer than your civilisation has been writing things down. " +
                         "Then he is over the far ridgeline and gone. " +
-                        "Essie has written two pages. " +
-                        "'He's moving faster than usual,' she says. " +
-                        "'He's covering more ground per hour than any recorded observation. " +
-                        "Something is making him hurry.'",
+                        "Essie has written two pages. ",
                 20, 10, null, null, state, 14);
 
         Map<Choice, Integer> watchOutcomes = new LinkedHashMap<>();
@@ -2786,11 +2643,7 @@ public class EncounterGenerator {
                 "but worse here — concentrated, " +
                 "the air thick with it the way air gets thick before a storm " +
                 "except the pressure is coming from the wrong direction. " +
-                "The seam here is not in water. " +
-                "It is in the altar stone, " +
-                "a crack running its full length that pulses " +
-                "with something that is almost light " +
-                "the way something almost dead is almost alive. ";
+                "The seam here is not in water. ";
 
         // ── HIT THEM FAST ─────────────────────────────────────────────────────
         ChoiceReward rewardHitFast = new ChoiceReward(
@@ -2810,9 +2663,7 @@ public class EncounterGenerator {
                         "Almost without landing. " +
                         "He drops low enough that you could have touched him " +
                         "if you'd had a ladder " +
-                        "and something falls from his foreleg into the snow beside you. " +
-                        "A scale, bronze, the size of your palm, " +
-                        "warm even in the mountain air. ",
+                        "and something falls from his foreleg into the snow beside you.",
                 55, 35, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generatePotionItem(), 2, itemGenerator.generateNullItem(), 1), state, 22);
 
@@ -2846,13 +2697,7 @@ public class EncounterGenerator {
                         "because in the three minutes of watching " +
                         "the altar crack widened four more times " +
                         "and whatever is on the other side of it " +
-                        "is considerably more present in the room by the time you engage. " +
-                        "The fight is harder than the fast approach would have been " +
-                        "but you are standing at the end of it " +
-                        "and the crack has stopped moving " +
-                        "and that is the correct outcome. " +
-                        "Essie finds you in the ruins afterward. " +
-                        "She looks at the altar and writes three pages without speaking.",
+                        "is considerably more present in the room by the time you engage. ",
                 40, 25, List.of(itemGenerator.generatePotionItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 18);
 
@@ -2908,12 +2753,7 @@ public class EncounterGenerator {
                         "The crack in the altar, visible through a gap in the rubble, " +
                         "has closed. Fully closed. " +
                         "You don't know exactly what happened in there. " +
-                        "You make a professional decision not to find out. " +
-                        "Essie, when she arrives, spends forty minutes " +
-                        "trying to get you to go in through the gap. " +
-                        "You decline. " +
-                        "She writes six pages about the outside of the rubble instead, " +
-                        "with the focused energy of someone redirecting frustration.",
+                        "You make a professional decision not to find out. ",
                 45, 30, null,
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generateNullItem(), 1), state, 16);
 
@@ -3004,13 +2844,7 @@ public class EncounterGenerator {
                         "Behind you Varath works at the door with his whole self, " +
                         "not just his body — something that has no name for what it is doing " +
                         "but that makes the caldera rock hum at a frequency " +
-                        "you feel in your back teeth and your oldest memories. " +
-                        "The shapes are not solid in the way the things you have fought before are solid " +
-                        "but the ring makes the difference — " +
-                        "where you touch them with the hand that carries it " +
-                        "they fray at the edges and lose coherence " +
-                        "and what was almost a wyvern or almost a skeleton warrior " +
-                        "becomes almost nothing. ",
+                        "you feel in your back teeth and your oldest memories. ",
                 100, 80, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 2, itemGenerator.generatePotionItem(), 3), state, 50);
 
@@ -3052,11 +2886,7 @@ public class EncounterGenerator {
                         "On this side of the door it does not merely help — " +
                         "it insists, it clarifies, it makes the not-solid solid enough " +
                         "for the purposes of hitting it. " +
-                        "You push them back. " +
-                        "All of them, whatever they are, " +
-                        "back from the boundary far enough " +
-                        "that when Varath closes the door from his side " +
-                        "there is nothing close enough to stop it closing. ",
+                        "You push them back. ",
                 80, 60, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 2), state, 45);
 
@@ -3097,13 +2927,7 @@ public class EncounterGenerator {
                         "The door pulses again. " +
                         "'But I have been here two hundred and twelve years,' he says, " +
                         "'and I know this boundary better than the ring does. " +
-                        "Perhaps that is sufficient.' " +
-                        "He takes it. Not with his foot — " +
-                        "he lowers his head and you place it between two scales " +
-                        "just behind his eye where it sits and then " +
-                        "where it does not sit because it is simply part of him, " +
-                        "absorbed, integrated, accepted by something that has been " +
-                        "waiting long enough to have opinions about what it needs. ",
+                        "Perhaps that is sufficient.'",
                 90, 70, List.of(itemGenerator.generateItem()),
                 Map.of(itemGenerator.generateItem(), 1, itemGenerator.generatePotionItem(), 3), state, 48);
 
