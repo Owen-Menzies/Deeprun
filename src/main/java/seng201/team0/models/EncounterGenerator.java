@@ -2279,7 +2279,7 @@ public class EncounterGenerator {
         subchoices.add(waitItOut);
 
         Choice root = new Choice("The Frozen Pass", 2, subchoices, encounterDescription, state);
-        return new Encounter(Biome.MOUNTAINS, 3, "", root);
+        return new Encounter(Biome.MOUNTAINS, 9, "", root);
     }
 
     public Encounter TheScorchedVillage() {
@@ -3136,7 +3136,7 @@ public class EncounterGenerator {
         subchoices.add(giveVarathRing);
 
         Choice root = new Choice("Varath the Ancient", 3, subchoices, encounterDescription, state);
-        return new Encounter(Biome.MOUNTAINS, 25, "", root);
+        return new Encounter(Biome.MOUNTAINS, 35, "", root);
     }
 
     public Encounter TheBoneColossus() {

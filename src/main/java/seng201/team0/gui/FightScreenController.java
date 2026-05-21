@@ -171,7 +171,7 @@ public class FightScreenController extends ScreenController{
                             " (" + creature.getCurrentHealth() + "/" + creature.getMaxHealth() + ")---\n";
                 } else {
                     generateTurnOrderString = generateTurnOrderString + creature.getName() +
-                            " (" + creature.getCurrentHealth() + "/"  + creature.getCurrentHealth() + ")\n";
+                            " (" + creature.getCurrentHealth() + "/"  + creature.getMaxHealth() + ")\n";
                 }
             }
         }
