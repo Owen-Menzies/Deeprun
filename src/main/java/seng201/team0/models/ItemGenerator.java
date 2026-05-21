@@ -11,7 +11,7 @@ public class ItemGenerator {
     private static final int DAMAGERANGE = 10;
     private static final int PERCEPTIONRANGE = 10;
     private static final int TAUNTRANGE = 10;
-    private static final int COSTRANGE = 100;
+    private static final int COSTRANGE = 150;
     private static final int COMMONCHANCE = 50;
     private static final int UNCOMMONCHANCE = 70;
     private static final int RARECHANCE = 95;
@@ -101,15 +101,14 @@ public class ItemGenerator {
      * @return an int for the Item's cost
      */
     public int generateCost(ItemRarity rarity) {
-        int cost = rand.nextInt(5,COSTRANGE);
-        switch (rarity) {
-            case COMMON: break;
-            case UNCOMMON: cost = rand.nextInt(COSTRANGE/4, COSTRANGE); break;
-            case RARE: cost = rand.nextInt(COSTRANGE/3,COSTRANGE); break;
-            case LEGENDARY: cost = rand.nextInt(COSTRANGE/2, (int) (COSTRANGE*1.5)); break;
-        }
-        return cost;
+        return switch (rarity) {
+            case COMMON ->  (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE/3)+1;
+            case UNCOMMON -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE/2)+1;
+            case RARE -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE*2/3)+1;
+            case LEGENDARY -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE)+1;
+        };
     }
+
 
     /**
      * Generates a random maxHealth stat based on rarity.
@@ -259,6 +258,7 @@ public class ItemGenerator {
             }
             case 1 -> {
                 maxHealth = MAXHEALTHPOTION;
+                currentHealth = MAXHEALTHPOTION;
                 yield "Potion of Max Health";
             }
             case 2 -> {
