@@ -59,7 +59,7 @@ public class SetupContinuedScreenController extends ScreenController {
      */
     @FXML
     public void initialize() {
-        for (int i = 0; i < 7; i ++) {
+        for (int i = 0; i < 6; i ++) {
             adventurerOptions.add(new Adventurer(getState().getRand()));
         }
         adventurerButton1.setText(adventurerOptions.get(0).getName());
@@ -123,27 +123,27 @@ public class SetupContinuedScreenController extends ScreenController {
      */
     @FXML
     public void onHover1() {
-        changeStatsLabels(adventurerOptions.get(1));
+        changeStatsLabels(adventurerOptions.get(0));
     }
     @FXML
     public void onHover2() {
-        changeStatsLabels(adventurerOptions.get(2));
+        changeStatsLabels(adventurerOptions.get(1));
     }
     @FXML
     public void onHover3() {
-        changeStatsLabels(adventurerOptions.get(3));
+        changeStatsLabels(adventurerOptions.get(2));
     }
     @FXML
     public void onHover4() {
-        changeStatsLabels(adventurerOptions.get(4));
+        changeStatsLabels(adventurerOptions.get(3));
     }
     @FXML
     public void onHover5() {
-        changeStatsLabels(adventurerOptions.get(5));
+        changeStatsLabels(adventurerOptions.get(4));
     }
     @FXML
     public void onHover6() {
-        changeStatsLabels(adventurerOptions.get(6));
+        changeStatsLabels(adventurerOptions.get(5));
     }
 
     /**
