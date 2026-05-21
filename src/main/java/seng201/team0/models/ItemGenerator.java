@@ -101,12 +101,12 @@ public class ItemGenerator {
      * @return an int for the Item's cost
      */
     public int generateCost(ItemRarity rarity) {
-        int cost = rand.nextInt(1,COSTRANGE);
+        int cost = rand.nextInt(5,COSTRANGE);
         switch (rarity) {
             case COMMON: break;
             case UNCOMMON: cost = rand.nextInt(COSTRANGE/4, COSTRANGE); break;
             case RARE: cost = rand.nextInt(COSTRANGE/3,COSTRANGE); break;
-            case LEGENDARY: cost = rand.nextInt(COSTRANGE/2, COSTRANGE); break;
+            case LEGENDARY: cost = rand.nextInt(COSTRANGE/2, (int) (COSTRANGE*1.5)); break;
         }
         return cost;
     }
@@ -122,7 +122,7 @@ public class ItemGenerator {
             case COMMON: break;
             case UNCOMMON: maxHealth = rand.nextInt(MAXHEALTHRANGE/4, (int) (MAXHEALTHRANGE*1.25)); break;
             case RARE: maxHealth = rand.nextInt(MAXHEALTHRANGE/3, (int) (MAXHEALTHRANGE*1.40)); break;
-            case LEGENDARY: maxHealth = rand.nextInt(MAXHEALTHRANGE/2, (int) (MAXHEALTHRANGE*1.55)); break;
+            case LEGENDARY: maxHealth = rand.nextInt(MAXHEALTHRANGE, (int) (MAXHEALTHRANGE*1.55)); break;
         }
         return maxHealth;
     }
@@ -138,7 +138,7 @@ public class ItemGenerator {
             case COMMON: break;
             case UNCOMMON: damage = rand.nextInt(DAMAGERANGE/4, (int) (DAMAGERANGE*1.25)); break;
             case RARE: damage = rand.nextInt(DAMAGERANGE/3, (int) (DAMAGERANGE*1.40)); break;
-            case LEGENDARY: damage = rand.nextInt(DAMAGERANGE/2, (int) (DAMAGERANGE*1.55)); break;
+            case LEGENDARY: damage = rand.nextInt(DAMAGERANGE, (int) (DAMAGERANGE*1.55)); break;
         }
         return damage;
     }
@@ -153,6 +153,12 @@ public class ItemGenerator {
             return DamageType.SINGLE;
         }
         int num = rand.nextInt(100);
+        switch (rarity) {
+            case COMMON: break;
+            case UNCOMMON: num = num + 10; break;
+            case RARE: num = num + 20; break;
+            case LEGENDARY: num = num + 40; break;
+        }
         if (num >= SPLASHALLTHRESHOLD) {
             return DamageType.SPLASH_ALL;
         } else if (num >= SPLASH5THRESHOLD) {
