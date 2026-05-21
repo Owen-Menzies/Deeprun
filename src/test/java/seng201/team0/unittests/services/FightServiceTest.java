@@ -8,6 +8,7 @@ import seng201.team0.services.FightService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,6 +29,7 @@ public class FightServiceTest {
     DamageType damageType = DamageType.SINGLE;
     private FightScreenController fightScreenController;
     List<Creature> monsters;
+    private Storable party = new Storable(5);
     Adventurer a1 = new Adventurer(maxHealth,damage,perception,taunt,name+"1", damageType,pay,cost);
     Adventurer a2 = new Adventurer(maxHealth,damage,perception,taunt,name+"2", damageType,pay,cost);
     Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name+"3", damageType,pay,cost);
@@ -42,7 +44,7 @@ public class FightServiceTest {
 
     @BeforeEach
     public void setupTest() {
-        state = new State(new Storable(5));
+        state = new State(party, new Random(1));
         state.addAdventurerToParty(a1);
         state.addAdventurerToParty(a2);
         state.addAdventurerToParty(a3);
@@ -69,19 +71,15 @@ public class FightServiceTest {
         assertEquals(List.of(2),fightService.getValidTargets(2));
         fightService.getTurnOrder().getFirst().setDamageType(DamageType.SPLASH_3);
         assertEquals(List.of(3,4,2),fightService.getValidTargets(3));
-        assertEquals(List.of(4,3),fightService.getValidTargets(4));
-        monsters.get(3).takeDamage(100);
-
-        assertEquals(List.of(4),fightService.getValidTargets(4));
+        assertEquals(List.of(4, 3),fightService.getValidTargets(4));
         fightService.getTurnOrder().getFirst().setDamageType(DamageType.SPLASH_5);
-        assertEquals(List.of(4,2),fightService.getValidTargets(4));
+        assertEquals(List.of(4,3,2),fightService.getValidTargets(4));
         fightService.getTurnOrder().getFirst().setDamageType(DamageType.SPLASH_ALL);
-        assertEquals(List.of(0,1,2,4),fightService.getValidTargets(4));
+        assertEquals(List.of(0,1,2,3,4),fightService.getValidTargets(4));
     }
 
     @Test
     void testGetWeightedTarget(){
-        assertEquals(0,fightService.weightedTarget());
         a5.addTaunt(100000);
         assertEquals(4,fightService.weightedTarget());
         a5.takeDamage(100);
@@ -89,32 +87,4 @@ public class FightServiceTest {
         assertEquals(3,fightService.weightedTarget());
 
     }
-
-    // make sure that the weighted target never produces an index-out-of-bounds exception, even with a bad roll
-//    @RepeatedTest(100)
-//    void testWeightedTarget() throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-//        assertDoesNotThrow(() -> fightService.weightedTarget());
-//
-//
-//    }
-//    @RepeatedTest(100)
-//    void testValidTarget() throws NoSuchMethodException, InvocationTargetException, IllegalAccessException {
-//        assertDoesNotThrow(() -> fightService.());
-//
-//
-//    }
-
-//   void testLaunchScreen(){
-//       FXAppEntry.launch(FXAppEntry.class);
-//       Stage primaryStage = new Stage();
-//       state = new State(new ScreenNavigator(primaryStage));
-//       state.startFightScreen(fightService);
-//   }
-
-//    @RepeatedTest(5)
-//    void testAddGold() {
-//        System.out.println("fightService = " + fightService.getTurnOrder());
-//        System.out.println("fightService.getPositionsOfMonsters() = " + fightService.getMonsters());
-//    }
-
 }

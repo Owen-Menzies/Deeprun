@@ -1,8 +1,6 @@
 package seng201.team0.models;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 /**
  * A model for handling all the information held inside the guild, like storage items, reserve adventurers, shop items,

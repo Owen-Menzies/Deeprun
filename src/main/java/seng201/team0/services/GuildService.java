@@ -106,7 +106,7 @@ public class GuildService {
             // No Items have been selected, return false
             return new GuildActionResult(false, "Select items to swap", null);
         } else if (selectedTopIndex != 6 && selectedBottomIndex != 6) {
-            // A inventory and storage Item has been selected, swap them and return true
+            // An inventory and storage Item has been selected, swap them and return true
             Item temp = guild.swapItem(selectedTopIndex+((storagePage-1)*5), state.getInventoryItem(selectedBottomIndex));
             state.getInventory().addObject(temp, selectedBottomIndex);
             return new GuildActionResult(true, "", null);
@@ -317,14 +317,12 @@ public class GuildService {
             if (selectedTopIndex == 6) {
                 // Remove inventory Item, add 5 gold, return true
                 state.getInventory().removeObject(selectedBottomIndex);
-                state.gainGold(5);
-                return new GuildActionResult(true, "", null);
             } else {
                 // Remove storage Item, add 5 gold, return true
                 guild.getStorageItems().remove(selectedTopIndex+((storagePage-1)*5));
-                state.gainGold(5);
-                return new GuildActionResult(true, "", null);
             }
+            state.gainGold(5);
+            return new GuildActionResult(true, "", null);
         }
     }
 

@@ -46,7 +46,7 @@ public class FightService {
         this.monsters = choiceFight.getMonsters();
         this.numMonsters = monsters.size();
         // shuffle the order of monsters for more unique fights
-        Collections.shuffle(monsters);
+        Collections.shuffle(monsters,rand);
         int count = 0;
         // add all the monsters to the monster list, and make their names unique
         for (Creature creature : monsters){
@@ -113,7 +113,8 @@ public class FightService {
 
     }
     // get the monster damage affected by the difficulty
-    public int weightedMonsterAttackDamage(Creature creature){
+    public int weightedMonsterAttackDamage(){
+        Creature creature = turnOrder.get(turnOrderPosition);
         double maxRoll = (double) creature.getDamage() /3;
         maxRoll *= (int) state.getDifficulty().multiplier;
         return rand.nextInt((int) (maxRoll+1)) + creature.getDamage();
@@ -186,7 +187,7 @@ public class FightService {
                 for(Integer i : targetList){
                     fightScreenController.styleCreature(turnOrder.indexOf(adventurers.get(i)),"-fx-background-color: #fc9749");
 
-                    int damage = weightedMonsterAttackDamage(creature);
+                    int damage = weightedMonsterAttackDamage();
                     // apply the damage and check if the target died
                     boolean dead =  adventurers.get(i).takeDamage(damage);
                     if(dead){

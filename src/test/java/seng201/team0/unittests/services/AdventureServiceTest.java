@@ -23,7 +23,7 @@ public class AdventureServiceTest {
     @Test
 
     void TestGenerateNextEncounter(){
-        assertEquals("Silk on the Road",adventureService.generateNextEncounter().getTitle());
+        assertEquals(Choice.class,adventureService.generateNextEncounter().getClass());
     }
     @Test
     void TestPoints(){

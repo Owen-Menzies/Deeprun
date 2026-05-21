@@ -91,7 +91,7 @@ public class GuildServiceTest {
     // Tests that purchased adventurer goes to party when there is space
     @Test
     void purchaseInMarketEnoughGoldAdventurers() {
-        state.gainGold(100);
+        state.gainGold(1000);
         Adventurer selected = guild.getAvailableAdventurer(3);
         GuildActionResult result = guildService.purchaseInMarket(3,6);
         assertTrue(result.success());
@@ -101,7 +101,7 @@ public class GuildServiceTest {
     // Tests that purchased adventurer goes to reserves when party is full
     @Test
     void purchaseInMarketEnoughGoldAdventurersFullParty() {
-        state.gainGold(100);
+        state.gainGold(1000);
         fillParty(5);
         Adventurer selected = guild.getAvailableAdventurer(0);
         GuildActionResult result = guildService.purchaseInMarket(0,6);
@@ -112,7 +112,7 @@ public class GuildServiceTest {
     // Tests that purchase of adventurer doesn't go through when both party and reserves are full
     @Test
     void purchaseInMarketEnoughGoldAdventurersFullPartyAndReserve() {
-        state.gainGold(100);
+        state.gainGold(1000);
         fillParty(5);
         fillReserves(5);
         GuildActionResult result = guildService.purchaseInMarket(0,6);
@@ -122,7 +122,7 @@ public class GuildServiceTest {
     // Tests that purchased item goes to inventory when there is space
     @Test
     void purchaseInMarketEnoughGoldItem() {
-        state.gainGold(100);
+        state.gainGold(1000);
         Item selected = guild.getShopItem(3);
         GuildActionResult result = guildService.purchaseInMarket(6,3);
         assertTrue(result.success());
@@ -132,7 +132,7 @@ public class GuildServiceTest {
     // Tests that purchased item goes to storage when inventory is full
     @Test
     void purchaseInMarketEnoughGoldItemStorage() {
-        state.gainGold(100);
+        state.gainGold(1000);
         fillInventory(5);
         Item selected = guild.getShopItem(3);
         GuildActionResult result = guildService.purchaseInMarket(6,3);
@@ -297,7 +297,7 @@ public class GuildServiceTest {
         Item weapon = generator.generateWeaponItem();
         adventurer.setWeapon(weapon);
         GuildActionResult result = guildService.retireAdventurer(0,6);
-        assertTrue(guild.getReserveSize() == 0);
+        assertTrue(state.getPartySize() == 1);
         assertTrue(result.success() && state.getInventoryItem(0) == weapon);
     }
 
@@ -672,6 +672,7 @@ public class GuildServiceTest {
     // adventurers around
     @Test
     void canPayAdventurersFailure() {
+        fillParty(1);
         guild.addToReserves(new Adventurer(1,1,1,1,"TEST1", DamageType.SINGLE,1,1));
         state.setGold(state.getAdventurer(0).getPay() - 1);
         GuildActionResult result = guildService.canPayAdventurers();

@@ -102,9 +102,9 @@ public class ItemGenerator {
      */
     public int generateCost(ItemRarity rarity) {
         return switch (rarity) {
-            case COMMON ->  (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE/3)+1;
-            case UNCOMMON -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE/2)+1;
-            case RARE -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE*2/3)+1;
+            case COMMON ->  (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) COSTRANGE /3)+1;
+            case UNCOMMON -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) COSTRANGE /2)+1;
+            case RARE -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) (COSTRANGE * 2) /3)+1;
             case LEGENDARY -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE)+1;
         };
     }

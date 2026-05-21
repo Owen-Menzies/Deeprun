@@ -16,7 +16,7 @@ public class State {
     private int expeditionNumber;
     private int maxExpeditions;
     private int points;
-    private Random rand = new Random(1);
+    private Random rand = new Random();
     private Storable party;
     private Guild guild;
     private Difficulty difficulty;
@@ -37,20 +37,15 @@ public class State {
         guild = new Guild(this);
         inventory = new Storable(MAX_INVENTORY_SIZE);
         guild.initializeMarket();
-        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
-        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
-        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
-        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
-        inventory.addObject(new Item(10,10,0,100,1,1,ItemType.WEAPON,DamageType.SPLASH_5,ItemRarity.LEGENDARY,"Biggus Blaster"));
-
     }
 
     /**
      * Alternate ways of instantiating state for testing so that you can create a State without launching the screen.
      */
-    public State(Storable party){
+    public State(Storable party, Random rand){
         this.party = party;
     }
+    public State(Storable party) {this.party = party;}
     public State() {
         party = new Storable(MAX_PARTY_SIZE);
         guild = new Guild(this);
