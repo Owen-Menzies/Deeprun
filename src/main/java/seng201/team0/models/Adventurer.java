@@ -9,12 +9,11 @@ public class Adventurer extends Creature implements Object {
 
 
 
-    private static final int MAXHEALTHRANGE =8;
-    private static final int DAMAGERANGE = 8;
-    private static final int PERCEPTIONRANGE = 8;
-    private static final int TAUNTRANGE = 8;
-    private static final int PAYRANGE = 8;
-    private static final int HIRINGCOSTRANGE = 50;
+    private static final int MAX_HEALTH_RANGE =8;
+    private static final int DAMAGE_RANGE = 8;
+    private static final int PERCEPTION_RANGE = 8;
+    private static final int TAUNT_RANGE = 8;
+    private static final int PAY_RANGE = 8;
 
     private Item enchantment;
     private Item armour;
@@ -47,11 +46,11 @@ public class Adventurer extends Creature implements Object {
      * @param rand random number generator
      */
     public Adventurer(Random rand) {
-        int damage = (int) Math.abs(rand.nextGaussian()*DAMAGERANGE/4+DAMAGERANGE)+1;
-        int perception = (int) Math.abs(rand.nextGaussian()*PERCEPTIONRANGE/4+PERCEPTIONRANGE)+1;
-        int taunt = (int) Math.abs(rand.nextGaussian()*TAUNTRANGE/4+TAUNTRANGE)+1;
-        int maxHealth = (int) Math.abs(rand.nextGaussian()*MAXHEALTHRANGE/4+MAXHEALTHRANGE)+1;
-        int pay = (int) Math.abs(rand.nextGaussian()*PAYRANGE/4+PAYRANGE)+1;
+        int damage = (int) Math.abs(rand.nextGaussian()*DAMAGE_RANGE/4+DAMAGE_RANGE)+1;
+        int perception = (int) Math.abs(rand.nextGaussian()*PERCEPTION_RANGE/4+PERCEPTION_RANGE)+1;
+        int taunt = (int) Math.abs(rand.nextGaussian()*TAUNT_RANGE/4+TAUNT_RANGE)+1;
+        int maxHealth = (int) Math.abs(rand.nextGaussian()*MAX_HEALTH_RANGE/4+MAX_HEALTH_RANGE)+1;
+        int pay = (int) Math.abs(rand.nextGaussian()*PAY_RANGE/4+PAY_RANGE)+1;
         int cost = (int) (Math.pow(4 * damage + 2 * perception +  2 * taunt + 4 * maxHealth - pay,2))/133;
         this.taunt = taunt;
         this.pay = pay;

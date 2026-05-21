@@ -7,21 +7,21 @@ import java.util.Random;
  * A class for generating random Item objects.
  */
 public class ItemGenerator {
-    private static final int MAXHEALTHRANGE = 10;
-    private static final int DAMAGERANGE = 10;
-    private static final int PERCEPTIONRANGE = 10;
-    private static final int TAUNTRANGE = 10;
-    private static final int COSTRANGE = 150;
-    private static final int COMMONCHANCE = 50;
-    private static final int UNCOMMONCHANCE = 70;
-    private static final int RARECHANCE = 95;
-    private static final int LEGENDARYCHANCE = 100;
-    private static final int HEALINGPOTION = 5;
-    private static final int MAXHEALTHPOTION = 2;
-    private static final int DAMAGEPOTION = 1;
-    private static final int SPLASH3THRESHOLD = 75;
-    private static final int SPLASH5THRESHOLD = 85;
-    private static final int SPLASHALLTHRESHOLD = 95;
+    private static final int MAX_HEALTH_RANGE = 10;
+    private static final int DAMAGE_RANGE = 10;
+    private static final int PERCEPTION_RANGE = 10;
+    private static final int TAUNT_RANGE = 10;
+    private static final int COST_RANGE = 150;
+    private static final int COMMON_CHANCE = 50;
+    private static final int UNCOMMON_CHANCE = 70;
+    private static final int RARE_CHANCE = 95;
+    private static final int LEGENDARY_CHANCE = 100;
+    private static final int HEALING_POTION = 5;
+    private static final int MAX_HEALTH_POTION = 2;
+    private static final int DAMAGE_POTION = 1;
+    private static final int SPLASH_3_THRESHOLD = 75;
+    private static final int SPLASH_5_THRESHOLD = 85;
+    private static final int SPLASH_ALL_THRESHOLD = 95;
     private final Random rand;
     private final List<String> itemSuffixes = List.of(
             "Accuracy","Ash","Balance","Blades","Blood","Bones","Cinders","Clarity","Dawn","Decay",
@@ -84,11 +84,11 @@ public class ItemGenerator {
      */
     public ItemRarity getRarity() {
         int num =  rand.nextInt(1, 100);
-        if (num < COMMONCHANCE) {
+        if (num < COMMON_CHANCE) {
             return ItemRarity.COMMON;
-        } else if (num < UNCOMMONCHANCE) {
+        } else if (num < UNCOMMON_CHANCE) {
             return ItemRarity.UNCOMMON;
-        } else if (num < RARECHANCE) {
+        } else if (num < RARE_CHANCE) {
             return ItemRarity.RARE;
         } else {
             return ItemRarity.LEGENDARY;
@@ -102,10 +102,10 @@ public class ItemGenerator {
      */
     public int generateCost(ItemRarity rarity) {
         return switch (rarity) {
-            case COMMON ->  (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) COSTRANGE /3)+1;
-            case UNCOMMON -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) COSTRANGE /2)+1;
-            case RARE -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+ (double) (COSTRANGE * 2) /3)+1;
-            case LEGENDARY -> (int) Math.abs(rand.nextGaussian()*COSTRANGE/5+COSTRANGE)+1;
+            case COMMON ->  (int) Math.abs(rand.nextGaussian()*COST_RANGE/5+ (double) COST_RANGE /3)+1;
+            case UNCOMMON -> (int) Math.abs(rand.nextGaussian()*COST_RANGE/5+ (double) COST_RANGE /2)+1;
+            case RARE -> (int) Math.abs(rand.nextGaussian()*COST_RANGE/5+ (double) (COST_RANGE * 2) /3)+1;
+            case LEGENDARY -> (int) Math.abs(rand.nextGaussian()*COST_RANGE/5+COST_RANGE)+1;
         };
     }
 
@@ -116,12 +116,12 @@ public class ItemGenerator {
      * @return an int for the Item's maxHealth stat
      */
     public int generateMaxHealth(ItemRarity rarity) {
-        int maxHealth = rand.nextInt(MAXHEALTHRANGE);
+        int maxHealth = rand.nextInt(MAX_HEALTH_RANGE);
         switch (rarity) {
             case COMMON: break;
-            case UNCOMMON: maxHealth = rand.nextInt(MAXHEALTHRANGE/4, (int) (MAXHEALTHRANGE*1.25)); break;
-            case RARE: maxHealth = rand.nextInt(MAXHEALTHRANGE/3, (int) (MAXHEALTHRANGE*1.40)); break;
-            case LEGENDARY: maxHealth = rand.nextInt(MAXHEALTHRANGE, (int) (MAXHEALTHRANGE*1.55)); break;
+            case UNCOMMON: maxHealth = rand.nextInt(MAX_HEALTH_RANGE/4, (int) (MAX_HEALTH_RANGE*1.25)); break;
+            case RARE: maxHealth = rand.nextInt(MAX_HEALTH_RANGE/3, (int) (MAX_HEALTH_RANGE*1.40)); break;
+            case LEGENDARY: maxHealth = rand.nextInt(MAX_HEALTH_RANGE, (int) (MAX_HEALTH_RANGE*1.55)); break;
         }
         return maxHealth;
     }
@@ -132,12 +132,12 @@ public class ItemGenerator {
      * @return an int for the Item's damage stat
      */
     public int generateDamage(ItemRarity rarity) {
-        int damage = rand.nextInt(DAMAGERANGE);
+        int damage = rand.nextInt(DAMAGE_RANGE);
         switch (rarity) {
             case COMMON: break;
-            case UNCOMMON: damage = rand.nextInt(DAMAGERANGE/4, (int) (DAMAGERANGE*1.25)); break;
-            case RARE: damage = rand.nextInt(DAMAGERANGE/3, (int) (DAMAGERANGE*1.40)); break;
-            case LEGENDARY: damage = rand.nextInt(DAMAGERANGE, (int) (DAMAGERANGE*1.55)); break;
+            case UNCOMMON: damage = rand.nextInt(DAMAGE_RANGE/4, (int) (DAMAGE_RANGE*1.25)); break;
+            case RARE: damage = rand.nextInt(DAMAGE_RANGE/3, (int) (DAMAGE_RANGE*1.40)); break;
+            case LEGENDARY: damage = rand.nextInt(DAMAGE_RANGE, (int) (DAMAGE_RANGE*1.55)); break;
         }
         return damage;
     }
@@ -158,11 +158,11 @@ public class ItemGenerator {
             case RARE: num = num + 20; break;
             case LEGENDARY: num = num + 40; break;
         }
-        if (num >= SPLASHALLTHRESHOLD) {
+        if (num >= SPLASH_ALL_THRESHOLD) {
             return DamageType.SPLASH_ALL;
-        } else if (num >= SPLASH5THRESHOLD) {
+        } else if (num >= SPLASH_5_THRESHOLD) {
             return DamageType.SPLASH_5;
-        } else if (num >= SPLASH3THRESHOLD) {
+        } else if (num >= SPLASH_3_THRESHOLD) {
             return DamageType.SPLASH_3;
         } else {
             return DamageType.SINGLE;
@@ -202,9 +202,9 @@ public class ItemGenerator {
     public Item generateArmourItem() {
         ItemRarity rarity = getRarity();
         int maxHealth = generateMaxHealth(rarity);
-        int damage = rand.nextInt(1,DAMAGERANGE/2);
-        int perception = rand.nextInt(1,PERCEPTIONRANGE);
-        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int damage = rand.nextInt(1,DAMAGE_RANGE/2);
+        int perception = rand.nextInt(1,PERCEPTION_RANGE);
+        int taunt = rand.nextInt(1,TAUNT_RANGE);
         int cost =  generateCost(rarity);
         String name = generateName(rarity, ItemType.ARMOUR);
         return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ARMOUR, null, rarity, name);
@@ -218,8 +218,8 @@ public class ItemGenerator {
         ItemRarity rarity = getRarity();
         int maxHealth = generateMaxHealth(rarity);
         int damage = generateDamage(rarity);
-        int perception = rand.nextInt(1,PERCEPTIONRANGE);
-        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int perception = rand.nextInt(1,PERCEPTION_RANGE);
+        int taunt = rand.nextInt(1,TAUNT_RANGE);
         int cost =  (int) (generateCost(rarity) * 1.5);
         String name = generateName(rarity, ItemType.ENCHANTMENT);
         return new Item(damage, maxHealth, 0, perception, taunt, cost, ItemType.ENCHANTMENT, null, rarity, name);
@@ -233,8 +233,8 @@ public class ItemGenerator {
         ItemRarity rarity = getRarity();
         int maxHealth = 0;
         int damage = generateDamage(rarity);
-        int perception = rand.nextInt(1,PERCEPTIONRANGE);
-        int taunt = rand.nextInt(1,TAUNTRANGE);
+        int perception = rand.nextInt(1,PERCEPTION_RANGE);
+        int taunt = rand.nextInt(1,TAUNT_RANGE);
         int cost =  generateCost(rarity);
         DamageType damageType = generateDamageType(rarity);
         String name = generateName(rarity, ItemType.WEAPON);
@@ -253,16 +253,16 @@ public class ItemGenerator {
         int cost = generateCost(ItemRarity.LEGENDARY)/2;
         String name = switch (potionType) {
             case 0 -> {
-                currentHealth = HEALINGPOTION;
+                currentHealth = HEALING_POTION;
                 yield "Potion of Healing";
             }
             case 1 -> {
-                maxHealth = MAXHEALTHPOTION;
-                currentHealth = MAXHEALTHPOTION;
+                maxHealth = MAX_HEALTH_POTION;
+                currentHealth = MAX_HEALTH_POTION;
                 yield "Potion of Max Health";
             }
             case 2 -> {
-                damage = DAMAGEPOTION;
+                damage = DAMAGE_POTION;
                 yield "Potion of Damage";
             }
             default -> "";

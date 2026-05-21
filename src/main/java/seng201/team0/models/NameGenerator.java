@@ -6,7 +6,7 @@ import java.util.Random;
  * A utility class used to generate names for Adventurers.
  */
 public class NameGenerator {
-    static final String[] ADVENTURERNAMES = {
+    static final String[] ADVENTURER_NAMES = {
             "Aelar", "Tharion", "Lyraen", "Kaelith", "Draeven",
             "Sylvara", "Morgran", "Elyndor", "Vaelis", "Zorath",
             "Nymeris", "Galdrin", "Faelwen", "Torvek", "Aeris",
@@ -37,15 +37,15 @@ public class NameGenerator {
      */
     public NameGenerator(Random rand) {
         this.rand = rand;
-        adventurerNameSize = ADVENTURERNAMES.length;
+        adventurerNameSize = ADVENTURER_NAMES.length;
     }
 
     /**
-     * Generates a name from ADVENTURERNAMES.
+     * Generates a name from ADVENTURER_NAMES.
      * @return a String of a name for an Adventurer
      */
     public String generateAdventurerName(){
         int index = rand.nextInt(adventurerNameSize);
-        return ADVENTURERNAMES[index];
+        return ADVENTURER_NAMES[index];
     }
 }
