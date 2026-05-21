@@ -480,10 +480,24 @@ public class RewardScreenController extends ScreenController {
                 break;
             case WEAPON:
                 infoLabel5.setText("Type: Weapon");
-                infoLabel6.setText("Damage Type: " + item.damageType());
+                infoLabel6.setText(getDamageType(item));
         }
     }
 
+    /**
+     * Returns a String of the damageType of a weapon for display in gui
+     * @param item the Item to be formatted
+     * @return A String describing the damageType of the item
+     */
+    public String getDamageType(Item item) {
+        String s = switch (item.damageType()) {
+            case SINGLE -> "Damage Type: Single";
+            case SPLASH_3 -> "Damage Type: Minor Splash";
+            case SPLASH_5 -> "Damage Type: Splash";
+            case SPLASH_ALL -> "Damage Type: Major Splash";
+        };
+        return s;
+    }
     /**
      * Displays information about the supplied adventurer on info labels.
      * @param adventurer the adventurer being displayed
