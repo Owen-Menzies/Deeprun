@@ -19,7 +19,7 @@
     <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
   </rowConstraints>
    <children>
-      <Label text="Select the biome of the adventure" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+      <Label text="Select the biome of the adventure" wrapText="true" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
       <Button fx:id="forestButton" mnemonicParsing="false" onAction="#onForestClicked" text="Forest" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1">
          <GridPane.margin>
             <Insets top="-100.0" />
