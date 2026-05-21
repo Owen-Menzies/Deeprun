@@ -45,7 +45,7 @@ class StorableTest {
 
     @Test
     void testGetParty() {
-        assertEquals(adventurers,party.getObjects());
+        assertEquals(adventurers,party.getAllObjects());
     }
     @Test
     void testGetPartyIndex(){
@@ -56,20 +56,20 @@ class StorableTest {
         Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
         adventurers.add(a3);
         party.addObject(a3);
-        assertEquals(adventurers,party.getObjects());
+        assertEquals(adventurers,party.getAllObjects());
     }
     @Test
     void testAddToPartyIndex(){
         Adventurer a3 = new Adventurer(maxHealth,damage,perception,taunt,name, damageType,pay,cost);
         adventurers.set(1,a3);
         party.addObject(a3,1);
-        assertEquals(adventurers,party.getObjects());
+        assertEquals(adventurers,party.getAllObjects());
     }
     @Test
     void testRemoveAdventurer(){
         adventurers.removeLast();
         party.removeObject(1);
-        assertEquals(adventurers,party.getObjects());
+        assertEquals(adventurers,party.getAllObjects());
     }
     @Test
     void testOutOfRange(){

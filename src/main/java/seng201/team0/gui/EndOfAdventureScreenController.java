@@ -67,7 +67,7 @@ public class EndOfAdventureScreenController extends ScreenController {
         inventoryButtons.add(inventoryButton4);
         inventoryButtons.add(inventoryButton5);
         resetText();
-        new EndOfAdventureService(getState(),this);
+        infoLabel3.setText(new EndOfAdventureService(getState()).getMessage());
         setButtons();
     }
 
@@ -190,8 +190,5 @@ public class EndOfAdventureScreenController extends ScreenController {
     protected String getTitle() {
         return "End Of Adventure";
     }
-    public void setGeneralLabel(String text){
-        infoLabel3.setText(text);
 
-    }
 }

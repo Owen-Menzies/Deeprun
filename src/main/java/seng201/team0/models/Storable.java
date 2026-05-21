@@ -63,8 +63,8 @@ public class Storable {
         objects.set(index,object);
     }
 
-    //  Overloading
 
+    //  Overloading
     /**
      * Adds object to end of Storable.
      * @param object the object to be added
@@ -91,11 +91,11 @@ public class Storable {
 
     }
 
-
-    public List<Object> getObjects(){
-        return objects;
-    }
-
+    /**
+     * access a single Object in the Storable list.
+     * @param index the index of the desired Object
+     * @return the object at the specified index
+     */
     public Object getObject(int index) throws IndexOutOfBoundsException{
         withinRange(index);
         return objects.get(index);
@@ -114,6 +114,10 @@ public class Storable {
         return currentObject;
     }
 
+    /**
+     * returns all the objects in the Storable.
+     * @return every object contained in the Storable
+     */
     public List<Object> getAllObjects(){
         return objects;
     }

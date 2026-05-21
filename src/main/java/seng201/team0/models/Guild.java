@@ -7,13 +7,17 @@ import java.util.ArrayList;
  * and adventurers for hire.
  */
 public class Guild {
-    static final int MAX_RESERVE_SIZE = 5;
+    private static final int MAX_RESERVE_SIZE = 5;
     private final State state;
     private ArrayList<Item> shopItems;
     private final ArrayList<Item> storageItems =  new ArrayList<>();
     private ArrayList<Adventurer> availableAdventurers;
     private final ArrayList<Adventurer> reserveAdventurers = new ArrayList<>();
 
+    /**
+     * instantiates the guild
+     * @param state the current state of the game.
+     */
     public Guild(State state) {
         this.state = state;
     }

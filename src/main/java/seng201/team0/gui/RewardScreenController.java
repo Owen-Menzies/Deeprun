@@ -36,7 +36,7 @@ public class RewardScreenController extends ScreenController {
     @FXML Button actionButton3;
     private final ArrayList<Button> inventoryButtons = new ArrayList<>();
     private boolean inventoryShowingItems = true;
-    private int selectedInventoryItem = 6;
+    private int selectedInventoryItem = -1;
     private int selectedRewardItem = 3;
     private final int rewardGold;
     private Item itemToUse;
@@ -88,7 +88,7 @@ public class RewardScreenController extends ScreenController {
      */
     @FXML void onUse() {
         if (inventoryShowingItems) {
-            if (selectedInventoryItem == 6) {
+            if (selectedInventoryItem == -1) {
                 // No inventory Item selected
                 errorLabel.setText("Select an inventory item to use");
             } else if (getState().getInventoryItem(selectedInventoryItem).type() != ItemType.POTION) {
@@ -150,7 +150,7 @@ public class RewardScreenController extends ScreenController {
      */
     @FXML void onDiscard() {
         if (inventoryShowingItems) {
-            if (selectedInventoryItem == 6) {
+            if (selectedInventoryItem == -1) {
                 errorLabel.setText("Select an item to discard");
             } else {
                 getState().getInventory().removeObject(selectedInventoryItem);
@@ -370,7 +370,7 @@ public class RewardScreenController extends ScreenController {
      * @param index the index of the inventory button
      */
     @FXML void deselectInventoryIndex(int index) {
-        selectedInventoryItem = 6;
+        selectedInventoryItem = -1;
         inventoryButtons.get(index).setUnderline(false);
     }
 
@@ -490,13 +490,12 @@ public class RewardScreenController extends ScreenController {
      * @return A String describing the damageType of the item
      */
     public String getDamageType(Item item) {
-        String s = switch (item.damageType()) {
+        return switch (item.damageType()) {
             case SINGLE -> "Damage Type: Single";
             case SPLASH_3 -> "Damage Type: Minor Splash";
             case SPLASH_5 -> "Damage Type: Splash";
             case SPLASH_ALL -> "Damage Type: Major Splash";
         };
-        return s;
     }
     /**
      * Displays information about the supplied adventurer on info labels.

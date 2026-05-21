@@ -23,8 +23,8 @@ public class State {
     private ScreenNavigator navigator;
     private Storable inventory;
     private AdventureService adventureService;
-    private final int MAX_PARTY_SIZE = 5;
-    private final int MAX_INVENTORY_SIZE = 5;
+    private static final int MAX_PARTY_SIZE = 5;
+    private static final int MAX_INVENTORY_SIZE = 5;
 
     /**
      * Instantiates state, launches the setup screen, and creates party, inventory and guild.
@@ -44,13 +44,28 @@ public class State {
      */
     public State(Storable party, Random rand){
         this.party = party;
+        this.rand = rand;
     }
+
+    /**
+     * A testing constructor for State. Instantiates the party to a specific value.
+     * @param party the party to be instantiated as.
+     */
     public State(Storable party) {this.party = party;}
+
+    /**
+     * A basic State with no starting information. Also has no Screen Navigator.
+     */
     public State() {
         party = new Storable(MAX_PARTY_SIZE);
         guild = new Guild(this);
         inventory = new Storable(MAX_INVENTORY_SIZE);
     }
+
+    /**
+     * A basic State with little information. Sets the Random to the given rand parameter
+     * @param rand the Random to set the State's rand to. Useful for setting the seed for the RNG
+     */
     public State(Random rand ) {
         this.rand = rand;
     }

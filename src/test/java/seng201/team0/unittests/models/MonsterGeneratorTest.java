@@ -9,11 +9,11 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MonsterGeneratorTest {
-    private List<Creature> monster = new ArrayList<>();
+    private final List<Creature> monster = new ArrayList<>();
 
 
     @BeforeEach
-    void SetupTests(){
+    void setupTests(){
     }
 
     @Test

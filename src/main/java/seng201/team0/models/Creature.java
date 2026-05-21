@@ -13,7 +13,16 @@ public class Creature {
     private String name;
     private DamageType damageType;
 
-
+    /**
+     * A creature, which can either be an Adventurer or a monster.
+     * participates in fights and can die.
+     * @param maxHealth maximum health the creature can have. Will start fights with this much.
+     *                  currentHealth is set to maxHealth when created.
+     * @param damage the amount of base damage the creature does.
+     * @param perception the base perception of the creature.
+     * @param name the name of the creature
+     * @param damageType the damage type of the creature, dictates which targets are hit by each attack
+     */
     public Creature(int maxHealth, int damage, int perception, String name, DamageType damageType) {
         this.maxHealth = maxHealth;
         this.currentHealth = maxHealth;
@@ -26,7 +35,7 @@ public class Creature {
 
 
 
-    void isValid(int initial, int delta) throws IllegalArgumentException {
+    public void isValid(int initial, int delta) throws IllegalArgumentException {
         // check if subtracting delta from initial would make initial negative
         if(delta>initial){
             throw new IllegalArgumentException("Value removed would make value negative");
@@ -37,7 +46,7 @@ public class Creature {
 
     }
     // Overloading
-    void isValid(int delta) throws IllegalArgumentException {
+    public void isValid(int delta) throws IllegalArgumentException {
         // check if delta is negative
         if(delta < 0){
             throw new IllegalArgumentException("Value added/removed should not be negative");

@@ -10,6 +10,16 @@ import java.util.Random;
 public class ChoiceRandom extends Choice {
     private final Random rand;
     private final Map<Choice,Integer> subchoices;
+
+    /**
+     * Picks a random subchoice from the Map subchoices.
+     * @param title the label for the option to be picked.
+     * @param depthIncrement how much the choice progresses the game state.
+     * @param subchoices the Map of different options that will be randomly chosen from.
+     *                   key of Choice, value of Integer, value is the weight of how likely the
+     *                   specific option is to be chosen.
+     * @param state the game state.
+     */
     public ChoiceRandom(String title, int depthIncrement, Map<Choice,Integer> subchoices, State state) {
         this.rand = state.getRand();
         this.subchoices = subchoices;

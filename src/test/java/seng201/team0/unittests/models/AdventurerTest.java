@@ -17,7 +17,7 @@ public class AdventurerTest {
 
     // Tests increaseStats()
     @Test
-    public void TestIncreaseStats() {
+    public void testIncreaseStats() {
         Item weapon = new Item(5, 5, 0, 5, 5, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
         int currentDamage = adventurer.getDamage();
         int currentMaxHealth = adventurer.getMaxHealth();
@@ -32,7 +32,7 @@ public class AdventurerTest {
 
     // Tests decreaseStats()
     @Test
-    public void TestDecreaseStats() {
+    public void testDecreaseStats() {
         Item weapon = new Item(5, 5, 0, 5, 5, 10, ItemType.WEAPON, DamageType.SINGLE, ItemRarity.COMMON, "Test Sword");
         adventurer.setWeapon(weapon);
         int currentDamage = adventurer.getDamage();
@@ -52,7 +52,7 @@ public class AdventurerTest {
         Item enchantment = new Item(5, 0, 0, 0, 0, 10, ItemType.ENCHANTMENT, null, ItemRarity.COMMON, "Test Sword");
         adventurer.setEnchantment(enchantment);
         adventurer.removeEnchantment();
-        assertEquals(null, adventurer.getEnchantment());
+        assertNull(adventurer.getEnchantment());
     }
 
     // Tests removeArmour()
@@ -61,7 +61,7 @@ public class AdventurerTest {
         Item armour = new Item(5, 0, 0, 0, 0, 10, ItemType.ARMOUR, null, ItemRarity.COMMON, "Test Sword");
         adventurer.setArmour(armour);
         adventurer.removeArmour();
-        assertEquals(null, adventurer.getArmour());
+        assertNull(adventurer.getArmour());
     }
 
     // Tests addTaunt()

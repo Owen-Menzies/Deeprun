@@ -21,7 +21,7 @@ public class EncounterGenerator {
 
     }
 
-    public Encounter GoblinBridge(){
+    public Encounter goblinBridge(){
         // Goblin Toll bridge
         String goblinBridge = "A rickety wooden bridge spans a muddy river gorge. " +
                 "Seated across it are five goblins, feet dangling, eating something rottern." +
@@ -45,7 +45,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST,5, "", goblinBridgeChoice);
     }
 
-    public Encounter MerchantUnderAttack() {
+    public Encounter merchantUnderAttack() {
 
         String encounterDescription = "Rounding a narrow market street you find a merchant pinned against his overturned cart, " +
                 "three bandits rifling through his goods while a fourth holds a blade to his throat. " +
@@ -133,7 +133,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 4, "", root);
     }
 
-    public Encounter AbandonedTavern() {
+    public Encounter abandonedTavern() {
 
         String encounterDescription = "A tavern sits at the end of a cobbled lane, its sign hanging by one chain, " +
                 "windows dark. The door is ajar. From inside comes the faint clinking of bottles " +
@@ -229,7 +229,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 3, "", root);
     }
 
-    public Encounter CollapsedBridge() {
+    public Encounter collapsedBridge() {
 
         String encounterDescription = "The mountain path ends abruptly at a collapsed rope bridge. " +
                 "Far below, a river churns white through a narrow gorge. On the far side, " +
@@ -373,7 +373,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 10, "", root);
     }
 
-    public Encounter GraveyardShift() {
+    public Encounter graveyardShift() {
 
         String encounterDescription = "The city's eastern graveyard backs up against the old district wall. " +
                 "A night watchman is slumped against the iron gate, very much alive but very much asleep, " +
@@ -485,7 +485,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 4, "", root);
     }
 
-    public Encounter AbandonedMineEntrance() {
+    public Encounter abandonedMineEntrance() {
 
         String encounterDescription = "A worked tunnel mouth gapes in the mountainside, " +
                 "its timber supports rotted but holding. Someone dug deep here once — " +
@@ -653,7 +653,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 4, "", root);
     }
 
-    public Encounter TheForger() {
+    public Encounter theForger() {
 
         String encounterDescription = "Tucked between a tannery and a collapsed cooperage, a narrow shopfront " +
                 "shows a faint light behind oiled paper windows. A small brass plate beside the door reads: " +
@@ -756,7 +756,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 3, "", root);
     }
 
-    public Encounter TheHermitsHut() {
+    public Encounter theHermitsHut() {
 
         String encounterDescription = "A thin trail of smoke rises through the canopy ahead. Following it leads " +
                 "you to a moss-covered hut barely distinguishable from the undergrowth around it. " +
@@ -856,7 +856,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 3, "", root);
     }
 
-    public Encounter TheWoundedHunter() {
+    public Encounter theWoundedHunter() {
 
         String encounterDescription = "The sound reaches you before the sight — a low, controlled breathing " +
                 "that speaks of someone managing significant pain. Propped against the roots of a great oak " +
@@ -947,7 +947,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 3, "", root);
     }
 
-    public Encounter SpiderSilkAndWarnings() {
+    public Encounter spiderSilkAndWarnings() {
 
         String encounterDescription = "The path ahead is wrong. It takes a moment to place why — the undergrowth " +
                 "on either side is laced with threads of silk, fine enough to miss in poor light but catching " +
@@ -1059,7 +1059,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 2, "", root);
     }
 
-    public Encounter TheThornwoodHeart() {
+    public Encounter theThornwoodHeart() {
 
         String encounterDescription = "The Thornwood lives up to its name. The trees here grow wrong — " +
                 "bark split and pale, branches bent inward as though pulled by something underneath. " +
@@ -1178,7 +1178,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 5, "", root);
     }
 
-    public Encounter ArachnisTheBossEncounter() {
+    public Encounter arachnidsTheBossEncounter() {
 
         String encounterDescription = "The clearing is exactly as you left it — the perfect circle of bare earth, " +
                 "the silk running to the mound from every direction like spokes on a wheel. " +
@@ -1314,7 +1314,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 25, "", root);
     }
 
-    public Encounter TwinMatriarchs() {
+    public Encounter twinMatriarchs() {
 
         String encounterDescription = "The silk here is different. You noticed it an hour ago but could not " +
                 "place why — then it becomes clear. Two patterns. Two centres. " +
@@ -1411,7 +1411,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 15, "", root);
     }
 
-    public Encounter TheBurningLibrary() {
+    public Encounter theBurningLibrary() {
 
         String encounterDescription = "The smell reaches you first — not woodsmoke but something chemical and wrong, " +
                 "the kind of burning that leaves colours in the air. " +
@@ -1518,7 +1518,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 4, "", root);
     }
 
-    public Encounter TheCollectorsManor() {
+    public Encounter theCollectorsManor() {
 
         String encounterDescription = "The address the bookseller gave you leads to a manor house in the merchant quarter " +
                 "that has been expensively maintained and completely unvisited for some time — " +
@@ -1648,7 +1648,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 5, "", root);
     }
 
-    public Encounter TheNorthernVault() {
+    public Encounter theNorthernVault() {
 
         String encounterDescription = "The trading company occupies a building that has been added to " +
                 "so many times over two centuries that the original structure is visible only as a " +
@@ -1754,7 +1754,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 12, "", root);
     }
 
-    public Encounter TheCarryingFamily() {
+    public Encounter theCarryingFamily() {
 
         String encounterDescription = "The route Sera Voss gave you leads out of the city and into the low hills " +
                 "northeast, where the road narrows to a track and the track narrows to nothing " +
@@ -1901,7 +1901,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.FOREST, 6, "", root);
     }
 
-    public Encounter MordecaiTheUnmaking() {
+    public Encounter mordecaiTheUnmaking() {
 
         String encounterDescription = "The warehouse address led to a cellar. " +
                 "The cellar led to a passage. " +
@@ -2064,7 +2064,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 25, "", root);
     }
 
-    public Encounter TheFrozenPass() {
+    public Encounter theFrozenPass() {
 
         String encounterDescription = "The mountain pass looked manageable from the valley. " +
                 "Most things look manageable from the valley. " +
@@ -2212,7 +2212,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 9, "", root);
     }
 
-    public Encounter TheScorchedVillage() {
+    public Encounter theScorchedVillage() {
 
         String encounterDescription = "The smell comes first — not woodsmoke but the specific acrid character " +
                 "of stone that has been heated beyond what stone is designed to experience. " +
@@ -2346,7 +2346,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 3, "", root);
     }
 
-    public Encounter TheSummitCache() {
+    public Encounter theSummitCache() {
 
         String encounterDescription = "The ridge road is not a road in any sense that would satisfy " +
                 "someone who had not spent time in mountains. " +
@@ -2478,7 +2478,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 5, "", root);
     }
 
-    public Encounter WhatMovesInTheDark() {
+    public Encounter whatMovesInTheDark() {
 
         String encounterDescription = "Davin's records give you three locations below the ridgeline " +
                 "where Varath has shown what eleven years of observation " +
@@ -2628,7 +2628,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 10, "", root);
     }
 
-    public Encounter TheBreachingPoint() {
+    public Encounter theBreachingPoint() {
 
         String encounterDescription = "Essie's second location is a day north — " +
                 "a collapsed monastery on a shelf of rock " +
@@ -2801,7 +2801,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 15, "", root);
     }
 
-    public Encounter VarathTheAncient() {
+    public Encounter varathTheAncient() {
 
         String encounterDescription = "The third location in Davin's records is the highest — " +
                 "a peak that does not have a name in any map you have found " +
@@ -2963,7 +2963,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 35, "", root);
     }
 
-    public Encounter TheBoneColossus() {
+    public Encounter theBoneColossus() {
 
         String encounterDescription = "The village of Crestfall has a problem — something has been pulling " +
                 "the dead from the cemetery at the hill's edge, and last night it stopped " +
@@ -3089,7 +3089,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.MOUNTAINS, 15, "", root);
     }
 
-    public Encounter TheWerewolfQuarter() {
+    public Encounter theWerewolfQuarter() {
 
         String encounterDescription = "Three disappearances in the tanners' quarter in five days, " +
                 "all at night, all within two streets of each other, " +
@@ -3207,7 +3207,7 @@ public class EncounterGenerator {
         return new Encounter(Biome.CITY, 17, "", root);
     }
 
-    public Encounter TheTrollsBridge() {
+    public Encounter theTrollsBridge() {
 
         String encounterDescription = "The forest road crosses a ravine on a stone bridge " +
                 "that was built well enough to last centuries " +

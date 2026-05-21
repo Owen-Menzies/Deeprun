@@ -45,34 +45,34 @@ public class AdventureService {
      * These encounters can be run for the main gameplay loop of the player.
      */
     public void createAllEncounters(){
-        encounters.add(encounterGenerator.GoblinBridge()); // Forrest
-        encounters.add(encounterGenerator.MerchantUnderAttack()); // City
-        encounters.add(encounterGenerator.AbandonedTavern()); // City
-        encounters.add(encounterGenerator.CollapsedBridge()); // Mountains
-        encounters.add(encounterGenerator.GraveyardShift()); // City
-        encounters.add(encounterGenerator.AbandonedMineEntrance()); // Mountains
-        encounters.add(encounterGenerator.TheForger()); // City
-        encounters.add(encounterGenerator.TheHermitsHut()); // Forrest
-        encounters.add(encounterGenerator.TheWoundedHunter()); // Forrest
-        encounters.add(encounterGenerator.SpiderSilkAndWarnings()); // Forrest
-        encounters.add(encounterGenerator.TheThornwoodHeart()); // Forrest
-        encounters.add(encounterGenerator.ArachnisTheBossEncounter()); // Forrest
-        encounters.add(encounterGenerator.TwinMatriarchs()); // Forrest
-        encounters.add(encounterGenerator.TheBurningLibrary()); // City
-        encounters.add(encounterGenerator.TheCollectorsManor()); // City
-        encounters.add(encounterGenerator.TheNorthernVault()); // City
-        encounters.add(encounterGenerator.TheCarryingFamily()); // City
-        encounters.add(encounterGenerator.MordecaiTheUnmaking()); // City
-        encounters.add(encounterGenerator.TheFrozenPass()); // Mountains
-        encounters.add(encounterGenerator.TheScorchedVillage()); // Mountains
-        encounters.add(encounterGenerator.TheSummitCache()); // Mountains
-        encounters.add(encounterGenerator.WhatMovesInTheDark()); // Mountains
-        encounters.add(encounterGenerator.TheBreachingPoint()); // Mountains
-        encounters.add(encounterGenerator.TheBoneColossus()); // Mountains
-        encounters.add(encounterGenerator.VarathTheAncient()); // Mountains
-        encounters.add(encounterGenerator.TheBoneColossus()); // Mountains
-        encounters.add(encounterGenerator.TheTrollsBridge()); // Forrest
-        encounters.add(encounterGenerator.TheWerewolfQuarter()); // City
+        encounters.add(encounterGenerator.goblinBridge()); // Forrest
+        encounters.add(encounterGenerator.merchantUnderAttack()); // City
+        encounters.add(encounterGenerator.abandonedTavern()); // City
+        encounters.add(encounterGenerator.collapsedBridge()); // Mountains
+        encounters.add(encounterGenerator.graveyardShift()); // City
+        encounters.add(encounterGenerator.abandonedMineEntrance()); // Mountains
+        encounters.add(encounterGenerator.theForger()); // City
+        encounters.add(encounterGenerator.theHermitsHut()); // Forrest
+        encounters.add(encounterGenerator.theWoundedHunter()); // Forrest
+        encounters.add(encounterGenerator.spiderSilkAndWarnings()); // Forrest
+        encounters.add(encounterGenerator.theThornwoodHeart()); // Forrest
+        encounters.add(encounterGenerator.arachnidsTheBossEncounter()); // Forrest
+        encounters.add(encounterGenerator.twinMatriarchs()); // Forrest
+        encounters.add(encounterGenerator.theBurningLibrary()); // City
+        encounters.add(encounterGenerator.theCollectorsManor()); // City
+        encounters.add(encounterGenerator.theNorthernVault()); // City
+        encounters.add(encounterGenerator.theCarryingFamily()); // City
+        encounters.add(encounterGenerator.mordecaiTheUnmaking()); // City
+        encounters.add(encounterGenerator.theFrozenPass()); // Mountains
+        encounters.add(encounterGenerator.theScorchedVillage()); // Mountains
+        encounters.add(encounterGenerator.theSummitCache()); // Mountains
+        encounters.add(encounterGenerator.whatMovesInTheDark()); // Mountains
+        encounters.add(encounterGenerator.theBreachingPoint()); // Mountains
+        encounters.add(encounterGenerator.theBoneColossus()); // Mountains
+        encounters.add(encounterGenerator.varathTheAncient()); // Mountains
+        encounters.add(encounterGenerator.theBoneColossus()); // Mountains
+        encounters.add(encounterGenerator.theTrollsBridge()); // Forrest
+        encounters.add(encounterGenerator.theWerewolfQuarter()); // City
 
 
     }
@@ -123,11 +123,12 @@ public class AdventureService {
             if (encounter.biome() == biome){
                 // make sure the encounter has not been run this adventure
                 // set the Closest to the current encounter if its more appropriate
-                if (previousEncounters.contains(encounter)){
-                } else if (currentClosest == null){
-                    currentClosest = encounter;
-                } else if (Math.abs(currentClosest.encounterDepth() - depth) > Math.abs(encounter.encounterDepth()- depth)) {
-                    currentClosest = encounter;
+                if (!previousEncounters.contains(encounter)) {
+                    if (currentClosest == null){
+                        currentClosest = encounter;
+                    } else if (Math.abs(currentClosest.encounterDepth() - depth) > Math.abs(encounter.encounterDepth()- depth)) {
+                        currentClosest = encounter;
+                    }
                 }
             }
         }

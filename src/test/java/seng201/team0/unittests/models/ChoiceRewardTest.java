@@ -19,7 +19,7 @@ public class ChoiceRewardTest {
     private ChoiceReward choiceReward;
 
     @BeforeEach
-    void SetupTests(){
+    void setupTests(){
         choiceReward = new ChoiceReward(
                 "a", 3, null,
                 "b",
