@@ -10,7 +10,7 @@ import seng201.team0.models.State;
 public class EndOfAdventureService {
     private final State state;
 
-    private String message = "";
+    private String message;
     private static final int RETIREMENT_CHANCE = 5;
     private static final int STAT_DECREASE_CHANCE = 15;
     private static final int STAT_INCREASE_CHANCE = 35;
@@ -35,7 +35,7 @@ public class EndOfAdventureService {
      */
 
     public void afterAdventureEvent() {
-
+        message = "";
         if (state.getPartySize() == 0){
             return;
         }
