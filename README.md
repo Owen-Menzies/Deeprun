@@ -13,7 +13,7 @@ command and wait for it to finish. This may take a while.
 
 The build will then be in the following location:
 
-team-57/build/libs/seng201_team0-1.0-SNAPSHOT.jar
+team-57/build/libs/age50_ome26_Deeprun.jar
 
 # Import into IntelliJ
 Open Intellij on your device. Select open project and navigate to where you have downloaded team-57. Select it and 
