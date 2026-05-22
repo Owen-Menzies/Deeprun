@@ -3,7 +3,7 @@ Archie Georgeson
 Owen Menzies
 
 # Command to run jar from terminal
-java -jar build/libs/seng201_team0-1.0-SNAPSHOT.jar
+java -jar build/libs/age50_ome26_Deeprun.jar
 
 # Command to build the application
 First navigate into the terminal into the team-57 directory of the project. Then in the terminal, run the following 
