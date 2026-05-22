@@ -339,13 +339,16 @@ public class GuildService {
             adventurerPay = adventurerPay + state.getAdventurer(i).getPay();
             i = i + 1;
         }
-        if (state.spendGold(adventurerPay)) {
-            // Can afford, return true
-            return new GuildActionResult(true, "", null);
-        } else {
-            // Check if Player has enough money for any of their adventurers
-            return isPaySoftlocked();
+        if (state.getPartySize() != 0) {
+            if (state.spendGold(adventurerPay)) {
+                // Can afford, return true
+                return new GuildActionResult(true, "", null);
+            } else {
+                // Check if Player has enough money for any of their adventurers
+                return isPaySoftlocked();
+            }
         }
+        return isPaySoftlocked();
     }
 
     /**
@@ -354,7 +357,7 @@ public class GuildService {
      * @return a GuildActionResult indicating success or failure triggering a game over
      */
     public GuildActionResult isPaySoftlocked() {
-        // Find lowest pay of all adventurers
+        // Find the lowest pay of all adventurers
         int lowestPay = -1;
         for (Adventurer adventurer : guild.getReserveAdventurers()) {
             if (lowestPay == -1 || lowestPay > adventurer.getPay()) {
@@ -373,6 +376,10 @@ public class GuildService {
             // Player cannot afford, return false, trigger game over
             return new GuildActionResult(false, null, null);
         } else {
+            // Players party is empty after squad wipe
+            if (state.getPartySize() >= 0) {
+                return new GuildActionResult(false, "Your party is empty", null);
+            }
             // Player can afford, return false
             return new GuildActionResult(false, "You cannot afford to pay your party adventurers", null);
         }
