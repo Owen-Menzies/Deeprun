@@ -164,15 +164,16 @@ public class FightScreenController extends ScreenController{
      * @param turnOrder The order of the creatures to be displayed in.
      */
     public void generateTurnOrder(List<Creature> turnOrder){
-        String generateTurnOrderString = "";
+        String generateTurnOrderString = "--name (current health/ max health) damage--\n";
         for(Creature creature : turnOrder) {
             if (creature.getCurrentHealth() > 0) {
+
                 if (creature == turnOrder.get(fightService.getTurnOrderPosition())){
                     generateTurnOrderString = generateTurnOrderString + "---" + creature.getName() +
-                            " (" + creature.getCurrentHealth() + "/" + creature.getMaxHealth() + ")---\n";
+                            " (" + creature.getCurrentHealth() + "/" + creature.getMaxHealth() + ") "+creature.getDamage()+"---\n";
                 } else {
                     generateTurnOrderString = generateTurnOrderString + creature.getName() +
-                            " (" + creature.getCurrentHealth() + "/"  + creature.getMaxHealth() + ")\n";
+                            " (" + creature.getCurrentHealth() + "/"  + creature.getMaxHealth() + ") "+creature.getDamage()+"\n";
                 }
             }
         }
