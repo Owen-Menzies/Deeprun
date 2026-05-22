@@ -13,7 +13,7 @@ command and wait for it to finish. This may take a while.
 
 The build will then be in the following location:
 
-age50_ome26_Deeprun/age50_ome26_Deeprun.jar
+team-57/build/libs/age50_ome26_Deeprun.jar
 
 # Import into IntelliJ
 Open Intellij on your device. Select the hamburger menu in the top left, hover over new and select Project from Version Control.
