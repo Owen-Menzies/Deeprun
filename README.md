@@ -16,8 +16,10 @@ The build will then be in the following location:
 team-57/build/libs/age50_ome26_Deeprun.jar
 
 # Import into IntelliJ
-Open Intellij on your device. Select open project and navigate to where you have downloaded team-57. Select it and 
-select open. The project should now be open in your device.
+Open Intellij on your device. Select the hamburger menu in the top left, hover over new and select Project from Version Control.
+Paste the following link into the URL box:
+https://eng-git.canterbury.ac.nz/seng201-2026/team-57.git
+then press clone.
 
 # How to play
 Once running the jar, enter your name and select how many expeditions you would like to play.
