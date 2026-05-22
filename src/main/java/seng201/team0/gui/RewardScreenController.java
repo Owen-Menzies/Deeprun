@@ -517,7 +517,6 @@ public class RewardScreenController extends ScreenController {
      */
     @FXML
     public void onEndAdventure() {
-        getState().incrementExpeditionNumber();
         if (getState().getExpeditionNumber() == getState().getMaxExpeditions()) {
             getState().startGameOverScreen(true, false);
         } else {

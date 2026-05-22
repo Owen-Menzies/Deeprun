@@ -33,6 +33,7 @@ public class AdventureService {
         this.rand = state.getRand();
         this.encounterGenerator =  new EncounterGenerator(state);
         this.biome = biome;
+        state.incrementExpeditionNumber();
         state.getGuild().initializeMarket();
 
         createAllEncounters();
@@ -92,7 +93,6 @@ public class AdventureService {
         Encounter currentClosest = getEncounter(depth);
         // end the adventure if all the encounters have been done
         if (currentClosest == null) {
-            state.incrementExpeditionNumber();
             if (state.getExpeditionNumber() == state.getMaxExpeditions()) {
                 state.startGameOverScreen(true, false);
             } else {
