@@ -13,12 +13,14 @@ command and wait for it to finish. This may take a while.
 
 The build will then be in the following location:
 
-team-57/build/libs/age50_ome26_Deeprun.jar
+age50_ome26_Deeprun/age50_ome26_Deeprun.jar
 
 # Import into IntelliJ
 Open Intellij on your device. Select the hamburger menu in the top left, hover over new and select Project from Version Control.
 Paste the following link into the URL box:
+
 https://eng-git.canterbury.ac.nz/seng201-2026/team-57.git
+
 then press clone.
 
 # How to play
