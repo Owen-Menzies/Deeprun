@@ -15,25 +15,25 @@ import java.util.ArrayList;
  */
 public class EndOfAdventureScreenController extends ScreenController {
 
-    @FXML Label infoLabel1;
-    @FXML Label infoLabel2;
-    @FXML Label infoLabel3;
-    @FXML Label infoLabel4;
-    @FXML Label infoLabel5;
-    @FXML Label infoLabel6;
-    @FXML Label scoreLabel;
-    @FXML Label goldLabel;
-    @FXML Label adventureLabel;
-    @FXML Button partyButton1;
-    @FXML Button partyButton2;
-    @FXML Button partyButton3;
-    @FXML Button partyButton4;
-    @FXML Button partyButton5;
-    @FXML Button inventoryButton1;
-    @FXML Button inventoryButton2;
-    @FXML Button inventoryButton3;
-    @FXML Button inventoryButton4;
-    @FXML Button inventoryButton5;
+    @FXML private Label infoLabel1;
+    @FXML private Label infoLabel2;
+    @FXML private Label infoLabel3;
+    @FXML private Label infoLabel4;
+    @FXML private Label infoLabel5;
+    @FXML private Label infoLabel6;
+    @FXML private Label scoreLabel;
+    @FXML private Label goldLabel;
+    @FXML private Label adventureLabel;
+    @FXML private Button partyButton1;
+    @FXML private Button partyButton2;
+    @FXML private Button partyButton3;
+    @FXML private Button partyButton4;
+    @FXML private Button partyButton5;
+    @FXML private Button inventoryButton1;
+    @FXML private Button inventoryButton2;
+    @FXML private Button inventoryButton3;
+    @FXML private Button inventoryButton4;
+    @FXML private Button inventoryButton5;
     private final ArrayList<Button> partyButtons = new ArrayList<>();
     private final ArrayList<Button> inventoryButtons = new ArrayList<>();
 

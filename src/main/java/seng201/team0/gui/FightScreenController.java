@@ -25,41 +25,42 @@ public class FightScreenController extends ScreenController{
     private static final int MAX_MONSTER_SIZE = 10;
 
     @FXML
-    public Button Adventurer0;
+    private Button Adventurer0;
     @FXML
-    public Button Adventurer1;
+    private Button Adventurer1;
     @FXML
-    public Button Adventurer2;
+    private Button Adventurer2;
     @FXML
-    public Button Adventurer3;
+    private Button Adventurer3;
     @FXML
-    public Button Adventurer4;
+    private Button Adventurer4;
 
     @FXML
-    public Button Monster0;
+    private Button Monster0;
     @FXML
-    public Button Monster1;
+    private Button Monster1;
     @FXML
-    public Button Monster2;
+    private Button Monster2;
     @FXML
-    public Button Monster3;
+    private Button Monster3;
     @FXML
-    public Button Monster4;
+    private Button Monster4;
     @FXML
-    public Button Monster5;
+    private Button Monster5;
     @FXML
-    public Button Monster6;
+    private Button Monster6;
     @FXML
-    public Button Monster7;
+    private Button Monster7;
     @FXML
-    public Button Monster8;
+    private Button Monster8;
     @FXML
-    public Button Monster9;
+    private Button Monster9;
     @FXML
-    public Label errorLabel;
+    private Label errorLabel;
     @FXML
-    public Label titleLabel;
-    public Label turnOrderString;
+    private Label titleLabel;
+    @FXML
+    private Label turnOrderString;
     private int selectedMonster = -1;
     private final FightService fightService;
     private final State state;

@@ -14,15 +14,15 @@ import java.util.List;
  */
 public class TextEncounterController extends ScreenController{
     @FXML
-    public Label titleLabel;
+    private Label titleLabel;
     @FXML
-    public Label descriptionLabel;
+    private Label descriptionLabel;
     @FXML
-    public Button Option1Button;
+    private Button Option1Button;
     @FXML
-    public Button Option2Button;
+    private Button Option2Button;
     @FXML
-    public Button Option3Button;
+    private Button Option3Button;
     private List<Button> optionButtons;
     private final Choice choice;
 

@@ -10,10 +10,10 @@ import seng201.team0.models.State;
  * Allows the user to select a Biome, which an adventure is then started in.
  */
 public class StartAdventureScreenController extends ScreenController {
-    public Label errorMessageLabel;
-    public Button mountainsButton;
-    public Button cityButton;
-    public Button forestButton;
+    @FXML private Label errorMessageLabel;
+    @FXML private Button mountainsButton;
+    @FXML private Button cityButton;
+    @FXML private Button forestButton;
 
     private Biome selectedBiome = null;
 

@@ -8,12 +8,12 @@ import seng201.team0.models.State;
  * A class for controlling the gui of the game over screen.
  */
 public class EndGameScreenController extends ScreenController {
-    @FXML Label winLabel;
-    @FXML Label expeditionLabel;
-    @FXML Label goldLabel;
-    @FXML Label scoreLabel;
-    @FXML Label softlockLabel;
-    @FXML Label guildLabel;
+    @FXML public Label winLabel;
+    @FXML public Label expeditionLabel;
+    @FXML public Label goldLabel;
+    @FXML public Label scoreLabel;
+    @FXML public Label softlockLabel;
+    @FXML public Label guildLabel;
     private final boolean win;
     private final boolean cannotAffordExpedition;
 
