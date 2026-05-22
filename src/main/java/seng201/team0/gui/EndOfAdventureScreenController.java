@@ -102,11 +102,11 @@ public class EndOfAdventureScreenController extends ScreenController {
     /**
      * Calls onHoverInventory with the item at the index of the hovered button.
      */
-    @FXML void onHoverInventory1() {onHoverInventory(getState().getInventoryItem(0));}
-    @FXML void onHoverInventory2() {onHoverInventory(getState().getInventoryItem(1));}
-    @FXML void onHoverInventory3() {onHoverInventory(getState().getInventoryItem(2));}
-    @FXML void onHoverInventory4() {onHoverInventory(getState().getInventoryItem(3));}
-    @FXML void onHoverInventory5() {onHoverInventory(getState().getInventoryItem(4));}
+    @FXML public void onHoverInventory1() {onHoverInventory(getState().getInventoryItem(0));}
+    @FXML public void onHoverInventory2() {onHoverInventory(getState().getInventoryItem(1));}
+    @FXML public void onHoverInventory3() {onHoverInventory(getState().getInventoryItem(2));}
+    @FXML public void onHoverInventory4() {onHoverInventory(getState().getInventoryItem(3));}
+    @FXML public void onHoverInventory5() {onHoverInventory(getState().getInventoryItem(4));}
 
     /**
      * Changes gui to display information about the item.
@@ -143,11 +143,11 @@ public class EndOfAdventureScreenController extends ScreenController {
     /**
      * Calls onHoverParty with the adventurer at the index of the hovered button.
      */
-    @FXML void onHoverParty1() {onHoverParty(getState().getAdventurer(0));}
-    @FXML void onHoverParty2() {onHoverParty(getState().getAdventurer(1));}
-    @FXML void onHoverParty3() {onHoverParty(getState().getAdventurer(2));}
-    @FXML void onHoverParty4() {onHoverParty(getState().getAdventurer(3));}
-    @FXML void onHoverParty5() {onHoverParty(getState().getAdventurer(4));}
+    @FXML public void onHoverParty1() {onHoverParty(getState().getAdventurer(0));}
+    @FXML public void onHoverParty2() {onHoverParty(getState().getAdventurer(1));}
+    @FXML public void onHoverParty3() {onHoverParty(getState().getAdventurer(2));}
+    @FXML public void onHoverParty4() {onHoverParty(getState().getAdventurer(3));}
+    @FXML public void onHoverParty5() {onHoverParty(getState().getAdventurer(4));}
 
     /**
      * Changes gui to display information about the supplied adventurer.
@@ -165,7 +165,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     /**
      * Resets the gui to blank.
      */
-    @FXML void resetText() {
+    @FXML public void resetText() {
         infoLabel1.setText("");
         infoLabel2.setText("");
         infoLabel3.setText("");
@@ -177,7 +177,7 @@ public class EndOfAdventureScreenController extends ScreenController {
     /**
      * Launches guild screen.
      */
-    @FXML void onContinue() {
+    @FXML public void onContinue() {
         getState().startGuildScreen();
     }
 

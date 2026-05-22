@@ -32,7 +32,7 @@ public class EndGameScreenController extends ScreenController {
     /**
      * Sets gui based on whether the player won or lost or whether they couldn't afford another adventure.
      */
-    @FXML void initialize() {
+    @FXML public void initialize() {
         if (win) {
             winLabel.setText("You win!");
         } else {
@@ -51,7 +51,7 @@ public class EndGameScreenController extends ScreenController {
     /**
      * Creates a new state with the old navigator in order to start a new game.
      */
-    @FXML void onPlayAgain() {
+    @FXML public void onPlayAgain() {
         new State(getState().getNavigator());
     }
 
