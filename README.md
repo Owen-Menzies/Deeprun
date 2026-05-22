@@ -32,3 +32,10 @@ adventurers is highlighted, select a monster to attack. When all monsters are de
 an option to end the adventure early. Whether the adventure ends by choice, a full party wipe, or completing a biome, you
 will be returned back to the guild to regroup before heading out on another. The game ends when you win by reaching your 
 specified number of expeditions, or lose when there is no way for you to afford another adventure. Good luck!
+
+# Use of AI
+The project used AI to speed up certain simple, repetitive tasks. 
+Claude was used to generate the Encounters in EncounterGenerator, and, in assistance with Qwen AI, 
+the monsters in MonsterGenerator. 
+ChatGPT was used for the names in the NameGenerator.
+ChatGPT was used for the names in the ItemGenerator.
